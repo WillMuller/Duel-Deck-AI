@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Duel Deck AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b1f;--bg2:#0a1230;--card:#101a3f;--card2:#16225a;--gold:#e8c766;--gold2:#c9a227;--text:#f2f4ff;--muted:#aab4d8;--line:#26336e;--green:#3ddc84;--red:#ff6b6b;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b2a6b 0,transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,input{min-height:44px}
+h1,h2{font-family:Cinzel,serif;letter-spacing:.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(28px,7vw,46px);line-height:1.05;margin:0 0 10px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.55;margin:0;max-width:640px}
+.step{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+.step b{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.step h2{font-size:20px;margin:0}
+.hint{color:var(--muted);font-size:13.5px;margin:-6px 0 12px 40px;line-height:1.5}
+.grid-enemies{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.grid-enemies{grid-template-columns:repeat(5,1fr)}.counters{grid-template-columns:repeat(3,1fr)!important}}
+.enemy{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer;text-align:left;color:var(--text);width:100%}
+.enemy strong{display:block;font-size:15.5px;margin-bottom:4px}
+.enemy span{color:var(--muted);font-size:12.5px;line-height:1.4;display:block}
+.enemy .tier{display:inline-block;background:#2a1a00;color:var(--gold);border:1px solid var(--gold2);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:8px}
+.enemy.sel{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 1px var(--gold)}
+.enemy-weak{background:#0d173f;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
+.enemy-weak strong{color:var(--gold)}
+.counters{display:grid;grid-template-columns:1fr;gap:12px}
+.counter{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+.counter.best{border-color:var(--gold)}
+.badge-best{position:absolute;top:-10px;right:14px;background:var(--gold);color:#1a1400;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:99px}
+.counter h3{margin:0 0 6px;font-size:19px;font-family:Cinzel,serif;color:#fff}
+.counter p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:11.5px;font-weight:700;background:#0a1230;border:1px solid var(--line);color:#cdd6ff;padding:5px 9px;border-radius:99px}
+.btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1400;border:0;font-weight:800;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.btn-ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold2);font-weight:700;border-radius:12px;padding:11px 14px;cursor:pointer;font-size:14px}
+.builder-head{background:var(--card);border:1px solid var(--gold2);border-radius:var(--radius);padding:18px;margin-top:6px}
+.builder-head h3{font-family:Cinzel,serif;margin:0 0 4px;font-size:21px}
+.builder-head p{color:var(--muted);margin:0 0 12px;font-size:13.5px;line-height:1.5}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stat{background:#0a1230;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+.stat b{color:var(--gold);font-size:15px}
+.stat.bad b{color:var(--red)}
+.exports{display:flex;gap:8px;flex-wrap:wrap}
+.exports .btn{width:auto;flex:1;min-width:140px}
+.tabs{display:flex;gap:8px;margin:18px 0 4px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{flex:1;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;padding:10px 4px}
+.tab.sel{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.group-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:20px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(5,1fr)}}
+.cardcell{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cardcell img{width:100%;aspect-ratio:421/614;object-fit:cover;display:block;background:#0a1230;cursor:pointer}
+.cardcell .info{padding:8px}
+.cardcell .nm{font-size:11.5px;font-weight:700;line-height:1.3;min-height:30px}
+.cardcell .pr{font-size:11px;color:var(--green);font-weight:700;margin:3px 0 7px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.qty button{width:36px;height:36px;min-height:36px;border-radius:9px;border:1px solid var(--line);background:#0a1230;color:#fff;font-size:18px;font-weight:800;cursor:pointer;flex:none}
+.qty b{font-size:14px}
+.searchbar{display:flex;gap:8px}
+.searchbar input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px 14px;font-size:16px;min-width:0}
+.searchbar .btn{width:auto}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(min-width:720px){.results{grid-template-columns:repeat(5,1fr)}}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.res img{width:100%;aspect-ratio:421/614;object-fit:cover;display:block;cursor:pointer}
+.res .info{padding:8px}.res .nm{font-size:11.5px;font-weight:700;line-height:1.3;min-height:30px}
+.res .tp{font-size:10.5px;color:var(--muted)}
+.res .pr{font-size:11px;color:var(--green);font-weight:700;margin:3px 0 7px}
+.res .add{width:100%;background:#1d2c66;color:#fff;border:1px solid var(--line);border-radius:9px;font-weight:700;font-size:12.5px;cursor:pointer;min-height:38px}
+.msg{color:var(--muted);font-size:14px;margin-top:12px;line-height:1.5}
+.scenario{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.scenario h3{margin:0 0 8px;font-size:16.5px;line-height:1.45}
+.scenario .q{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{background:#0a1230;border:1.5px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;text-align:left;font-size:14px;line-height:1.45;cursor:pointer;width:100%}
+.opt.correct{border-color:var(--green);background:#0c2b1c}
+.opt.wrong{border-color:var(--red);background:#2b0f16}
+.explain{display:none;margin-top:12px;background:#0d173f;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.explain strong{color:var(--gold)}
+.explain.show{display:block}
+.score{font-weight:800;color:var(--gold);font-size:15px;margin:4px 0 14px}
+dialog{background:var(--card2);color:var(--text);border:1px solid var(--gold2);border-radius:18px;max-width:440px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.modal-body{padding:18px}
+.modal-body img{width:210px;max-width:70%;display:block;margin:0 auto 14px;border-radius:10px}
+.modal-body h3{margin:0 0 6px;text-align:center;font-size:19px}
+.modal-body .meta{text-align:center;color:var(--gold);font-size:13px;font-weight:700;margin-bottom:10px}
+.modal-body .desc{font-size:13.5px;line-height:1.65;color:var(--muted);white-space:pre-line;max-height:220px;overflow:auto}
+.modal-body .pr{text-align:center;color:var(--green);font-weight:800;margin:10px 0}
+.close-x{float:right;background:#0a1230;border:1px solid var(--line);color:#fff;border-radius:9px;width:40px;height:40px;font-size:17px;cursor:pointer}
+.collbtn{width:100%;margin-top:7px;background:#0a1230;color:var(--muted);border:1px solid var(--line);border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;min-height:36px}
+.collbtn.have{color:#0c2b1c;background:var(--green);border-color:var(--green)}
+select,.txtin{background:var(--card);border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px;font-size:15px;width:100%}
+.duel-setup{display:grid;gap:10px;background:var(--card);border:1px solid var(--gold2);border-radius:var(--radius);padding:16px}
+@media(min-width:720px){.duel-setup{grid-template-columns:1fr 1fr 1fr auto;align-items:end}}
+.duel-setup label{font-size:12.5px;font-weight:800;color:var(--gold);display:block;margin-bottom:6px}
+.board{background:#08102c;border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:14px}
+.side-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.side-head strong{font-size:15px}
+.lpbar{height:10px;background:#1a2450;border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.lpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#8be26b)}
+.lpbar.low i{background:linear-gradient(90deg,var(--red),#ff9d5c)}
+.lpnum{font-weight:800;color:var(--gold);font-size:15px;white-space:nowrap}
+.piles{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.piles span{background:#0a1230;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.zones{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.zone{aspect-ratio:421/614;border:1.5px dashed #26336e;border-radius:8px;position:relative;overflow:hidden;background:#0a1230}
+.zone.filled{border-style:solid;border-color:var(--line)}
+.zone img{width:100%;height:100%;object-fit:cover;display:block}
+.zone .zstats{position:absolute;left:0;right:0;bottom:0;background:rgba(3,6,20,.88);color:#fff;font-size:9.5px;font-weight:700;padding:2px 3px;text-align:center;line-height:1.25}
+.zone.def img{transform:rotate(90deg) scale(1.35)}
+.zone.sel{outline:3px solid var(--gold)}
+.zone.tgt{outline:3px solid var(--red)}
+.zone.back{background:repeating-linear-gradient(45deg,#3a2b6e,#241a4a 8px)}
+.zone .facedown{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:11px;text-align:center;padding:4px}
+.handrow{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:thin}
+.handcard{flex:0 0 86px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;color:var(--text);padding:0}
+.handcard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.handcard img{width:100%;aspect-ratio:421/614;object-fit:cover;display:block}
+.handcard .hn{font-size:10px;font-weight:700;line-height:1.25;padding:5px;min-height:32px}
+.handcard .hs{font-size:9.5px;color:var(--gold);padding:0 5px 5px;font-weight:700}
+.opp-hand{display:flex;gap:4px}
+.opp-hand i{width:26px;height:38px;border-radius:4px;background:repeating-linear-gradient(45deg,#3a2b6e,#241a4a 6px);border:1px solid var(--line);display:block}
+.duel-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.duel-controls .btn,.duel-controls .btn-ghost{width:auto;flex:1;min-width:130px}
+.phase-tag{display:inline-block;background:#2a1a00;color:var(--gold);border:1px solid var(--gold2);border-radius:99px;padding:4px 12px;font-weight:800;font-size:12.5px}
+.duel-actions{display:grid;gap:8px;margin:8px 0}
+.duel-actions .row{display:flex;gap:8px;flex-wrap:wrap}
+.duel-actions .row button{flex:1;min-width:120px}
+.duel-prompt{background:#2a1a00;border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;display:none}
+.duel-prompt.show{display:block}
+.duel-log{background:#04081a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:260px;overflow:auto;font-size:12.5px;line-height:1.65;color:#cdd6ff;margin-top:10px}
+.duel-log div{border-bottom:1px solid #141d47;padding:3px 0}
+.duel-log b{color:var(--gold)}
+.duel-result{display:none;background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--gold);border-radius:var(--radius);padding:22px;text-align:center;margin-top:14px}
+.duel-result.show{display:block}
+.duel-result h3{font-family:Cinzel,serif;font-size:30px;margin:0 0 8px}
+.duel-result p{color:var(--muted);line-height:1.6;margin:0 0 14px}
+table.stat-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 18px}
+table.stat-table th,table.stat-table td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+table.stat-table th{background:#0a1230;color:var(--gold)}
+.hist-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:13.5px;line-height:1.55}
+.hist-item .win{color:var(--green);font-weight:800}.hist-item .loss{color:var(--red);font-weight:800}
+.combo-step{display:flex;gap:10px;margin-bottom:10px}
+.combo-step b{background:#0a1230;border:1px solid var(--gold2);color:var(--gold);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.combo-step p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.combo-step p strong{color:var(--text)}
+.side-guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.side-guide h3{margin:0 0 6px;font-size:16.5px}
+.side-guide p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 8px}
+.side-cols{display:grid;gap:10px}
+@media(min-width:720px){.side-cols{grid-template-columns:1fr 1fr}}
+.side-col{background:#0a1230;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7}
+.side-col h4{margin:0 0 6px;font-size:13px;color:var(--red)}
+.side-col.in h4{color:var(--green)}
+.handtest{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
+.handtest .hc{flex:0 0 96px}
+.handtest img{width:100%;border-radius:8px;display:block}
+.handtest .hn{font-size:10.5px;font-weight:700;line-height:1.3;margin-top:5px}
+.verdict{border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.65;margin-top:10px;border:1px solid var(--line);background:#0d173f;color:var(--muted)}
+.verdict strong{color:var(--gold)}
+.verdict.good{border-color:var(--green)}.verdict.bad{border-color:var(--red)}
+.toolbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.toolbox h3{margin:0 0 6px;font-size:16.5px}
+.toolbox p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 10px}
+.toolbox .row{display:flex;gap:8px;flex-wrap:wrap}
+.toolbox .row .btn,.toolbox .row .btn-ghost{width:auto;flex:1;min-width:130px}
+.toolbox textarea{width:100%;background:#0a1230;border:1px solid var(--line);border-radius:12px;color:#fff;padding:10px 12px;font-size:13px;min-height:64px;font-family:inherit}
+#scanPreview{max-width:220px;width:100%;border-radius:12px;display:none;margin:10px 0;border:1px solid var(--gold2)}
+footer{color:#5f6b99;font-size:12px;line-height:1.6;margin-top:36px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);background:var(--gold);color:#1a1400;font-weight:800;padding:12px 18px;border-radius:99px;font-size:14px;display:none;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>Monte o deck que <em>destrói o meta</em></h1>
+    <p>Escolha o deck que você quer enfrentar. A IA indica os counters certos — handtraps, floodgates e cartas que quebram o campo inimigo — monta a lista completa e jogável, e ainda treina você em situações reais de duelo.</p>
+  </section>
+
+  <div class="step"><b>1</b><h2>Contra quem você vai jogar?</h2></div>
+  <div class="grid-enemies" id="enemies"></div>
+  <div class="enemy-weak" id="enemyWeak"></div>
+
+  <div class="step"><b>2</b><h2>Decks que vencem esse matchup</h2></div>
+  <p class="hint">Cada sugestão explica <strong style="color:var(--gold)">por que</strong> funciona contra o deck escolhido. Toque em “Montar este deck” para ver a lista completa.</p>
+  <div class="counters" id="counters"></div>
+
+  <div class="step"><b>3</b><h2>Seu deck montado</h2></div>
+  <div class="builder-head">
+    <h3 id="deckName"></h3>
+    <p id="deckDesc"></p>
+    <div class="stats" id="deckStats"></div>
+    <div class="exports">
+      <button class="btn" id="btnYdk">⬇ Baixar .ydk (EDOPro)</button>
+      <button class="btn-ghost" id="btnTxt">Baixar em texto</button>
+      <button class="btn-ghost" id="btnCopy">Copiar lista</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab sel" data-tab="main">Main Deck</button>
+    <button class="tab" data-tab="extra">Extra Deck</button>
+    <button class="tab" data-tab="side">Side Deck</button>
+  </div>
+  <div id="deckView"></div>
+  <p class="msg">Toque na imagem de uma carta para ver o efeito completo. Use + e − para trocar quantidades (máx. 3 por carta no Main/Side, 15 no Extra). Preços aproximados do TCGplayer (API YGOPRODeck), convertidos a ~R$ 5,40/US$.</p>
+
+  <div class="step"><b>4</b><h2>Buscar qualquer carta</h2></div>
+  <p class="hint">Busca ao vivo na API do YGOPRODeck, em inglês (nome oficial da carta). Ex.: “Ash Blossom”, “Nibiru”, “Cosmic Cyclone”.</p>
+  <div class="searchbar">
+    <input id="searchInput" type="search" placeholder="Nome da carta em inglês…" enterkeyhint="search">
+    <button class="btn" id="btnSearch">Buscar</button>
+  </div>
+  <div class="msg" id="searchMsg"></div>
+  <div class="results" id="results"></div>
+
+  <div class="step"><b>5</b><h2>Situações de duelo</h2></div>
+  <p class="hint">O assistente coloca você em situações reais contra o meta. Escolha a jogada — a explicação aparece na hora.</p>
+  <div class="score" id="score"></div>
+  <div id="scenarios"></div>
+
+  <div class="step"><b>6</b><h2>Duelar contra a IA</h2></div>
+  <p class="hint">Simulador simplificado, mas com as regras de verdade: 8.000 de vida, compra por turno, 1 Invocação-Normal por turno (Floowandereeze invoca mais), tributos para Nível 5+, fases Principal → Batalha → Final. Os decks de duelo são versões reduzidas (cerca de 30 cartas) dos decks completos, com cartas de treino como Raigeki e Monster Reborn para o duelo andar. Efeitos simplificados: buscas adicionam a carta ao jogo, Ash Blossom nega a busca, Impermanence nega o monstro, Nibiru tributa o campo inteiro, Yubel reflete o dano de batalha.</p>
+  <div class="duel-setup">
+    <div><label for="selPlayerDeck">Seu deck</label><select id="selPlayerDeck">
+      <option value="labrynth">Labrynth Anti-Meta</option>
+      <option value="kashtira">Kashtira Shifter</option>
+      <option value="floo">Floowandereeze Shifter</option>
+      <option value="current">Deck montado na seção 3 (atual)</option>
+    </select></div>
+    <div><label for="selEnemyDeck">Deck da IA</label><select id="selEnemyDeck">
+      <option value="snake">Snake-Eye Fire King</option>
+      <option value="yubel">Yubel</option>
+      <option value="tenpai">Tenpai Dragon</option>
+      <option value="voiceless">Voiceless Voice</option>
+      <option value="ryzeal">Ryzeal / Maliss</option>
+    </select></div>
+    <div><label for="selFirst">Quem começa?</label><select id="selFirst">
+      <option value="P">Eu começo</option>
+      <option value="A">A IA começa</option>
+    </select></div>
+    <button class="btn" id="btnStartDuel">⚔️ Começar duelo</button>
+  </div>
+  <div class="board" id="duelBoard" style="display:none">
+    <div class="side-head"><strong id="aiTitle">IA</strong><div class="lpbar" id="aiLpBar"><i style="width:100%"></i></div><span class="lpnum" id="aiLp">8000 LP</span></div>
+    <div class="piles" id="aiPiles"></div>
+    <div style="margin:8px 0 2px;font-size:12px;color:var(--muted)">Mão da IA</div>
+    <div class="opp-hand" id="aiHand"></div>
+    <div style="margin:10px 0 2px;font-size:12px;color:var(--muted)">Monstros da IA</div>
+    <div class="zones" id="aiField"></div>
+    <div style="margin:6px 0 2px;font-size:12px;color:var(--muted)">Magias/Armadilhas da IA</div>
+    <div class="zones" id="aiST"></div>
+    <div style="text-align:center;margin:12px 0 4px"><span class="phase-tag" id="phaseTag">—</span></div>
+    <div class="zones" id="plST"></div>
+    <div style="margin:2px 0 2px;font-size:12px;color:var(--muted)">Suas Magias/Armadilhas</div>
+    <div class="zones" id="plField"></div>
+    <div style="margin:2px 0 6px;font-size:12px;color:var(--muted)">Seus monstros</div>
+    <div class="side-head"><strong>Você</strong><div class="lpbar" id="plLpBar"><i style="width:100%"></i></div><span class="lpnum" id="plLp">8000 LP</span></div>
+    <div class="piles" id="plPiles"></div>
+    <div class="duel-prompt" id="duelPrompt"></div>
+    <div class="duel-actions" id="duelActions"></div>
+    <div class="duel-controls">
+      <button class="btn" id="btnToBattle">Ir para a Fase de Batalha</button>
+      <button class="btn-ghost" id="btnEndTurn">Terminar turno</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:4px">Sua mão — toque numa carta para ver as ações; toque no nome/imagem com ⓘ para ver o efeito completo.</div>
+    <div class="handrow" id="plHand"></div>
+    <div class="duel-log" id="duelLog"></div>
+  </div>
+  <div class="duel-result" id="duelResult">
+    <h3 id="duelResultTitle">Vitória!</h3>
+    <p id="duelResultText"></p>
+    <div class="exports" style="justify-content:center">
+      <button class="btn" id="btnRematch">Jogar de novo (mesmos decks)</button>
+      <button class="btn-ghost" id="btnChangeDecks">Trocar os decks</button>
+    </div>
+  </div>
+
+  <div class="step"><b>7</b><h2>Estatísticas dos duelos</h2></div>
+  <p class="hint">Resultados dos duelos contra a IA nesta sessão, por deck usado e por deck inimigo.</p>
+  <div id="duelStats"></div>
+
+  <div class="step"><b>8</b><h2>Guia de Side Deck por matchup</h2></div>
+  <p class="hint">Nos jogos 2 e 3 da partida, troque as cartas do Main pelas do Side. Abaixo, o plano para cada inimigo usando o deck counter recomendado — mantendo sempre 40 cartas no Main.</p>
+  <div id="sideGuide"></div>
+
+  <div class="step"><b>9</b><h2>Combos passo a passo</h2></div>
+  <p class="hint">A linha principal de cada deck do app: abertura, meio do combo e o campo final que você quer montar.</p>
+  <div id="combos"></div>
+
+  <div class="step"><b>10</b><h2>Teste de mão inicial</h2></div>
+  <p class="hint">Sorteia 5 cartas do Main Deck montado na seção 3 e avalia a mão: tem starter? Tem resposta pro turno do oponente? Tem tijolo (carta morta)?</p>
+  <button class="btn" id="btnDrawHand" style="max-width:320px">🃏 Sortear mão de 5 cartas</button>
+  <div class="handtest" id="handTest"></div>
+  <div id="handVerdict"></div>
+
+  <div class="step"><b>11</b><h2>Suas cartas e seus decks</h2></div>
+  <div class="toolbox">
+    <h3>Minha coleção</h3>
+    <p>Marque as cartas que você já tem com o botão “Marcar: já tenho” em cada carta do deck (seção 3) ou pelo scanner abaixo. O deck mostra acima quantas cartas faltam comprar e o custo só do que falta.</p>
+    <div id="collectionSummary" class="msg" style="margin:0"></div>
+  </div>
+  <div class="toolbox">
+    <h3>Importar deck (.ydk)</h3>
+    <p>Escolha um arquivo .ydk do seu celular (exportado do EDOPro, Dueling Nexus ou deste app). O app lê Main, Extra e Side e busca nome, imagem e preço de cada carta na API do YGOPRODeck.</p>
+    <div class="row">
+      <button class="btn" id="btnImportYdk">📂 Escolher arquivo .ydk</button>
+    </div>
+    <input type="file" id="fileYdk" accept=".ydk,.txt,text/plain" style="display:none">
+    <div class="msg" id="importMsg"></div>
+  </div>
+  <div class="toolbox">
+    <h3>Compartilhar deck por código</h3>
+    <p>Gere o código do deck montado na seção 3 e mande para um amigo. Ele cola o código aqui e carrega o mesmo deck. Códigos rápidos dos decks prontos: <strong style="color:var(--gold)">DDA-LAB</strong> (Labrynth), <strong style="color:var(--gold)">DDA-KAS</strong> (Kashtira), <strong style="color:var(--gold)">DDA-FLO</strong> (Floowandereeze).</p>
+    <div class="row">
+      <button class="btn" id="btnGenCode">Gerar código do meu deck</button>
+      <button class="btn-ghost" id="btnWaCode">Enviar no WhatsApp</button>
+    </div>
+    <textarea id="shareCodeOut" readonly placeholder="O código do seu deck aparece aqui…" style="margin-top:10px"></textarea>
+    <p style="margin-top:14px">Recebeu um código? Cole aqui:</p>
+    <textarea id="shareCodeIn" placeholder="Cole o código DDA1… ou DDA-LAB / DDA-KAS / DDA-FLO"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnLoadCode">Carregar deck do código</button>
+    </div>
+    <div class="msg" id="shareMsg"></div>
+  </div>
+  <div class="toolbox">
+    <h3>Escanear carta pela câmera</h3>
+    <p>Cartas de Yu-Gi-Oh! não têm QR Code — o que identifica a carta é o <strong style="color:var(--gold)">código de 8 dígitos</strong> impresso no canto inferior esquerdo dela. Tire a foto para conferir a carta, digite esse código e o app busca a carta exata na API pelo número (é o mesmo ID usado nas imagens).</p>
+    <div class="row">
+      <button class="btn" id="btnScan">📷 Tirar foto da carta</button>
+    </div>
+    <input type="file" id="fileScan" accept="image/*" capture="environment" style="display:none">
+    <img id="scanPreview" alt="Foto da carta capturada">
+    <div class="searchbar" style="margin-top:10px">
+      <input id="scanCode" type="text" inputmode="numeric" maxlength="8" placeholder="Código de 8 dígitos (ex.: 14558127)">
+      <button class="btn" id="btnScanLookup">Buscar carta</button>
+    </div>
+    <div class="msg" id="scanMsg"></div>
+    <div class="results" id="scanResult"></div>
+  </div>
+
+  <div class="step"><b>12</b><h2>Duelar com um amigo (por link)</h2></div>
+  <div class="toolbox">
+    <h3>Como funciona</h3>
+    <p><strong style="color:var(--text)">1.</strong> Você cria o duelo, escolhe seu deck e joga seu turno normalmente no tabuleiro da seção 6.<br>
+    <strong style="color:var(--text)">2.</strong> Ao terminar o turno, o app gera um <strong style="color:var(--gold)">link do duelo</strong> com todo o estado (vidas, campos, mãos, cemitérios e turno) codificado nele — sem servidor e sem cadastro.<br>
+    <strong style="color:var(--text)">3.</strong> Você manda o link no WhatsApp. Seu amigo toca, o duelo abre já carregado no celular dele, ele joga o turno dele e devolve um novo link. E assim por diante, cada um no seu tempo.<br>
+    Prefere código? O mesmo estado também sai como código curto para copiar e colar — o link é só o código pronto para tocar.</p>
+    <label style="font-size:12.5px;font-weight:800;color:var(--gold);display:block;margin:8px 0 6px" for="selFriendDeck">Meu deck para o duelo com amigo</label>
+    <select id="selFriendDeck">
+      <option value="labrynth">Labrynth Anti-Meta</option>
+      <option value="kashtira">Kashtira Shifter</option>
+      <option value="floo">Floowandereeze Shifter</option>
+      <option value="current">Deck montado na seção 3 (atual)</option>
+    </select>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnFriendCreate">🤝 Criar duelo e jogar meu turno</button>
+    </div>
+    <p style="margin-top:14px">Recebeu um link ou código de duelo? Cole aqui (se você tocar num link de duelo, ele já carrega sozinho):</p>
+    <textarea id="friendCodeIn" placeholder="Cole o link #duelo=… ou o código DDA-DUELO1…"></textarea>
+    <div id="friendJoinBox" style="display:none;margin-top:10px">
+      <label style="font-size:12.5px;font-weight:800;color:var(--gold);display:block;margin-bottom:6px" for="selJoinDeck">Este duelo ainda não tem o seu deck — escolha o seu para entrar:</label>
+      <select id="selJoinDeck">
+        <option value="labrynth">Labrynth Anti-Meta</option>
+        <option value="kashtira">Kashtira Shifter</option>
+        <option value="floo">Floowandereeze Shifter</option>
+        <option value="current">Deck montado na seção 3 (atual)</option>
+      </select>
+      <div class="row" style="margin-top:10px"><button class="btn" id="btnFriendJoin">Entrar no duelo com este deck</button></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-ghost" id="btnFriendLoad">Carregar duelo do link/código</button>
+    </div>
+    <div class="msg" id="friendMsg"></div>
+    <div id="friendOut" style="display:none;margin-top:12px">
+      <p><strong style="color:var(--gold)">Seu turno acabou!</strong> Envie o link abaixo para seu amigo jogar o turno dele:</p>
+      <textarea id="friendLinkOut" readonly></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btnFriendCopy">Copiar link do duelo</button>
+        <a class="btn" id="btnFriendWa" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Enviar no WhatsApp</a>
+      </div>
+      <p style="margin-top:10px">Código curto (alternativa):</p>
+      <textarea id="friendCodeOut" readonly></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-ghost" id="btnFriendCopyCode">Copiar código</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Imagens, efeitos e preços: API pública do YGOPRODeck (db.ygoprodeck.com). Arquivo .ydk compatível com EDOPro e Dueling Nexus. Listas baseadas no meta competitivo do ciclo Snake-Eye/Fire King — confira sempre a banlist vigente antes de torneios oficiais.</footer>
+</div>
+
+<dialog id="cardModal"><div class="modal-body">
+  <button class="close-x" id="modalClose" aria-label="Fechar">✕</button>
+  <img id="mImg" alt="">
+  <h3 id="mName"></h3>
+  <div class="meta" id="mMeta"></div>
+  <div class="pr" id="mPrice"></div>
+  <div class="desc" id="mDesc">Carregando efeito…</div>
+</div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+var IMG=function(id){return "https://images.ygoprodeck.com/images/cards_small/"+id+".jpg"};
+var IMG_L=function(id){return "https://images.ygoprodeck.com/images/cards/"+id+".jpg"};
+function C(id,name,type,price,qty){return {id:id,name:name,type:type,price:price,qty:qty}}
+function cat(t){ if(/Monster/.test(t))return "Monstros"; if(/Spell/.test(t))return "Magias"; return "Armadilhas"; }
+
+var ENEMIES=[
+ {key:"snake",name:"Snake-Eye Fire King",tier:"TIER 1",style:"Combo Link · FOGO",weak:"<strong>Ponto fraco:</strong> o deck precisa <strong>buscar sem parar</strong> (Ash busca Poplar, Poplar busca magia, Diabellstar busca Wanted). Se você corta as buscas com <strong>Droll & Lock Bird</strong>, nega a primeira busca com <strong>Ash Blossom</strong> ou impede o cemitério com <strong>Dimension Shifter / Different Dimension Ground</strong>, o combo morre na largada. Ele também quase não joga contra <strong>Dimensional Barrier declarando Link</strong> e sofre muito indo segundo contra floodgates de armadilha."},
+ {key:"yubel",name:"Yubel",tier:"TIER 1",style:"Combo · DARK / Fiend",weak:"<strong>Ponto fraco:</strong> Yubel depende do cemitério (Spirit of Yubel, Samsara D Lotus) e de monstros de Nível alto no campo. <strong>D.D. Crow, Ghost Belle e Dimension Shifter</strong> quebram a engrenagem, e <strong>Dimensional Barrier declarando Fusão</strong> trava o Phantom of Yubel. Decks de armadilha removem sem destruir — e Yubel adora ser destruído, então remova <em>sem</em> destruir."},
+ {key:"tenpai",name:"Tenpai Dragon",tier:"TIER 1/2",style:"OTK · Battle Phase",weak:"<strong>Ponto fraco:</strong> Tenpai quer ir segundo e matar na Battle Phase. Quem vai primeiro e monta <strong>floodgate + negações</strong> (Skill Drain, Dimensional Barrier declarando Sincro, Threatening Roar no side) desmonta o plano. Ele tem pouca defesa indo primeiro — por isso decks de controle que vencem o dado e travam a Battle Phase levam vantagem."},
+ {key:"voiceless",name:"Voiceless Voice",tier:"TIER 2",style:"Ritual · controle",weak:"<strong>Ponto fraco:</strong> tudo gira em torno de <strong>Lo, the Prayers of the Voiceless Voice</strong> e do campo/barreira contínua. Negar a Lo com Ash/Impermanence ou remover a magia contínua com <strong>Cosmic Cyclone</strong> desliga o deck. <strong>Dimensional Barrier declarando Ritual</strong> é devastadora."},
+ {key:"ryzeal",name:"Ryzeal / Maliss",tier:"TIER 1",style:"Xyz / Link · banimento",weak:"<strong>Ponto fraco:</strong> são os decks mais novos do meta. Ryzeal morre para <strong>Droll</strong> e para remoção do primeiro Xyz; Maliss vive de banir as próprias cartas, então <strong>Artifact Lancea</strong> e floodgates que impedem Special Summon travam tudo. Os três decks abaixo foram montados com esse pacote de handtraps justamente por isso."}
+];
+
+var DECKS={
+ labrynth:{name:"Labrynth Anti-Meta",desc:"O counter nº 1 de Snake-Eye: deck de armadilhas que joga no turno do oponente, remove sem mandar pro cemitério e liga floodgates que o deck de FOGO não consegue responder.",
+  why:"Snake-Eye precisa do cemitério (Flamberge revive, Poplar busca ao cair) e de invocar Link sem parar. Labrynth ataca os dois: Dimensional Barrier (Link) e Different Dimension Ground desligam o motor, Welcome/Big Welcome invocam Lady e Lovely no turno dele, e Lovely destrói monstros da mão/campo sem alvo — perfeito contra campos cheios de Links.",
+  tags:["Floodgates de armadilha","Joga no turno inimigo","Remove sem destruir","Dimensional Barrier"],
+  main:[C(81497285,"Lady Labrynth of the Silver Castle","Effect Monster",0.94,3),C(2347656,"Lovely Labrynth of the Silver Castle","Effect Monster",0.14,1),C(1225009,"Arianna the Labrynth Servant","Effect Monster",2.86,3),C(75730490,"Ariane the Labrynth Servant","Effect Monster",2.67,1),C(74018812,"Labrynth Stovie Torbie","Effect Monster",0.18,2),C(37629703,"Labrynth Chandraglier","Effect Monster",0.19,2),C(2511,"Labrynth Cooclock","Effect Monster",0.17,1),C(73602965,"Arias the Labrynth Butler","Effect Monster",0.16,1),C(60990740,"Absolute King Back Jack","Effect Monster",0.11,1),C(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",0.45,3),C(9822220,"Lord of the Heavenly Prison","Effect Monster",0.16,1),C(33407125,"Labrynth Labyrinth","Spell Card",0.24,1),C(49238328,"Pot of Extravagance","Spell Card",0.15,3),C(5380979,"Welcome Labrynth","Trap Card",5.86,3),C(92714517,"Big Welcome Labrynth","Trap Card",0.20,3),C(10045474,"Infinite Impermanence","Trap Card",0.40,3),C(83326048,"Dimensional Barrier","Trap Card",0.13,3),C(31849106,"Different Dimension Ground","Trap Card",0.16,2),C(20899496,"Ice Dragon's Prison","Trap Card",0.13,1),C(54974237,"Eradicator Epidemic Virus","Trap Card",0.22,1),C(82956214,"Dogmatika Punishment","Trap Card",0.16,1)],
+  extra:[C(71607202,"Muckraker From the Underworld","Link Monster",3.27,2),C(22850702,"Chaos Angel","Synchro Monster",0.51,1),C(93039339,"Super Starslayer TY-PHON - Sky Crisis","XYZ Monster",0.21,1),C(29301450,"S:P Little Knight","Link Monster",0.27,1),C(80532587,"Elder Entity N'tss","Fusion Monster",0.23,2),C(11765832,"Garura, Wings of Resonant Life","Fusion Monster",0.96,1),C(90590303,"Number 41: Bagooska the Terribly Tired Tapir","XYZ Monster",0.19,1),C(8264361,"Dharc the Dark Charmer, Gloomy","Link Monster",0.12,1),C(67680512,"Unchained Soul of Rage","Link Monster",0.22,1),C(65741786,"I:P Masquerena","Link Monster",0.16,1),C(38342335,"Knightmare Unicorn","Link Monster",0.15,1),C(86066372,"Accesscode Talker","Link Monster",0.18,1),C(98127546,"Underworld Goddess of the Closed World","Link Monster",0.35,1)],
+  side:[C(27204311,"Nibiru, the Primal Being","Effect Monster",0.18,3),C(94145021,"Droll & Lock Bird","Effect Monster",0.31,3),C(8267140,"Cosmic Cyclone","Spell Card",0.22,3),C(41420027,"Solemn Judgment","Trap Card",1.15,3),C(15693423,"Evenly Matched","Trap Card",2.44,2),C(18144507,"Harpie's Feather Duster","Spell Card",0.83,1)]},
+ kashtira:{name:"Kashtira Shifter",desc:"Ataca o cemitério e o Extra Deck do oponente: tudo é banido virado para baixo, e Dimension Shifter transforma o turno do Snake-Eye num turno morto.",
+  why:"Kashtira é o terror de qualquer deck de cemitério. Com Dimension Shifter ou Dimensional Fissure ativos, Poplar e Flamberge são banidos em vez de cair no GY — sem GY, Snake-Eye não revive nada. Fenrir e Unicorn ainda banem o Extra Deck dele virado para baixo, tirando Promethean Princess e os Links-chave antes mesmo de entrarem.",
+  tags:["Dimension Shifter","Banimento face-down","Anti-cemitério","Pressão de Xyz"],
+  main:[C(32909498,"Kashtira Fenrir","Effect Monster",0.51,3),C(68304193,"Kashtira Unicorn","Effect Monster",0.23,3),C(31149212,"Kashtira Riseheart","Effect Monster",8.86,2),C(94392192,"Kashtira Ogre","Effect Monster",0.29,1),C(78534861,"Scareclaw Kashtira","Effect Monster",0.13,1),C(91800273,"Dimension Shifter","Effect Monster",0.17,3),C(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",0.45,3),C(94145021,"Droll & Lock Bird","Effect Monster",0.31,3),C(73642296,"Ghost Belle & Haunted Mansion","Tuner Monster",0.68,2),C(97268402,"Effect Veiler","Tuner Monster",0.31,1),C(71832012,"Pressured Planet Wraitsoth","Spell Card",0.23,3),C(84211599,"Pot of Prosperity","Spell Card",0.22,3),C(34447918,"Kashtiratheosis","Spell Card",8.74,2),C(69540484,"Kashtira Birth","Spell Card",1.51,1),C(8953369,"Kashtira Overlap","Spell Card",0.18,1),C(81674782,"Dimensional Fissure","Spell Card",0.40,3),C(10045474,"Infinite Impermanence","Trap Card",0.40,3),C(21639276,"Kashtira Preparations","Trap Card",0.16,1),C(30241314,"Macro Cosmos","Trap Card",0.24,1)],
+  extra:[C(73542331,"Kashtira Shangri-Ira","XYZ Monster",0.41,3),C(48626373,"Kashtira Arise-Heart","XYZ Monster",9.59,2),C(93039339,"Super Starslayer TY-PHON - Sky Crisis","XYZ Monster",0.21,1),C(29301450,"S:P Little Knight","Link Monster",0.27,1),C(90590303,"Number 41: Bagooska the Terribly Tired Tapir","XYZ Monster",0.19,1),C(55285840,"Time Thief Redoer","XYZ Monster",0.12,1),C(8264361,"Dharc the Dark Charmer, Gloomy","Link Monster",0.12,1),C(65741786,"I:P Masquerena","Link Monster",0.16,1),C(38342335,"Knightmare Unicorn","Link Monster",0.15,1),C(86066372,"Accesscode Talker","Link Monster",0.18,1),C(11765832,"Garura, Wings of Resonant Life","Fusion Monster",0.96,1),C(80532587,"Elder Entity N'tss","Fusion Monster",0.23,1)],
+  side:[C(27204311,"Nibiru, the Primal Being","Effect Monster",0.18,3),C(8267140,"Cosmic Cyclone","Spell Card",0.22,3),C(14532163,"Lightning Storm","Spell Card",0.43,2),C(24508238,"D.D. Crow","Effect Monster",0.41,3),C(83326048,"Dimensional Barrier","Trap Card",0.13,2),C(58921041,"Anti-Spell Fragrance","Trap Card",0.13,2)]},
+ floo:{name:"Floowandereeze Shifter",desc:"O deck que ignora o meta: não faz Special Summon, joga Normal Summons em cadeia nos dois turnos e vive sob Dimension Shifter — onde Snake-Eye não consegue jogar.",
+  why:"Floowandereeze não usa o cemitério nem Special Summon, então pode jogar Dimension Shifter sem se machucar — e Shifter sozinho já vence Snake-Eye. Robina e Eglen buscam em cadeia, Empen nega monstros invocados especialmente e ainda busca floodgate, e o deck invoca no turno do oponente com Map e Unexplored Winds, usando os monstros dele como tributo.",
+  tags:["Dimension Shifter","Sem Special Summon","Joga nos 2 turnos","Anti-meta clássico"],
+  main:[C(18940725,"Floowandereeze & Robina","Effect Monster",0.27,3),C(54334420,"Floowandereeze & Eglen","Effect Monster",0.26,3),C(80433039,"Floowandereeze & Stri","Effect Monster",0.15,2),C(17827173,"Floowandereeze & Toccan","Effect Monster",0.15,1),C(80611581,"Floowandereeze & Empen","Effect Monster",0.18,1),C(29587993,"Mist Valley Apex Avian","Effect Monster",0.26,1),C(69327790,"Raiza the Mega Monarch","Effect Monster",0.28,1),C(91800273,"Dimension Shifter","Effect Monster",0.17,3),C(24508238,"D.D. Crow","Effect Monster",0.41,2),C(28126717,"Floowandereeze and the Magnificent Map","Spell Card",0.25,3),C(69087397,"Floowandereeze and the Advent of Adventure","Spell Card",0.23,3),C(55521751,"Floowandereeze and the Unexplored Winds","Spell Card",0.23,1),C(98645731,"Pot of Duality","Spell Card",0.17,3),C(84211599,"Pot of Prosperity","Spell Card",0.22,3),C(75500286,"Gold Sarcophagus","Spell Card",0.12,1),C(14087893,"Book of Moon","Spell Card",0.10,3),C(10045474,"Infinite Impermanence","Trap Card",0.40,3),C(87639778,"Harpie's Feather Storm","Trap Card",0.25,2),C(77610503,"Floowandereeze and the Scary Sea","Trap Card",0.12,1)],
+  extra:[C(80532587,"Elder Entity N'tss","Fusion Monster",0.23,2),C(11765832,"Garura, Wings of Resonant Life","Fusion Monster",0.96,2),C(22850702,"Chaos Angel","Synchro Monster",0.51,1),C(93039339,"Super Starslayer TY-PHON - Sky Crisis","XYZ Monster",0.21,1),C(29301450,"S:P Little Knight","Link Monster",0.27,1),C(71607202,"Muckraker From the Underworld","Link Monster",3.27,1),C(90590303,"Number 41: Bagooska the Terribly Tired Tapir","XYZ Monster",0.19,1),C(55285840,"Time Thief Redoer","XYZ Monster",0.12,1),C(8264361,"Dharc the Dark Charmer, Gloomy","Link Monster",0.12,1),C(65741786,"I:P Masquerena","Link Monster",0.16,1),C(38342335,"Knightmare Unicorn","Link Monster",0.15,1),C(86066372,"Accesscode Talker","Link Monster",0.18,1),C(98127546,"Underworld Goddess of the Closed World","Link Monster",0.35,1)],
+  side:[C(27204311,"Nibiru, the Primal Being","Effect Monster",0.18,3),C(94145021,"Droll & Lock Bird","Effect Monster",0.31,3),C(8267140,"Cosmic Cyclone","Spell Card",0.22,3),C(83326048,"Dimensional Barrier","Trap Card",0.13,2),C(15693423,"Evenly Matched","Trap Card",2.44,2),C(18144507,"Harpie's Feather Duster","Spell Card",0.83,1),C(82732705,"Skill Drain","Trap Card",0.23,1)]}
+};
+
+var SCENARIOS=[
+ {t:"Oponente abre com Snake-Eye Ash em campo",q:"Ele invocou Snake-Eye Ash por Normal Summon e ativou o efeito para buscar Snake-Eye Poplar do deck. Você tem Ash Blossom e Infinite Impermanence na mão. O que você faz?",opts:["Guardo as duas — ele vai buscar de qualquer jeito","Uso Ash Blossom para negar a busca da Ash","Uso Impermanence na Ash e guardo a Ash Blossom"],correct:1,exp:"<strong>Resposta: Ash Blossom na busca.</strong> Negar a primeira busca corta o combo na raiz: sem Poplar, ele não busca a Original Sinful Spoils, não coloca Flamberge e não sobe para os Links. A Impermanence você guarda para a Diabellstar ou para a Promethean Princess no mesmo turno — Snake-Eye tem muitos extensores, e quem gasta tudo na primeira jogada perde para a segunda."},
+ {t:"Flamberge Dragon caiu no cemitério",q:"No turno dele, Snake-Eye Flamberge Dragon foi mandado ao cemitério e o efeito dele quer invocar 2 monstros Nível 1 de FOGO. Você tem D.D. Crow / Ghost Belle. Qual é o alvo certo?",opts:["Banir/negar o próprio Flamberge no cemitério","Esperar ele invocar e lidar com os monstros depois","Negar a próxima magia que ele ativar"],correct:0,exp:"<strong>Resposta: pare o Flamberge no cemitério.</strong> D.D. Crow bane o Flamberge antes da resolução e Ghost Belle nega o efeito que invoca do GY. Se os dois Nível 1 entrarem, ele monta I:P + Promethean Princess e seu turno já nasce morto. Contra Snake-Eye, <em>cemitério é recurso</em> — quem controla o GY, controla o duelo."},
+ {t:"Você de Labrynth, indo primeiro",q:"Sua mão: Arianna, Big Welcome Labrynth, Dimensional Barrier e Lady Labrynth. Qual é a abertura mais forte contra Snake-Eye?",opts:["Invoco Arianna, seto Big Welcome e Dimensional Barrier, e passo","Invoco Lady direto da mão e seto tudo","Guardo a Dimensional Barrier para o jogo 2"],correct:0,exp:"<strong>Resposta: Arianna + 2 sets.</strong> Arianna busca Welcome Labrynth se sair de campo. Na Draw Phase dele, você ativa Big Welcome trazendo Lady/Lovely e devolvendo Arianna — e quando ele começar a subir Links, vira a <strong>Dimensional Barrier declarando Link</strong>: ele não pode invocar Link nem os Links dele têm efeito o turno inteiro. É o turno 1 que mais venceu Snake-Eye no meta."},
+ {t:"Ele já invocou 5 vezes neste turno…",q:"O oponente já fez 5 Special Summons e ainda tem Diabellstar na mão. Você tem Nibiru, the Primal Being. Quando soltar?",opts:["Solto agora, na 5ª invocação, sem pensar","Espero ele comprometer o campo todo e solto o Nibiru no fim da Main Phase, antes de ele montar negações","Guardo o Nibiru para o próximo turno"],correct:1,exp:"<strong>Resposta: Nibiru no fim da Main Phase.</strong> Soltar cedo demais deixa ele reconstruir com a Diabellstar da mão. O timing perfeito é quando ele já gastou os extensores e está prestes a fechar o campo com Apollousa/I:P — aí o Nibiru tributa <em>tudo</em>, ele fica com um Token gigante e sem follow-up. Só cuidado: se ele montar uma negação antes, você perdeu a janela — conte as invocações desde o começo do turno."},
+ {t:"Dimensional Barrier: o que declarar?",q:"Você virou Dimensional Barrier contra Snake-Eye puro (sem Fire King). Qual tipo você declara para travar mais o deck dele?",opts:["Fusão","Sincro","Link"],correct:2,exp:"<strong>Resposta: Link, sempre.</strong> O teto do Snake-Eye é todo Link: Promethean Princess, I:P Masquerena, S:P Little Knight, Linkuriboh e Relinquished Anima. Declarando Link, ele não invoca nenhum deles e os que já estão em campo ficam sem efeito. Contra a versão Fire King, Link continua sendo a melhor declaração — o Garunix sozinho não ganha o jogo."}
+];
+
+var state={enemy:"snake",deckKey:"labrynth",tab:"main",decks:JSON.parse(JSON.stringify(DECKS)),score:0,answered:0,collection:{}};
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2400)}
+function money(v){return "US$ "+v.toFixed(2)+" · ~R$ "+(v*5.4).toFixed(2).replace(".",",")}
+
+function renderEnemies(){
+ $("enemies").innerHTML=ENEMIES.map(function(e){return '<button class="enemy'+(state.enemy===e.key?" sel":"")+'" data-enemy="'+e.key+'"><span class="tier">'+e.tier+'</span><strong>'+e.name+'</strong><span>'+e.style+'</span></button>'}).join("");
+ var en=ENEMIES.filter(function(e){return e.key===state.enemy})[0];
+ $("enemyWeak").innerHTML=en.weak;
+ document.querySelectorAll("[data-enemy]").forEach(function(b){b.onclick=function(){state.enemy=b.dataset.enemy;renderEnemies();renderCounters();}});
+}
+function renderCounters(){
+ var order= state.enemy==="yubel"||state.enemy==="ryzeal" ? ["labrynth","kashtira","floo"] : state.enemy==="tenpai" ? ["floo","labrynth","kashtira"] : state.enemy==="voiceless" ? ["labrynth","floo","kashtira"] : ["labrynth","kashtira","floo"];
+ $("counters").innerHTML=order.map(function(k,i){var d=DECKS[k];return '<article class="counter'+(i===0?" best":"")+'">'+(i===0?'<span class="badge-best">MELHOR ESCOLHA</span>':"")+"<h3>"+d.name+"</h3><p>"+d.why+"</p><div class='tags'>"+d.tags.map(function(t){return '<span class="tag">'+t+"</span>"}).join("")+'</div><button class="btn" data-build="'+k+'">Montar este deck</button></article>'}).join("");
+ document.querySelectorAll("[data-build]").forEach(function(b){b.onclick=function(){state.deckKey=b.dataset.build;state.tab="main";syncTabs();renderDeck();document.querySelector(".builder-head").scrollIntoView({behavior:"smooth"});toast("Deck montado: "+DECKS[state.deckKey].name)}});
+}
+function deckTotals(sec){var d=state.decks[state.deckKey];return {n:d[sec].reduce(function(s,c){return s+c.qty},0),price:d[sec].reduce(function(s,c){return s+c.qty*c.price},0)}}
+function renderDeck(){
+ var d=state.decks[state.deckKey], orig=DECKS[state.deckKey]||d;
+ $("deckName").textContent=d.name||orig.name; $("deckDesc").textContent=orig.desc;
+ var m=deckTotals("main"),x=deckTotals("extra"),s=deckTotals("side"),total=m.price+x.price+s.price;
+ var missN=0,missP=0;["main","extra","side"].forEach(function(sc){d[sc].forEach(function(c){if(!state.collection[c.id]){missN+=c.qty;missP+=c.qty*c.price}})});
+ $("deckStats").innerHTML='<span class="stat'+(m.n<40||m.n>60?" bad":"")+'">Main: <b>'+m.n+'</b>/40–60</span><span class="stat'+(x.n>15?" bad":"")+'">Extra: <b>'+x.n+'</b>/15</span><span class="stat'+(s.n>15?" bad":"")+'">Side: <b>'+s.n+'</b>/15</span><span class="stat">Preço total aprox.: <b>US$ '+total.toFixed(2)+' (~R$ '+(total*5.4).toFixed(0)+')</b></span><span class="stat">Falta comprar (coleção): <b>'+missN+' carta(s) · US$ '+missP.toFixed(2)+' (~R$ '+(missP*5.4).toFixed(0)+')</b></span>';
+ var sec=state.tab, list=d[sec].slice().sort(function(a,b){return cat(a.type).localeCompare(cat(b.type))||a.name.localeCompare(b.name)});
+ var groups={}; list.forEach(function(c){var g=cat(c.type);(groups[g]=groups[g]||[]).push(c)});
+ var order=["Monstros","Magias","Armadilhas"], html="";
+ order.forEach(function(g){ if(!groups[g])return; html+='<div class="group-title">'+g+' ('+groups[g].reduce(function(s,c){return s+c.qty},0)+')</div><div class="cards">';
+  groups[g].forEach(function(c){ html+='<div class="cardcell"><img loading="lazy" src="'+IMG(c.id)+'" alt="'+c.name+'" data-detail="'+c.id+'"><div class="info"><div class="nm">'+c.name+'</div><div class="pr">'+money(c.price)+'</div><div class="qty"><button data-dec="'+sec+":"+c.id+'" aria-label="Diminuir">−</button><b>'+c.qty+'x</b><button data-inc="'+sec+":"+c.id+'" aria-label="Aumentar">+</button></div><button class="collbtn'+(state.collection[c.id]?" have":"")+'" data-coll="'+c.id+'">'+(state.collection[c.id]?"✓ Tenho esta carta":"Marcar: já tenho")+'</button></div></div>'});
+  html+="</div>";});
+ $("deckView").innerHTML=html||'<p class="msg">Nenhuma carta nesta seção. Busque cartas abaixo e adicione.</p>';
+ document.querySelectorAll("[data-detail]").forEach(function(im){im.onclick=function(){openCard(+im.dataset.detail)}});
+ document.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){chg(b.dataset.inc,1)}});
+ document.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){chg(b.dataset.dec,-1)}});
+ document.querySelectorAll("[data-coll]").forEach(function(b){b.onclick=function(){var id=+b.dataset.coll;if(state.collection[id])delete state.collection[id];else state.collection[id]=1;renderDeck();renderCollectionSummary();toast(state.collection[id]?"Carta marcada na sua coleção":"Carta removida da sua coleção")}});
+}
+function chg(key,delta){var p=key.split(":"),sec=p[0],id=+p[1],d=state.decks[state.deckKey],arr=d[sec],i=arr.findIndex(function(c){return c.id===id});if(i<0)return;var max=sec==="extra"?15:3;arr[i].qty+=delta;if(arr[i].qty>max){arr[i].qty=max;toast("Máximo de "+max+" cópias nesta seção")}if(arr[i].qty<=0){arr.splice(i,1);toast("Carta removida do deck")}renderDeck()}
+function syncTabs(){document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("sel",t.dataset.tab===state.tab)})}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){state.tab=t.dataset.tab;syncTabs();renderDeck()}});
+
+function deckText(){var d=state.decks[state.deckKey];function f(sec){return d[sec].slice().sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(c){return c.qty+"x "+c.name}).join("\n")}return d.name+"\n\n== MAIN DECK ("+deckTotals("main").n+") ==\n"+f("main")+"\n\n== EXTRA DECK ("+deckTotals("extra").n+") ==\n"+f("extra")+"\n\n== SIDE DECK ("+deckTotals("side").n+") ==\n"+f("side")}
+function download(name,content,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+$("btnYdk").onclick=function(){var d=state.decks[state.deckKey];function ids(sec){var o=[];d[sec].forEach(function(c){for(var i=0;i<c.qty;i++)o.push(c.id)});return o.join("\n")}download("duel-deck-ai-"+state.deckKey+".ydk","#created by Duel Deck AI\n#main\n"+ids("main")+"\n#extra\n"+ids("extra")+"\n!side\n"+ids("side")+"\n","text/plain");toast("Arquivo .ydk baixado — é só abrir no EDOPro")};
+$("btnTxt").onclick=function(){download("duel-deck-ai-"+state.deckKey+".txt",deckText(),"text/plain");toast("Lista em texto baixada")};
+$("btnCopy").onclick=function(){var t=deckText();if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast("Lista copiada!")},function(){toast("Não foi possível copiar neste aparelho")})}else{toast("Cópia não suportada neste aparelho")}};
+
+function doSearch(){
+ var q=$("searchInput").value.trim(); if(!q){$("searchMsg").textContent="Digite o nome de uma carta para buscar.";return}
+ $("searchMsg").textContent="Buscando na API do YGOPRODeck…"; $("results").innerHTML="";
+ fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?fname="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var cards=j.data.slice(0,15); $("searchMsg").textContent=cards.length+" carta(s) encontrada(s). Toque na imagem para ver o efeito; “Adicionar” coloca no deck atual.";
+  $("results").innerHTML=cards.map(function(c){var price=c.card_prices&&c.card_prices[0]?parseFloat(c.card_prices[0].tcgplayer_price)||0:0;var isExtra=/Fusion|Synchro|XYZ|Link/.test(c.type);return '<div class="res"><img loading="lazy" src="'+(c.card_images[0].image_url_small)+'" alt="'+c.name+'" data-detail="'+c.id+'"><div class="info"><div class="nm">'+c.name+'</div><div class="tp">'+c.type+'</div><div class="pr">'+money(price)+'</div><button class="add" data-add=\''+JSON.stringify({id:c.id,name:c.name,type:c.type,price:price,sec:isExtra?"extra":"main"}).replace(/'/g,"&#39;")+'\'>+ Adicionar ao '+(isExtra?"Extra":"Main")+'</button></div></div>'}).join("");
+  document.querySelectorAll("#results [data-detail]").forEach(function(im){im.onclick=function(){openCard(+im.dataset.detail)}});
+  document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){var o=JSON.parse(b.dataset.add);addCard(o)}});
+ }).catch(function(){$("searchMsg").textContent="Nenhuma carta encontrada com esse nome (tente o nome oficial em inglês) ou a API não respondeu agora. Tente de novo em alguns segundos."});
+}
+function addCard(o){var d=state.decks[state.deckKey],arr=d[o.sec],ex=arr.filter(function(c){return c.id===o.id})[0];var max=o.sec==="extra"?15:3;if(ex){if(ex.qty>=max){toast("Essa carta já está no máximo ("+max+"x)");return}ex.qty++}else{arr.push(C(o.id,o.name,o.type,o.price,1))}state.tab=o.sec;syncTabs();renderDeck();toast(o.name+" adicionada ao "+(o.sec==="extra"?"Extra Deck":"Main Deck"))}
+$("btnSearch").onclick=doSearch;
+$("searchInput").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch()});
+
+function openCard(id){
+ var dlg=$("cardModal"); $("mImg").src=IMG_L(id); $("mDesc").textContent="Carregando efeito da API…"; $("mName").textContent="Carta #"+id; $("mMeta").textContent=""; $("mPrice").textContent="";
+ fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?id="+id).then(function(r){return r.json()}).then(function(j){var c=j.data[0];$("mName").textContent=c.name;$("mMeta").textContent=c.type+(c.attribute?" · "+c.attribute:"")+(c.level?" · Nível "+c.level:"")+(c.atk!==undefined?" · ATK "+c.atk+" / DEF "+c.def:"");var p=c.card_prices&&c.card_prices[0]?parseFloat(c.card_prices[0].tcgplayer_price)||0:0;$("mPrice").textContent=p?"Preço aprox.: "+money(p):"";$("mDesc").textContent=c.desc||"";}).catch(function(){$("mDesc").textContent="Não foi possível carregar o efeito agora (API indisponível). A imagem acima é a arte oficial da carta."});
+ if(dlg.showModal)dlg.showModal(); else dlg.setAttribute("open","");
+}
+$("modalClose").onclick=function(){$("cardModal").close()};
+
+function renderScenarios(){
+ $("score").textContent="Acertos: "+state.score+" de "+SCENARIOS.length+(state.answered?" · respondidas: "+state.answered:"");
+ $("scenarios").innerHTML=SCENARIOS.map(function(s,i){return '<div class="scenario"><h3>'+(i+1)+". "+s.t+'</h3><p class="q">'+s.q+'</p><div class="opts">'+s.opts.map(function(o,j){return '<button class="opt" data-sc="'+i+'" data-op="'+j+'">'+String.fromCharCode(65+j)+") "+o+"</button>"}).join("")+'</div><div class="explain" id="exp'+i+'">'+s.exp+"</div></div>"}).join("");
+ document.querySelectorAll("[data-sc]").forEach(function(b){b.onclick=function(){
+  var i=+b.dataset.sc, j=+b.dataset.op, s=SCENARIOS[i], box=b.closest(".scenario");
+  if(box.dataset.done)return; box.dataset.done="1"; state.answered++;
+  box.querySelectorAll(".opt").forEach(function(o,k){o.disabled=true; if(k===s.correct)o.classList.add("correct"); else if(k===j)o.classList.add("wrong")});
+  if(j===s.correct)state.score++;
+  $("exp"+i).classList.add("show"); renderScoreOnly();
+ }});
+}
+function renderScoreOnly(){$("score").textContent="Acertos: "+state.score+" de "+SCENARIOS.length+" · respondidas: "+state.answered+(state.answered===SCENARIOS.length?(state.score>=4?" — nível de torneio! Você já sabe jogar contra o meta. 🏆":state.score>=3?" — bom! Releia as explicações e tente de novo recarregando a página.":" — continue treinando: releia por que cada counter funciona na seção 2."):"")}
+
+/* ===== Dados do simulador: ATK/DEF/Nível/efeito simplificado ===== */
+var STATS_DB={81497285:[3000,2900,8,""],2347656:[2900,1900,8,""],1225009:[1600,2100,4,"searchMon"],75730490:[1800,1100,4,""],74018812:[0,2000,2,""],37629703:[1500,0,3,""],2511:[0,0,1,""],73602965:[1500,2500,6,""],60990740:[0,0,1,""],14558127:[0,1800,3,"ash"],9822220:[3000,3000,10,""],32909498:[2400,2400,7,""],68304193:[2500,2100,7,"searchMon"],31149212:[1500,2100,4,""],94392192:[2800,1000,7,""],78534861:[0,2600,7,""],91800273:[1200,2200,6,"shifter"],94145021:[0,0,1,""],73642296:[0,1800,3,""],97268402:[0,0,1,""],18940725:[600,1200,1,"searchMon"],54334420:[800,1000,1,"searchMon"],80433039:[700,1100,1,""],17827173:[500,1300,1,""],80611581:[2700,1000,10,""],29587993:[2700,2000,7,""],69327790:[2800,1000,8,""],24508238:[100,100,1,""],27204311:[3000,600,11,"nibiru"],9674034:[800,1000,1,"searchMon"],90241276:[700,200,1,"searchMon"],48452496:[3000,2500,8,""],72270339:[2500,2000,7,""],2526224:[2400,200,8,""],66431519:[2700,1700,8,""],45663742:[900,200,1,"searchMon"],78371393:[0,0,10,"yubel"],90829280:[0,0,10,"yubel"],4779091:[0,0,11,"yubel"],80453041:[0,0,9,"yubel"],62318994:[0,0,1,"searchMon"],24215921:[0,0,1,""],39931513:[1700,1000,3,"searchMon"],91810826:[1500,1000,4,""],65326118:[1600,1000,3,""],23657016:[0,1000,3,""],25801745:[50,2050,1,"searchMon"],10774240:[2050,2500,7,""],51296484:[2500,2400,6,""],8633261:[1700,1000,4,"searchMon"],35844557:[1500,200,4,"searchMon"],34022970:[500,2000,4,""],32061192:[900,300,3,""],69272449:[1200,300,3,""],96676583:[1500,300,3,""],7511613:[2500,2000,8,""],55285840:[2400,2000,8,""]};
+var STAPLES=[C(12580477,"Raigeki","Spell Card",0.30,1),C(53129443,"Dark Hole","Spell Card",0.25,1),C(18144507,"Harpie's Feather Duster","Spell Card",0.83,1),C(83764719,"Monster Reborn","Spell Card",0.35,1),C(55144522,"Pot of Greed","Spell Card",0.40,1)];
+function nameFx(name,type){var n=(name||"").toLowerCase();
+ if(n.indexOf("infinite impermanence")>=0)return "imperm";
+ if(n.indexOf("raigeki")>=0||n.indexOf("lightning storm")>=0)return "raigeki";
+ if(n.indexOf("dark hole")>=0)return "darkhole";
+ if(n.indexOf("feather duster")>=0)return "duster";
+ if(n.indexOf("monster reborn")>=0)return "reborn";
+ if(n.indexOf("pot of duality")>=0)return "draw1";
+ if(n.indexOf("pot of")>=0)return "draw2";
+ if(n.indexOf("big welcome")>=0||n.indexOf("welcome labrynth")>=0)return "welcome";
+ if(n.indexOf("dimensional barrier")>=0||n.indexOf("different dimension ground")>=0||n.indexOf("feather storm")>=0||n.indexOf("scary sea")>=0||n.indexOf("anti-spell")>=0)return "barrier";
+ if(n.indexOf("cosmic cyclone")>=0)return "cyclone";
+ if(n.indexOf("evenly matched")>=0)return "evenly";
+ if(n.indexOf("book of moon")>=0)return "book";
+ if(n.indexOf("kashtiratheosis")>=0)return "specialDeck";
+ if(n.indexOf("kashtira birth")>=0||n.indexOf("blessing of the voiceless")>=0)return "reborn";
+ if(n.indexOf("magnificent map")>=0||n.indexOf("advent of adventure")>=0||n.indexOf("sangen summoning")>=0||n.indexOf("bonfire")>=0)return "searchAny";
+ if(n.indexOf("gold sarcophagus")>=0)return "searchAny";
+ if(n.indexOf("kashtira preparations")>=0||n.indexOf("kashtira overlap")>=0||n.indexOf("dogmatika punishment")>=0||n.indexOf("ice dragon")>=0||n.indexOf("eradicatoR".toLowerCase())>=0||n.indexOf("labrynth labyrinth")>=0)return "destroy1";
+ if(n.indexOf("dimensional fissure")>=0||n.indexOf("macro cosmos")>=0)return "fissure";
+ if(n.indexOf("skill drain")>=0)return "drain";
+ if(n.indexOf("mirror force")>=0)return "mirror";
+ if(/Spell/.test(type))return "draw1";
+ if(/Trap/.test(type))return "destroy1";
+ return "";}
+function cardStats(c){var s=STATS_DB[c.id];if(s)return {a:s[0],d:s[1],l:s[2],fx:s[3]||nameFx(c.name,c.type)};
+ if(/Monster/.test(c.type))return {a:1500,d:1500,l:4,fx:nameFx(c.name,c.type)};
+ return {a:0,d:0,l:0,fx:nameFx(c.name,c.type)};}
+function D2(id,name,type,qty){return C(id,name,type,0,qty)}
+var ENEMY_DUEL={
+ snake:{label:"Snake-Eye Fire King",cards:[D2(9674034,"Snake-Eye Ash","Effect Monster",3),D2(90241276,"Snake-Eyes Poplar","Effect Monster",3),D2(45663742,"Snake-Eye Oak","Effect Monster",2),D2(48452496,"Snake-Eyes Flamberge Dragon","Effect Monster",2),D2(72270339,"Diabellstar the Black Witch","Effect Monster",2),D2(2526224,"Fire King High Avatar Kirin","Effect Monster",2),D2(66431519,"Sacred Fire King Garunix","Effect Monster",2),D2(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",2),D2(85106525,"Bonfire","Spell Card",2),D2(10045474,"Infinite Impermanence","Trap Card",2),D2(44095762,"Mirror Force","Trap Card",1)]},
+ yubel:{label:"Yubel",cards:[D2(78371393,"Yubel","Effect Monster",2),D2(90829280,"Spirit of Yubel","Effect Monster",2),D2(4779091,"Yubel - Terror Incarnate","Effect Monster",1),D2(80453041,"Phantom of Yubel","Fusion Monster",1),D2(62318994,"Samsara D Lotus","Effect Monster",3),D2(24215921,"Gruesome Grave Squirmer","Effect Monster",2),D2(32909498,"Kashtira Fenrir","Effect Monster",2),D2(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",2),D2(10045474,"Infinite Impermanence","Trap Card",2),D2(44095762,"Mirror Force","Trap Card",1)]},
+ tenpai:{label:"Tenpai Dragon",cards:[D2(39931513,"Tenpai Dragon Paidra","Effect Monster",3),D2(91810826,"Tenpai Dragon Chundra","Tuner Monster",3),D2(65326118,"Tenpai Dragon Fadra","Effect Monster",2),D2(23657016,"Tenpai Dragon Genroku","Effect Monster",2),D2(30336082,"Sangen Summoning","Spell Card",2),D2(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",2),D2(10045474,"Infinite Impermanence","Trap Card",2),D2(44095762,"Mirror Force","Trap Card",1)]},
+ voiceless:{label:"Voiceless Voice",cards:[D2(25801745,"Lo, the Prayers of the Voiceless Voice","Effect Monster",3),D2(10774240,"Skull Guardian, Protector of the Voiceless Voice","Ritual Monster",2),D2(51296484,"Saffira, Dragon Queen of the Voiceless Voice","Effect Monster",2),D2(32909498,"Kashtira Fenrir","Effect Monster",2),D2(98477480,"Voiceless Voice Barrier","Spell Card",2),D2(39114494,"Blessing of the Voiceless Voice","Spell Card",1),D2(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",2),D2(10045474,"Infinite Impermanence","Trap Card",2),D2(44095762,"Mirror Force","Trap Card",1)]},
+ ryzeal:{label:"Ryzeal / Maliss",cards:[D2(8633261,"Ice Ryzeal","Effect Monster",3),D2(35844557,"Sword Ryzeal","Effect Monster",2),D2(34022970,"Ext Ryzeal","Effect Monster",2),D2(32061192,"Maliss P Dormouse","Effect Monster",2),D2(69272449,"Maliss P White Rabbit","Effect Monster",2),D2(96676583,"Maliss P Chessy Cat","Effect Monster",2),D2(7511613,"Ryzeal Duo Drive","XYZ Monster",1),D2(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",2),D2(10045474,"Infinite Impermanence","Trap Card",2),D2(44095762,"Mirror Force","Trap Card",1)]}};
+Object.keys(ENEMY_DUEL).forEach(function(k){STAPLES.forEach(function(s){ENEMY_DUEL[k].cards.push(D2(s.id,s.name,s.type,1))})});
+
+/* ===== Guia de Side Deck ===== */
+var SIDE_GUIDE=[
+ {enemy:"snake",deck:"Labrynth Anti-Meta",out:["Eradicator Epidemic Virus ×1","Dogmatika Punishment ×1","Ice Dragon's Prison ×1"],inn:["Droll & Lock Bird ×3"],why:"Indo segundo ou primeiro, Droll corta todas as buscas do Snake-Eye depois da primeira. Saem as armadilhas lentas de remoção, que não param o combo na largada."},
+ {enemy:"snake",deck:"Kashtira Shifter",out:["Kashtira Preparations ×1","Effect Veiler ×1"],inn:["Dimensional Barrier ×2 (declarar Link)"],why:"Barrier trava os Links do Snake-Eye por um turno inteiro — tempo de o Kashtira montar Arise-Heart sob Shifter."},
+ {enemy:"yubel",deck:"Labrynth Anti-Meta",out:["Different Dimension Ground ×2","Eradicator Epidemic Virus ×1"],inn:["Nibiru, the Primal Being ×2","Cosmic Cyclone ×1"],why:"Yubel quer ser destruído e quer ir ao cemitério: remova sem destruir e bane o que der. Nibiru limpa o campo antes do Phantom of Yubel fechar."},
+ {enemy:"yubel",deck:"Floowandereeze Shifter",out:["Harpie's Feather Storm ×1","Book of Moon ×1"],inn:["Droll & Lock Bird ×2"],why:"Droll para a Lotus e as buscas de Yubel; o Shifter do Main já faz o resto, banindo Spirit of Yubel em vez de alimentá-la."},
+ {enemy:"tenpai",deck:"Floowandereeze Shifter",out:["D.D. Crow ×2"],inn:["Dimensional Barrier ×2 (declarar Sincro)"],why:"Tenpai só ganha na Battle Phase: Barrier em Sincro quebra o Dragion, e Empen + Scary Sea seguram os dragões pequenos."},
+ {enemy:"tenpai",deck:"Labrynth Anti-Meta",out:["Different Dimension Ground ×2"],inn:["Solemn Judgment ×2","Evenly Matched ×1"],why:"Solemn nega a Sangen Summoning ou o primeiro Sincro; Evenly limpa o campo se ele montar tudo indo segundo."},
+ {enemy:"voiceless",deck:"Labrynth Anti-Meta",out:["Ice Dragon's Prison ×1","Eradicator Epidemic Virus ×1"],inn:["Cosmic Cyclone ×3"],why:"Cosmic bane a magia contínua e a barreira do Voiceless — sem elas, Lo vira um monstro de 50 de ATK."},
+ {enemy:"voiceless",deck:"Kashtira Shifter",out:["Macro Cosmos ×1"],inn:["Cosmic Cyclone ×3"],why:"Mesma lógica: quebrar o backrow contínuo desliga o ritual. Fenrir ainda bane a Lo virada para baixo."},
+ {enemy:"ryzeal",deck:"Labrynth Anti-Meta",out:["Dogmatika Punishment ×1","Ice Dragon's Prison ×1"],inn:["Droll & Lock Bird ×3"],why:"Ryzeal busca o deck inteiro num turno só; Droll depois da primeira busca deixa o campo dele pela metade. Contra Maliss, segure a Dimensional Barrier do Main para declarar Link."},
+ {enemy:"ryzeal",deck:"Kashtira Shifter",out:["Kashtira Overlap ×1","Effect Veiler ×1"],inn:["Dimensional Barrier ×2 (declarar Xyz)"],why:"Barrier em Xyz desliga Ryzeal inteiro por um turno; Shifter já atrapalha a Maliss, que precisa banir as próprias cartas com custo."}];
+function renderSideGuide(){
+ var en=ENEMIES.filter(function(e){return e.key===state.enemy})[0];
+ var list=SIDE_GUIDE.filter(function(g){return g.enemy===state.enemy});
+ if(!list.length)list=SIDE_GUIDE.slice(0,2);
+ $("sideGuide").innerHTML='<p class="hint" style="margin-left:0">Matchup selecionado na seção 1: <strong style="color:var(--gold)">'+en.name+'</strong> — troque o inimigo lá em cima para ver outro plano.</p>'+list.map(function(g){return '<div class="side-guide"><h3>'+g.deck+' vs '+en.name+'</h3><div class="side-cols"><div class="side-col"><h4>⬆ SAI DO MAIN</h4>'+g.out.join("<br>")+'</div><div class="side-col in"><h4>⬇ ENTRA DO SIDE</h4>'+g.inn.join("<br>")+'</div></div><p style="margin-top:10px">'+g.why+'</p></div>'}).join("");
+}
+/* ===== Combos passo a passo ===== */
+var COMBOS={
+ labrynth:{name:"Labrynth Anti-Meta",title:"Combo principal — Arianna monta a armadilha dupla",steps:[["Abertura — Arianna the Labrynth Servant","Invoque a <strong>Arianna</strong> por Invocação-Normal. Ela é o starter: se sair do campo por efeito do oponente, você compra 1 carta."],["Baixe Big Welcome + Dimensional Barrier","Baixe <strong>Big Welcome Labrynth</strong> e <strong>Dimensional Barrier</strong>. Com Labrynth Labyrinth em campo, baixar armadilha já destrói um monstro do oponente quando a Lady está presente."],["Turno do oponente — Big Welcome","Na Draw/Standby dele, ative Big Welcome: invoque <strong>Lady Labrynth</strong> do deck e devolva a Arianna para a mão (ela busca uma carta Labrynth ao sair). A Lady baixa outra armadilha direto do deck."],["Dimensional Barrier na hora certa","Quando ele começar a subir para Links, vire <strong>Dimensional Barrier declarando Link</strong>: nada de Link entra e os que estão em campo ficam sem efeito."],["Lovely fecha a conta","Com uma armadilha resolvendo, <strong>Lovely Labrynth</strong> destrói 1 monstro do oponente em campo ou na mão — sem alvo, então nem proteção contra alvo salva."]],final:"Campo final ideal: Lady + Lovely em campo, 2–3 armadilhas baixadas (Welcome para o próximo turno) e Dimensional Barrier já usada no turno dele."},
+ kashtira:{name:"Kashtira Shifter",title:"Combo principal — Unicorn busca o motor inteiro",steps:[["Abertura — Kashtira Unicorn","Invoque o <strong>Unicorn</strong> especialmente da mão (campo vazio do seu lado é a condição) e busque <strong>Kashtiratheosis</strong>."],["Theosis chama Riseheart","Ative Kashtiratheosis: invoque <strong>Riseheart</strong> do deck. Riseheart bane um Kashtira do deck e copia o Nível dele."],["Fenrir entra e pune","Invoque <strong>Fenrir</strong> especialmente. Fenrir busca outro Kashtira ao ser invocado e, quando declara ataque ou o oponente ativa efeito, bane 1 carta virada para baixo."],["Xyz — Shangri-Ira e Arise-Heart","Sobreponha dois Nível 7 para <strong>Shangri-Ira</strong>; no próximo Standby ele chama outro Kashtira. Sobre o Riseheart transformado, suba <strong>Arise-Heart</strong>: tudo que iria ao cemitério é banido."],["Shifter no turno dele","Se <strong>Dimension Shifter</strong> estiver na mão, ative no turno do oponente: por 2 turnos, tudo é banido em vez de ir ao cemitério — Snake-Eye e Yubel param de jogar."]],final:"Campo final ideal: Arise-Heart + Shangri-Ira + Fenrir, com o Extra Deck do oponente já perdendo cartas viradas para baixo."},
+ floo:{name:"Floowandereeze Shifter",title:"Combo principal — Robina chama a cadeia inteira",steps:[["Abertura — Robina","Invoque <strong>Robina</strong> por Invocação-Normal: ela busca <strong>Eglen</strong> e te dá outra Invocação-Normal de monstro alado."],["Eglen busca o chefe","Invoque <strong>Eglen</strong> na hora: ele busca <strong>Empen</strong> e dá mais uma Invocação-Normal."],["Stri/Toccan enchem a mão","Use as invocações extras com <strong>Stri</strong> e <strong>Toccan</strong> para recuperar cartas banidas e manter a cadeia girando nos dois turnos."],["Empen tributando","Tribute 2 monstros e invoque <strong>Empen</strong>: ele busca uma magia/armadilha Floowandereeze (a Scary Sea) e monstros invocados especialmente em Posição de Ataque perdem metade do ATK/DEF e não ativam efeitos."],["Jogue no turno dele também","Com <strong>Magnificent Map</strong> e <strong>Unexplored Winds</strong>, você invoca no turno do oponente usando os monstros dele como tributo — e tudo isso sob Dimension Shifter, que não te afeta."]],final:"Campo final ideal: Empen + Map + Unexplored Winds ativos, Scary Sea baixada e Robina/Eglen banidos prontos para voltar."}};
+function renderCombos(){
+ $("combos").innerHTML=Object.keys(COMBOS).map(function(k){var c=COMBOS[k];return '<div class="side-guide"><h3>'+c.name+'</h3><p><strong style="color:var(--text)">'+c.title+'</strong></p>'+c.steps.map(function(s,i){return '<div class="combo-step"><b>'+(i+1)+'</b><p><strong>'+s[0]+':</strong> '+s[1]+'</p></div>'}).join("")+'<p><strong style="color:var(--gold)">Campo final:</strong> '+c.final+'</p></div>'}).join("");
+}
+/* ===== Estatísticas dos duelos (sessão) ===== */
+var duelStats={total:0,wins:0,losses:0,byDeck:{},byEnemy:{},history:[]};
+function recordDuelStats(win,playerLabel,enemyLabel,turns,lpLeft){
+ duelStats.total++; if(win)duelStats.wins++; else duelStats.losses++;
+ function bump(o,k){o[k]=o[k]||{w:0,l:0}; if(win)o[k].w++; else o[k].l++;}
+ bump(duelStats.byDeck,playerLabel); bump(duelStats.byEnemy,enemyLabel);
+ duelStats.history.unshift({win:win,p:playerLabel,e:enemyLabel,t:turns,lp:lpLeft});
+ if(duelStats.history.length>12)duelStats.history.pop();
+ renderDuelStats();
+}
+function statRows(o){var ks=Object.keys(o); if(!ks.length)return '<tr><td colspan="4">Nenhum duelo ainda — jogue na seção 6!</td></tr>';
+ return ks.map(function(k){var v=o[k],tot=v.w+v.l;return '<tr><td>'+k+'</td><td>'+v.w+'</td><td>'+v.l+'</td><td>'+Math.round(100*v.w/tot)+'%</td></tr>'}).join("");}
+function renderDuelStats(){
+ var wr=duelStats.total?Math.round(100*duelStats.wins/duelStats.total):0;
+ $("duelStats").innerHTML='<div class="stats"><span class="stat">Duelos: <b>'+duelStats.total+'</b></span><span class="stat">Vitórias: <b>'+duelStats.wins+'</b></span><span class="stat">Derrotas: <b>'+duelStats.losses+'</b></span><span class="stat">Taxa de vitória: <b>'+wr+'%</b></span></div>'
+ +'<h4 style="color:var(--gold);margin:14px 0 4px">Por deck usado</h4><table class="stat-table"><tr><th>Deck</th><th>V</th><th>D</th><th>Taxa</th></tr>'+statRows(duelStats.byDeck)+'</table>'
+ +'<h4 style="color:var(--gold);margin:14px 0 4px">Por deck inimigo</h4><table class="stat-table"><tr><th>Inimigo</th><th>V</th><th>D</th><th>Taxa</th></tr>'+statRows(duelStats.byEnemy)+'</table>'
+ +(duelStats.history.length?'<h4 style="color:var(--gold);margin:14px 0 8px">Histórico recente</h4>'+duelStats.history.map(function(h){return '<div class="hist-item"><span class="'+(h.win?"win":"loss")+'">'+(h.win?"VITÓRIA":"DERROTA")+'</span> · '+h.p+' vs '+h.e+' · '+h.t+' turnos · você terminou com '+h.lp+' LP</div>'}).join(""):"");
+}
+function renderCollectionSummary(){
+ var n=Object.keys(state.collection).length;
+ $("collectionSummary").textContent=n?("Você já marcou "+n+" carta(s) diferente(s) como suas. O custo “falta comprar” no topo do deck (seção 3) já desconta essas cartas."):"Nenhuma carta marcada ainda. Toque em “Marcar: já tenho” nas cartas do deck ou use o scanner abaixo.";
+}
+/* ===== Busca de cartas por ID (importar/compartilhar/duelo com amigo) ===== */
+state.cardCache={};
+function cacheCard(api){state.cardCache[api.id]={id:api.id,name:api.name,type:api.type,price:api.card_prices&&api.card_prices[0]?parseFloat(api.card_prices[0].tcgplayer_price)||0:0}; if(api.atk!==undefined)STATS_DB[api.id]=[api.atk,api.def||0,api.level||api.rank||0,STATS_DB[api.id]?STATS_DB[api.id][3]:""];}
+function fetchCardsByIds(ids){
+ var uniq=[]; ids.forEach(function(id){id=+id; if(id&&uniq.indexOf(id)<0&&!state.cardCache[id])uniq.push(id)});
+ if(!uniq.length)return Promise.resolve();
+ function one(id){return fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?id="+id).then(function(r){return r.json()}).then(function(j){if(j.data&&j.data[0])cacheCard(j.data[0])}).catch(function(){})}
+ return fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?id="+uniq.join(",")).then(function(r){return r.json()}).then(function(j){if(j.data)j.data.forEach(cacheCard); var missing=uniq.filter(function(id){return !state.cardCache[id]}); return Promise.all(missing.map(one));}).catch(function(){return Promise.all(uniq.map(one))});
+}
+function cardIndexLookup(id){
+ if(state.cardCache[id])return state.cardCache[id];
+ var found=null;
+ Object.keys(DECKS).forEach(function(k){["main","extra","side"].forEach(function(s){DECKS[k][s].forEach(function(c){if(c.id===id)found=c})})});
+ if(!found)Object.keys(ENEMY_DUEL).forEach(function(k){ENEMY_DUEL[k].cards.forEach(function(c){if(c.id===id)found=c})});
+ if(!found)STAPLES.forEach(function(c){if(c.id===id)found=c});
+ if(!found)found={id:id,name:"Carta #"+id,type:"Effect Monster",price:0};
+ return found;
+}
+function b64enc(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4)s+="="; return decodeURIComponent(escape(atob(s)))}
+
+/* ===== Motor do duelo ===== */
+var D=null, uidC=1;
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function mkInst(base){var st=cardStats(base);return {uid:uidC++,id:base.id,name:base.name,type:base.type,a:st.a,d:st.d,l:st.l,fx:st.fx}}
+function expandList(list){var o=[];list.forEach(function(c){for(var i=0;i<(c.qty||1);i++)o.push(mkInst(c))});return o}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function newSide(name,list){return {name:name,lp:8000,deck:shuffle(expandList(list)),hand:[],field:[],st:[],gy:[],ban:[],normalUsed:0,noAttack:false}}
+function playerDeckListForDuel(key){
+ var srcKey=key==="current"?state.deckKey:key;
+ var d=state.decks[srcKey]; if(!d)return null;
+ var list=d.main.map(function(c){return C(c.id,c.name,c.type,c.price,c.qty)});
+ var have={}; list.forEach(function(c){have[c.id]=1});
+ STAPLES.forEach(function(s){if(!have[s.id])list.push(C(s.id,s.name,s.type,s.price,1))});
+ if(!have[27204311])list.push(C(27204311,"Nibiru, the Primal Being","Effect Monster",0.18,1));
+ return {list:list,label:(DECKS[srcKey]?DECKS[srcKey].name:(d.name||"Meu deck"))};
+}
+function dlog(m){if(!D)return; D.log.unshift(m); var el=$("duelLog"); if(el)el.innerHTML=D.log.slice(0,80).map(function(x){return "<div>"+x+"</div>"}).join("")}
+function oppOf(w){return w==="P"?"A":"P"}
+function sideOf(w){return w==="P"?D.P:D.A}
+function isYubel(m){return m.fx==="yubel"&&!m.negated}
+function effAtk(m){return Math.max(0,m.a+(m.atkMod||0))}
+function sendToGY(w,m,reason){
+ var s=sideOf(w), ow=oppOf(w);
+ var fiss=false;
+ sideOf(ow).st.forEach(function(x){if(!x.faceDown&&(x.fx==="fissure"||x.fx==="drain"))fiss=true});
+ if(D.shifterTurns>0&&D.shifterBy===ow&&/Monster/.test(m.type))fiss=true;
+ if(fiss){s.ban.push(m); dlog("↪ "+m.name+" foi <b>banido</b> em vez de ir ao cemitério ("+reason+").");}
+ else{s.gy.push(m); dlog("✝ "+m.name+" foi para o cemitério de "+s.name+" ("+reason+").");}
+}
+function destroyMonster(w,idx,reason){
+ var s=sideOf(w); if(idx<0||idx>=s.field.length)return;
+ var m=s.field.splice(idx,1)[0]; sendToGY(w,m,reason||"destruído");
+}
+function damage(w,amt,why){var s=sideOf(w); s.lp=Math.max(0,s.lp-amt); dlog("💥 <b>"+s.name+"</b> perdeu "+amt+" LP ("+why+"). LP agora: "+s.lp+"."); if(s.lp<=0)checkEnd();}
+function drawCards(w,n,why){var s=sideOf(w); for(var i=0;i<n;i++){ if(!s.deck.length){damage(w,0,"sem cartas"); s.lp=0; dlog("📭 "+s.name+" ficou sem cartas no deck — derrota por deck out!"); checkEnd(); return;} var c=s.deck.pop(); s.hand.push(c); dlog("🂡 "+s.name+" comprou uma carta"+(why?" ("+why+")":"")+".");}}
+function checkEnd(){
+ if(!D||D.over)return true;
+ if(D.P.lp<=0||D.A.lp<=0){ endDuel(D.P.lp>0?"P":"A"); return true;}
+ return false;
+}
+function startTurn(w){
+ D.turnOf=w; D.phase="main"; D.selHand=-1; D.selField=-1; D.attacker=-1; D.targeting=null; D.pendingSummon=null;
+ var s=sideOf(w); s.normalUsed=0; s.summons=0;
+ s.field.forEach(function(m){m.attacked=false;m.changed=false});
+ if(D.noAttackFor===w){s.noAttack=true; D.noAttackFor=null;} else s.noAttack=false;
+ var isFirstTurn=(D.turnNo===1&&w===D.first);
+ if(!isFirstTurn)drawCards(w,1,"início do turno");
+ dlog("——— <b>Turno "+D.turnNo+" — vez de "+s.name+"</b>"+(isFirstTurn?" (primeiro turno do duelo: sem compra e sem Fase de Batalha)":"")+" — Fase Principal. ———");
+ renderDuel();
+}
+function normalLimit(w){return (sideOf(w).deckLabel&&sideOf(w).deckLabel.indexOf("Floowandereeze")>=0)?3:1}
+function canNormal(w){return sideOf(w).normalUsed<normalLimit(w)}
+async function maybeAsh(reactorW,actorW,what){
+ var rs=sideOf(reactorW);
+ var idx=rs.hand.findIndex(function(c){return c.fx==="ash"});
+ if(idx<0)return false;
+ if(reactorW==="A"&&D.mode==="ai"){
+   if(Math.random()<0.55){ var c=rs.hand.splice(idx,1)[0]; rs.gy.push(c); dlog("🌸 A IA respondeu com <b>Ash Blossom & Joyous Spring</b>! O efeito de "+what+" foi <b>negado</b>."); renderDuel(); return true;}
+   return false;
+ }
+ if(reactorW==="P"){
+   var ok=await askPlayer("🌸 "+sideOf(actorW).name+" ativou um efeito de busca ("+what+"). Você tem <b>Ash Blossom & Joyous Spring</b> na mão. Negar a busca?","Usar Ash Blossom","Não usar");
+   if(ok){var c2=sideOf("P").hand.splice(idx,1)[0]; sideOf("P").gy.push(c2); dlog("🌸 Você negou a busca com <b>Ash Blossom</b>!"); return true;}
+   dlog("Você decidiu não usar Ash Blossom.");
+   return false;
+ }
+ if(reactorW==="A"&&D.mode==="friend"){ return false; }
+ return false;
+}
+function askPlayer(html,yesTxt,noTxt){
+ return new Promise(function(res){
+  var p=$("duelPrompt"); p.innerHTML=html+'<div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="prYes" style="flex:1;min-width:120px">'+yesTxt+'</button><button class="btn-ghost" id="prNo" style="flex:1;min-width:120px">'+noTxt+'</button></div>';
+  p.classList.add("show");
+  $("prYes").onclick=function(){p.classList.remove("show");p.innerHTML="";res(true)};
+  $("prNo").onclick=function(){p.classList.remove("show");p.innerHTML="";res(false)};
+ });
+}
+var SEARCH_FX={searchAny:1,searchMonSpell:1,welcome:1,specialDeck:1};
+async function resolveFx(w,card,target){
+ var s=sideOf(w), o=sideOf(oppOf(w)), ow=oppOf(w);
+ var fx=card.fx;
+ if(SEARCH_FX[fx]||fx==="searchMon"){
+   var neg=await maybeAsh(ow,w,card.name);
+   if(neg){dlog("O efeito de "+card.name+" não resolveu."); return;}
+ }
+ if(fx==="draw2"){drawCards(w,2,card.name);}
+ else if(fx==="draw1"){drawCards(w,1,card.name);}
+ else if(fx==="raigeki"){var n=o.field.length; o.field.slice().forEach(function(m,i){}); var cnt=o.field.length; for(var i=o.field.length-1;i>=0;i--)destroyMonster(ow,i,"Raigeki"); dlog("⚡ <b>"+card.name+"</b> destruiu "+cnt+" monstro(s) de "+o.name+"!");}
+ else if(fx==="darkhole"){var a1=s.field.length,a2=o.field.length; for(var i2=s.field.length-1;i2>=0;i2--)destroyMonster(w,i2,"Dark Hole"); for(var j=o.field.length-1;j>=0;j--)destroyMonster(ow,j,"Dark Hole"); dlog("🕳️ <b>Dark Hole</b> destruiu todos os monstros do campo ("+(a1+a2)+")!");}
+ else if(fx==="duster"){var n2=o.st.length; o.st.slice().forEach(function(x){o.gy.push(x)}); o.st=[]; dlog("🪶 <b>Harpie's Feather Duster</b> destruiu "+n2+" Magia(s)/Armadilha(s) de "+o.name+"!");}
+ else if(fx==="cyclone"){var n3=Math.min(2,o.st.length); for(var k=0;k<n3;k++){var x=o.st.pop(); o.gy.push(x);} dlog("🌀 <b>Cosmic Cyclone</b> removeu "+n3+" Magia(s)/Armadilha(s) de "+o.name+".");}
+ else if(fx==="reborn"){var pool=s.gy.filter(function(m){return /Monster/.test(m.type)}); if(pool.length&&s.field.length<5){pool.sort(function(x,y){return y.a-x.a}); var m2=pool[0]; s.gy.splice(s.gy.indexOf(m2),1); m2.pos="ATK"; m2.attacked=false; s.field.push(m2); dlog("✨ <b>"+card.name+"</b> reviveu <b>"+m2.name+"</b> ("+m2.a+"/"+m2.d+") em Posição de Ataque!");} else dlog(card.name+": sem monstro válido no cemitério — efeito perdido.");}
+ else if(fx==="searchAny"||fx==="searchMon"){var mi=s.deck.findIndex(function(c){return /Monster/.test(c.type)}); if(mi>=0){var mc=s.deck.splice(mi,1)[0]; s.hand.push(mc); dlog("🔎 <b>"+card.name+"</b> buscou <b>"+mc.name+"</b> do deck para a mão de "+s.name+".");} else drawCards(w,1,card.name);}
+ else if(fx==="welcome"||fx==="specialDeck"){var mi2=s.deck.findIndex(function(c){return /Monster/.test(c.type)&&c.l>=4}); if(mi2>=0&&s.field.length<5){var mc2=s.deck.splice(mi2,1)[0]; mc2.pos="ATK"; mc2.attacked=false; s.field.push(mc2); s.summons++; dlog("✨ <b>"+card.name+"</b> invocou especialmente <b>"+mc2.name+"</b> ("+effAtk(mc2)+"/"+mc2.d+") do deck!"); await onSummonFx(w,mc2);} else dlog(card.name+": sem espaço ou sem monstro no deck — efeito perdido.");}
+ else if(fx==="imperm"){if(target){target.negated=true; target.atkMod=(target.atkMod||0)-0; dlog("🚫 <b>Infinite Impermanence</b> negou os efeitos de <b>"+target.name+"</b> até o fim do turno"+(target.fx==="yubel"?" — Yubel perde a reflexão de dano!":"")+".");} }
+ else if(fx==="book"){if(target){target.pos="DOWN"; target.negated=false; dlog("📖 <b>Book of Moon</b> virou <b>"+target.name+"</b> para baixo em Defesa.");}}
+ else if(fx==="barrier"){o.field.forEach(function(m){m.negated=true; m.atkMod=(m.atkMod||0)-1000}); D.noAttackFor=ow; dlog("🧱 <b>"+card.name+"</b>: os monstros de "+o.name+" foram negados, perderam 1000 de ATK e <b>não podem atacar no próximo turno</b> deles.");}
+ else if(fx==="evenly"){while(o.field.length>Math.max(0,s.field.length)&&o.field.length){var wi=0; o.field.forEach(function(m,i){if(effAtk(m)<effAtk(o.field[wi]))wi=i}); destroyMonster(ow,wi,"Evenly Matched");} dlog("⚖️ <b>Evenly Matched</b> igualou os campos!");}
+ else if(fx==="fissure"||fx==="drain"){dlog("♾️ <b>"+card.name+"</b> ficou ativa no campo: "+(fx==="fissure"?"monstros destruídos serão banidos.":"os efeitos dos monstros em campo estão negados enquanto ela estiver ativa.")+""); if(fx==="drain"){s.field.concat(o.field).forEach(function(m){m.negated=true});}}
+ else if(fx==="destroy1"){if(o.field.length){var si=0; o.field.forEach(function(m,i){if(effAtk(m)>effAtk(o.field[si]))si=i}); dlog("💥 <b>"+card.name+"</b> destruiu <b>"+o.field[si].name+"</b>!"); destroyMonster(ow,si,card.name);} else dlog(card.name+": nenhum monstro do oponente para destruir.");}
+ else if(fx==="mirror"){dlog(card.name+" foi baixada.")}
+ else{dlog("✨ Efeito simplificado de <b>"+card.name+"</b> resolvido: "+s.name+" comprou 1 carta."); drawCards(w,1,card.name);}
+ renderDuel();
+}
+async function onSummonFx(w,m){
+ if(m.negated)return;
+ if(m.fx==="searchMon"){await resolveFx(w,m,null);}
+ if(m.fx==="shifter"){ /* tratado pelo botão de efeito da mão */ }
+}
+function tributeNeed(m){return m.l>=7?2:(m.l>=5?1:0)}
+function doSummon(w,handIdx,pos,tributes){
+ var s=sideOf(w); var card=s.hand[handIdx]; if(!card)return;
+ (tributes||[]).slice().sort(function(a,b){return b-a}).forEach(function(fi){var tm=s.field.splice(fi,1)[0]; sendToGY(w,tm,"tributo");});
+ s.hand.splice(handIdx,1);
+ card.pos=pos; card.attacked=false; card.changed=true; card.negated=false; card.atkMod=0;
+ var drainActive=false; [D.P,D.A].forEach(function(sd){sd.st.forEach(function(x){if(!x.faceDown&&x.fx==="drain")drainActive=true})});
+ if(drainActive)card.negated=true;
+ s.field.push(card); s.normalUsed++; s.summons++;
+ dlog("⭐ "+s.name+" invocou <b>"+card.name+"</b> ("+card.a+"/"+card.d+", Nv "+card.l+") em "+(pos==="ATK"?"Posição de Ataque":"Defesa virado para baixo")+".");
+ renderDuel();
+ onSummonFx(w,card);
+}
+async function activateSpellFromHand(w,handIdx){
+ var s=sideOf(w); var card=s.hand[handIdx]; if(!card)return;
+ if(card.fx==="imperm"){ startTargeting(w,{kind:"imperm",from:"hand",idx:handIdx}); return; }
+ if(card.fx==="book"){ startTargeting(w,{kind:"book",from:"hand",idx:handIdx}); return; }
+ s.hand.splice(handIdx,1);
+ dlog("✨ "+s.name+" ativou <b>"+card.name+"</b>.");
+ if(card.fx==="fissure"||card.fx==="drain"){card.faceDown=false; s.st.push(card); await resolveFx(w,card,null);}
+ else { await resolveFx(w,card,null); s.gy.push(card); }
+ renderDuel(); checkEnd();
+}
+function startTargeting(w,tg){ D.targeting=tg; dlog("🎯 Escolha um monstro do oponente como alvo de "+(tg.kind==="imperm"?"Infinite Impermanence":"Book of Moon")+". Toque nele no campo."); renderDuel(); }
+async function applyTarget(w,oppIdx){
+ var tg=D.targeting; if(!tg)return; var ow=oppOf(w); var target=sideOf(ow).field[oppIdx]; D.targeting=null;
+ var s=sideOf(w);
+ if(tg.from==="hand"){ var card=s.hand[tg.idx]; if(!card){renderDuel();return;} s.hand.splice(tg.idx,1); await resolveFx(w,card,target); if(/Trap/.test(card.type)||card.fx==="imperm")s.gy.push(card); else s.gy.push(card); }
+ else { var fc=s.st[tg.idx]; if(!fc){renderDuel();return;} s.st.splice(tg.idx,1); await resolveFx(w,fc,target); s.gy.push(fc); }
+ renderDuel(); checkEnd();
+}
+function setFromHand(w,handIdx){
+ var s=sideOf(w); var card=s.hand[handIdx]; if(!card)return;
+ if(s.st.length>=5){toast("Zona de Magias/Armadilhas cheia (5)"); return;}
+ s.hand.splice(handIdx,1); card.faceDown=true; card.setTurn=D.turnNo; s.st.push(card);
+ dlog("🔒 "+s.name+" baixou 1 carta virada para baixo.");
+ renderDuel();
+}
+async function activateFieldST(w,stIdx){
+ var s=sideOf(w); var card=s.st[stIdx]; if(!card)return;
+ if(card.fx==="imperm"||card.fx==="book"){ startTargeting(w,{kind:card.fx,from:"field",idx:stIdx}); return; }
+ s.st.splice(stIdx,1); card.faceDown=false;
+ dlog("✨ "+s.name+" ativou a carta baixada <b>"+card.name+"</b>.");
+ if(card.fx==="fissure"||card.fx==="drain"){s.st.push(card); await resolveFx(w,card,null);}
+ else { await resolveFx(w,card,null); s.gy.push(card); }
+ renderDuel(); checkEnd();
+}
+async function useHandEffect(w,handIdx){
+ var s=sideOf(w); var card=s.hand[handIdx]; if(!card)return;
+ if(card.fx==="nibiru"){
+   var ow=oppOf(w), o=sideOf(ow);
+   var all=s.field.concat(o.field); if(!all.length){toast("Nibiru precisa de monstros no campo"); return;}
+   var sumA=all.reduce(function(t,m){return t+m.a},0), sumD=all.reduce(function(t,m){return t+m.d},0);
+   s.field.slice().forEach(function(m){sendToGY(w,m,"tributo do Nibiru")}); s.field=[];
+   o.field.slice().forEach(function(m){sendToGY(ow,m,"tributo do Nibiru")}); o.field=[];
+   s.hand.splice(handIdx,1); card.pos="ATK"; card.attacked=false; s.field.push(card);
+   var tok={uid:uidC++,id:0,name:"Primal Being Token",type:"Token",a:sumA,d:sumD,l:11,fx:"",pos:"ATK",attacked:false};
+   o.field.push(tok);
+   dlog("☄️ <b>NIBIRU!</b> Todos os monstros foram tributados! Nibiru ("+card.a+"/"+card.d+") entrou no campo de "+s.name+" e um Token Primitivo ("+sumA+"/"+sumD+") no campo de "+o.name+".");
+   renderDuel(); return;
+ }
+ if(card.fx==="shifter"){
+   s.hand.splice(handIdx,1); s.gy.push(card); D.shifterTurns=2; D.shifterBy=w;
+   dlog("🌀 <b>Dimension Shifter</b> ativado da mão por "+s.name+": monstros enviados ao cemitério serão banidos por 2 turnos!");
+   renderDuel(); return;
+ }
+ if(card.fx==="ash"){ toast("Ash Blossom se usa em resposta a uma busca do oponente — o app pergunta na hora certa."); return; }
+}
+async function doBattle(atkW,atkIdx,defW,defIdx){
+ var as=sideOf(atkW), ds=sideOf(defW);
+ var atk=as.field[atkIdx]; if(!atk)return;
+ /* Mirror Force baixada do defensor */
+ var mfIdx=ds.st.findIndex(function(x){return x.faceDown&&x.fx==="mirror"});
+ if(mfIdx>=0){
+   var mf=ds.st.splice(mfIdx,1)[0]; ds.gy.push(mf);
+   var victims=[]; as.field.forEach(function(m,i){if(m.pos==="ATK")victims.push(i)});
+   dlog("🪞 <b>Mirror Force!</b> "+ds.name+" ativou a armadilha baixada — todos os monstros em Ataque de "+as.name+" foram destruídos!");
+   victims.sort(function(a,b){return b-a}).forEach(function(i){destroyMonster(atkW,i,"Mirror Force")});
+   atk.attacked=true; renderDuel(); checkEnd(); return;
+ }
+ atk.attacked=true;
+ if(defIdx===null||defIdx===undefined){
+   damage(defW,effAtk(atk),"ataque direto de "+atk.name);
+   dlog("⚔️ <b>"+atk.name+"</b> atacou <b>diretamente</b>! "+effAtk(atk)+" de dano.");
+   renderDuel(); checkEnd(); return;
+ }
+ var def=ds.field[defIdx]; if(!def){renderDuel();return;}
+ if(def.pos==="DOWN"){def.pos="DEF"; dlog("🔄 "+def.name+" foi virado para cima: DEF "+def.d+".");}
+ /* Regra Yubel */
+ if(isYubel(atk)||isYubel(def)){
+   var other=isYubel(atk)?def:atk; var otherOwner=isYubel(atk)?defW:atkW;
+   dlog("👁️ Batalha com <b>Yubel</b>: Yubel não é destruído e o dono de "+other.name+" sofre o ATK dele como dano refletido!");
+   damage(otherOwner,effAtk(other),"dano refletido de Yubel");
+   renderDuel(); checkEnd(); return;
+ }
+ if(def.pos==="ATK"){
+   var da=effAtk(atk), dd=effAtk(def);
+   if(da>dd){ dlog("⚔️ "+atk.name+" ("+da+") destruiu "+def.name+" ("+dd+")!"); destroyMonster(defW,defIdx,"batalha"); damage(defW,da-dd,"diferença de batalha"); }
+   else if(da<dd){ dlog("⚔️ "+atk.name+" ("+da+") bateu em "+def.name+" ("+dd+") e foi destruído!"); destroyMonster(atkW,atkIdx,"batalha"); damage(atkW,dd-da,"diferença de batalha"); }
+   else { dlog("⚔️ "+atk.name+" e "+def.name+" têm o mesmo ATK ("+da+") — os dois são destruídos!"); destroyMonster(defW,defIdx,"batalha"); destroyMonster(atkW,atkIdx,"batalha"); }
+ } else {
+   var da2=effAtk(atk);
+   if(da2>def.d){ dlog("⚔️ "+atk.name+" ("+da2+") destruiu "+def.name+" em Defesa (DEF "+def.d+") — sem dano de batalha."); destroyMonster(defW,defIdx,"batalha"); }
+   else if(da2<def.d){ dlog("⚔️ "+atk.name+" ("+da2+") não passou da Defesa de "+def.name+" (DEF "+def.d+")."); damage(atkW,def.d-da2,"defesa maior que o ataque"); }
+   else dlog("⚔️ Ataque empatou com a Defesa ("+def.d+") — nada acontece.");
+ }
+ renderDuel(); checkEnd();
+}
+function endDuel(winnerW){
+ if(D.over)return; D.over=true; D.busy=false;
+ var youWon=winnerW==="P";
+ var res=$("duelResult"); res.classList.add("show");
+ $("duelResultTitle").textContent=D.mode==="friend"?(youWon?"Você venceu este turno final! 🏆":"Seu amigo venceu!"):(youWon?"VITÓRIA! 🏆":"DERROTA");
+ $("duelResultTitle").style.color=youWon?"var(--green)":"var(--red)";
+ var turns=D.turnNo;
+ if(D.mode==="ai"){ recordDuelStats(youWon,D.P.deckLabel||"Seu deck",D.A.deckLabel||"IA",turns,D.P.lp); }
+ $("duelResultText").innerHTML=(youWon?"Parabéns! Você reduziu os LP do oponente a 0.":"Os seus LP chegaram a 0.")+"<br>Duelo em <b>"+turns+" turnos</b> · Seu LP final: <b>"+D.P.lp+"</b> · LP do oponente: <b>"+D.A.lp+"</b>."+(D.mode==="ai"?" O resultado entrou nas suas estatísticas (seção 7).":"");
+ dlog("🏁 <b>Fim do duelo!</b> Vencedor: "+sideOf(winnerW).name+".");
+ renderDuel();
+ document.querySelector(".duel-result").scrollIntoView({behavior:"smooth"});
+}
+
+/* ===== Renderização do tabuleiro ===== */
+function zoneHTML(m,sideW,idx,kind){
+ if(!m)return '<div class="zone"></div>';
+ if(kind==="st"){
+   if(m.faceDown)return '<div class="zone filled back" data-st="'+sideW+":"+idx+'"><div class="facedown">Yu-Gi-Oh!<br>virada p/ baixo</div></div>';
+   return '<div class="zone filled'+(D&&D.selST===sideW+":"+idx?" sel":"")+'" data-st="'+sideW+":"+idx+'"><img loading="lazy" src="'+IMG(m.id)+'" alt="'+m.name+'"><div class="zstats">'+m.name+'</div></div>';
+ }
+ if(m.id===0)return '<div class="zone filled" data-mon="'+sideW+":"+idx+'" style="display:grid;place-items:center;background:#2a1a00;color:var(--gold);font-weight:800;font-size:11px;text-align:center;padding:4px">TOKEN<br>PRIMITIVO<div class="zstats" style="position:static;background:none">ATK '+effAtk(m)+' · DEF '+m.d+'</div></div>';
+ if(m.pos==="DOWN")return '<div class="zone filled back" data-mon="'+sideW+":"+idx+'"><div class="facedown">Defesa<br>virado p/ baixo</div></div>';
+ var cls="zone filled"+(m.pos==="DEF"?" def":"");
+ if(D&&D.attacker>=0&&sideW==="P"&&D.turnOf==="P"&&idx===D.attacker)cls+=" sel";
+ if(D&&D.pendingSummon&&sideW==="P"&&D.pendingSummon.chosen.indexOf(idx)>=0)cls+=" sel";
+ if(D&&D.targeting&&sideW==="A")cls+=" tgt";
+ return '<div class="'+cls+'" data-mon="'+sideW+":"+idx+'"><img loading="lazy" src="'+IMG(m.id)+'" alt="'+m.name+'"><div class="zstats">'+(m.pos==="DEF"?"DEF "+m.d:"ATK "+effAtk(m))+(m.negated?" · negado":"")+(m.id===0?"":" · "+m.name.slice(0,16))+'</div></div>';
+}
+function renderDuel(){
+ if(!D)return;
+ $("duelBoard").style.display="block";
+ function fill(id,sideW,kind){var s=sideOf(sideW); var arr=kind==="st"?s.st:s.field; var h=""; for(var i=0;i<5;i++)h+=zoneHTML(arr[i]||null,sideW,i,kind); $(id).innerHTML=h;}
+ fill("aiField","A","mon"); fill("aiST","A","st"); fill("plField","P","mon"); fill("plST","P","st");
+ $("aiTitle").textContent=(D.mode==="friend"?"Amigo — ":"IA — ")+(D.A.deckLabel||D.A.name);
+ $("aiLp").textContent=D.A.lp+" LP"; $("plLp").textContent=D.P.lp+" LP";
+ $("aiLpBar").querySelector("i").style.width=Math.max(0,D.A.lp/80)+"%"; $("plLpBar").querySelector("i").style.width=Math.max(0,D.P.lp/80)+"%";
+ $("aiLpBar").classList.toggle("low",D.A.lp<=2000); $("plLpBar").classList.toggle("low",D.P.lp<=2000);
+ $("aiPiles").innerHTML="<span>Deck: "+D.A.deck.length+"</span><span>Mão: "+D.A.hand.length+"</span><span>Cemitério: "+D.A.gy.length+"</span><span>Banidas: "+D.A.ban.length+"</span>"+(D.A.gy.length?"<span>Última no GY: "+D.A.gy[D.A.gy.length-1].name+"</span>":"");
+ $("plPiles").innerHTML="<span>Deck: "+D.P.deck.length+"</span><span>Cemitério: "+D.P.gy.length+"</span><span>Banidas: "+D.P.ban.length+"</span>"+(D.P.gy.length?"<span>Última no GY: "+D.P.gy[D.P.gy.length-1].name+"</span>":"");
+ $("aiHand").innerHTML=D.A.hand.map(function(){return "<i></i>"}).join("");
+ $("phaseTag").textContent=D.over?"Duelo encerrado":(D.turnOf==="P"?"Seu turno "+D.turnNo+" — "+(D.phase==="battle"?"Fase de Batalha":"Fase Principal"):(D.mode==="friend"?"Aguardando seu amigo":"Turno da IA "+D.turnNo+"…"));
+ $("plHand").innerHTML=D.P.hand.map(function(c,i){var st=cardStats(c); var info=/Monster/.test(c.type)?("ATK "+st.a+" · DEF "+st.d+" · Nv "+st.l):c.type.replace(" Card","");
+   return '<button class="handcard'+(D.selHand===i?" sel":"")+'" data-hand="'+i+'"><img loading="lazy" src="'+IMG(c.id)+'" alt="'+c.name+'"><div class="hn">'+c.name+'</div><div class="hs">'+info+'</div></button>'}).join("");
+ document.querySelectorAll("[data-hand]").forEach(function(b){b.onclick=function(){if(D.busy||D.turnOf!=="P"||D.over)return; D.selHand=+b.dataset.hand; D.attacker=-1; renderDuel();}});
+ document.querySelectorAll("[data-mon]").forEach(function(z){z.onclick=function(){onZoneTap(z.dataset.mon)}});
+ document.querySelectorAll("[data-st]").forEach(function(z){z.onclick=function(){onSTTap(z.dataset.st)}});
+ $("btnToBattle").disabled=!(D.turnOf==="P"&&D.phase==="main"&&!D.busy&&!D.over)&&true;
+ $("btnToBattle").style.opacity=(D.turnOf==="P"&&D.phase==="main"&&!D.busy&&!D.over)?"1":".45";
+ $("btnEndTurn").style.opacity=(D.turnOf==="P"&&!D.busy&&!D.over)?"1":".45";
+ renderActions();
+ dlogRenderOnly();
+}
+function dlogRenderOnly(){var el=$("duelLog"); if(el&&D)el.innerHTML=D.log.slice(0,80).map(function(x){return "<div>"+x+"</div>"}).join("")}
+function onSTTap(key){
+ if(!D||D.busy||D.over)return; var p=key.split(":"),w=p[0],idx=+p[1];
+ if(w==="P"&&D.turnOf==="P"){ D.selST=key; renderDuel(); }
+ else if(w==="A"){ var m=D.A.st[idx]; if(m&&!m.faceDown)openCard(m.id); }
+}
+function onZoneTap(key){
+ if(!D||D.busy||D.over)return; var p=key.split(":"),w=p[0],idx=+p[1];
+ if(D.targeting&&w==="A"&&D.turnOf==="P"){ applyTarget("P",idx); return; }
+ if(D.pendingSummon&&w==="P"){
+   var pos=D.pendingSummon.chosen.indexOf(idx);
+   if(pos>=0)D.pendingSummon.chosen.splice(pos,1); else if(D.pendingSummon.chosen.length<D.pendingSummon.need)D.pendingSummon.chosen.push(idx);
+   renderDuel(); return;
+ }
+ if(w==="P"&&D.turnOf==="P"&&D.phase==="battle"){
+   var m=D.P.field[idx];
+   if(m&&m.pos==="ATK"&&!m.attacked&&!D.P.noAttack){ D.attacker=idx; dlog("⚔️ "+m.name+" pronto para atacar — toque num monstro da IA ou em “Ataque direto”."); }
+   renderDuel(); return;
+ }
+ if(w==="A"&&D.turnOf==="P"&&D.phase==="battle"&&D.attacker>=0){ doBattle("P",D.attacker,"A",idx); D.attacker=-1; return; }
+ if(w==="P"&&D.turnOf==="P"&&D.phase==="main"){ D.selField=idx; renderDuel(); return; }
+ var mm=sideOf(w).field[idx]; if(mm&&mm.pos!=="DOWN")openCard(mm.id);
+}
+function renderActions(){
+ var box=$("duelActions"); if(!D){box.innerHTML="";return;}
+ var h="";
+ var myTurn=D.turnOf==="P"&&!D.busy&&!D.over;
+ if(D.pendingSummon&&myTurn){
+   var ps=D.pendingSummon;
+   h+='<div class="duel-prompt show">⭐ Invocando <b>'+ps.card.name+'</b> (Nv '+ps.card.l+'): toque em <b>'+ps.need+' monstro(s) seu(s)</b> para tributar ('+ps.chosen.length+'/'+ps.need+' escolhidos).<div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="actConfirmSummon" style="flex:1;min-width:120px" '+(ps.chosen.length===ps.need?"":"disabled style='opacity:.45;flex:1;min-width:120px'")+'">Confirmar invocação</button><button class="btn-ghost" id="actCancelSummon" style="flex:1;min-width:120px">Cancelar</button></div></div>';
+   box.innerHTML=h;
+   var cb=$("actConfirmSummon"); if(cb)cb.onclick=function(){var p2=D.pendingSummon; D.pendingSummon=null; doSummon("P",p2.handIdx,p2.pos,p2.chosen)};
+   $("actCancelSummon").onclick=function(){D.pendingSummon=null; renderDuel()};
+   return;
+ }
+ if(!myTurn){box.innerHTML=D.busy?'<p class="msg" style="margin:0">A IA está jogando…</p>':""; return;}
+ if(D.targeting){box.innerHTML='<p class="msg" style="margin:0">🎯 Toque num monstro do oponente para aplicar o efeito.</p>'; return;}
+ if(D.phase==="battle"){
+   if(D.attacker>=0){ var am=D.P.field[D.attacker];
+     h+='<div class="row">';
+     if(!D.A.field.length)h+='<button class="btn" id="actDirect">⚔️ Ataque direto com '+am.name+' ('+effAtk(am)+')</button>';
+     else h+='<span class="msg" style="margin:0">Toque num monstro da IA para atacar com <b style="color:var(--gold)">'+am.name+'</b>.</span>';
+     h+='<button class="btn-ghost" id="actCancelAtk">Cancelar ataque</button></div>';
+   } else h+='<p class="msg" style="margin:0">Fase de Batalha: toque num monstro seu em Posição de Ataque e depois no alvo. Quem está em Defesa ou já atacou não ataca.</p>';
+   box.innerHTML=h;
+   var db=$("actDirect"); if(db)db.onclick=async function(){var ai=D.attacker; D.attacker=-1; await doBattle("P",ai,"A",null)};
+   var ca=$("actCancelAtk"); if(ca)ca.onclick=function(){D.attacker=-1; renderDuel()};
+   return;
+ }
+ /* Fase principal */
+ if(D.selST){
+   var sp=D.selST.split(":"); if(sp[0]==="P"){ var sc=D.P.st[+sp[1]];
+     if(sc){ h+='<div class="row"><span class="msg" style="margin:0;align-self:center"><b style="color:var(--gold)">'+(sc.faceDown?"Carta baixada":sc.name)+'</b></span>';
+       if(!(sc.faceDown&&sc.setTurn===D.turnNo&&/Trap/.test(sc.type)))h+='<button class="btn" id="actFieldST">Ativar '+(sc.faceDown?"esta carta":sc.name)+'</button>';
+       else h+='<span class="msg" style="margin:0">Armadilha baixada neste turno só pode ser ativada no próximo.</span>';
+       h+='<button class="btn-ghost" id="actDeselST">Fechar</button></div>'; }
+   }
+   box.innerHTML=h;
+   var fb=$("actFieldST"); if(fb)fb.onclick=function(){var i=+D.selST.split(":")[1]; D.selST=null; activateFieldST("P",i)};
+   var ds2=$("actDeselST"); if(ds2)ds2.onclick=function(){D.selST=null; renderDuel()};
+   return;
+ }
+ if(D.selField>=0&&D.P.field[D.selField]){
+   var fm=D.P.field[D.selField];
+   h+='<div class="row"><span class="msg" style="margin:0;align-self:center"><b style="color:var(--gold)">'+fm.name+'</b> ('+effAtk(fm)+"/"+fm.d+")</span>";
+   if(!fm.changed&&fm.pos!=="DOWN")h+='<button class="btn" id="actChangePos">Mudar posição</button>';
+   h+='<button class="btn-ghost" id="actCardInfo">Ver efeito</button><button class="btn-ghost" id="actDeselF">Fechar</button></div>';
+   box.innerHTML=h;
+   var cp=$("actChangePos"); if(cp)cp.onclick=function(){var m=D.P.field[D.selField]; m.pos=m.pos==="ATK"?"DEF":"ATK"; m.changed=true; dlog("🔄 "+m.name+" mudou para Posição de "+(m.pos==="ATK"?"Ataque":"Defesa")+"."); renderDuel()};
+   $("actCardInfo").onclick=function(){openCard(fm.id)};
+   $("actDeselF").onclick=function(){D.selField=-1; renderDuel()};
+   return;
+ }
+ if(D.selHand>=0&&D.P.hand[D.selHand]){
+   var c=D.P.hand[D.selHand]; var isMon=/Monster/.test(c.type);
+   h+='<div class="row"><span class="msg" style="margin:0;align-self:center"><b style="color:var(--gold)">'+c.name+'</b></span>';
+   if(isMon){
+     if(c.fx==="nibiru")h+='<button class="btn" id="actHandFx">☄️ Ativar Nibiru (tributa o campo todo)</button>';
+     else if(c.fx==="shifter")h+='<button class="btn" id="actHandFx">🌀 Ativar Dimension Shifter da mão</button>';
+     else if(c.fx==="ash")h+='<span class="msg" style="margin:0">Ash Blossom é resposta: o app pergunta quando o oponente buscar.</span>';
+     if(canNormal("P")&&D.P.field.length<5)h+='<button class="btn" id="actSummonAtk">Invocar em Ataque</button><button class="btn-ghost" id="actSummonDef">Colocar em Defesa (p/ baixo)</button>';
+     else if(!canNormal("P"))h+='<span class="msg" style="margin:0">Você já usou sua Invocação-Normal deste turno.</span>';
+   } else if(/Spell/.test(c.type)){
+     h+='<button class="btn" id="actSpell">Ativar magia</button><button class="btn-ghost" id="actSet">Baixar</button>';
+   } else {
+     if(c.fx==="imperm")h+='<button class="btn" id="actSpell">Ativar Impermanence da mão</button>';
+     h+='<button class="btn-ghost" id="actSet">Baixar armadilha</button>';
+   }
+   h+='<button class="btn-ghost" id="actInfo">ⓘ Efeito</button></div>';
+   box.innerHTML=h;
+   var sa=$("actSummonAtk"); if(sa)sa.onclick=function(){trySummon("ATK")};
+   var sd=$("actSummonDef"); if(sd)sd.onclick=function(){trySummon("DOWN")};
+   var sp2=$("actSpell"); if(sp2)sp2.onclick=function(){var i=D.selHand; D.selHand=-1; activateSpellFromHand("P",i)};
+   var st2=$("actSet"); if(st2)st2.onclick=function(){var i=D.selHand; D.selHand=-1; setFromHand("P",i)};
+   var hf=$("actHandFx"); if(hf)hf.onclick=function(){var i=D.selHand; D.selHand=-1; useHandEffect("P",i)};
+   $("actInfo").onclick=function(){openCard(c.id)};
+   return;
+ }
+ box.innerHTML='<p class="msg" style="margin:0">Toque numa carta da sua mão para invocar, baixar ou ativar. Toque num monstro seu em campo para mudar a posição.</p>';
+}
+function trySummon(pos){
+ var i=D.selHand; var c=D.P.hand[i]; if(!c)return;
+ var need=tributeNeed(c);
+ /* Kashtira/Fenrir etc se invocam especialmente na vida real; simplificação: Nv 7+ sem tributo se o campo estiver vazio do seu lado? Mantém tributo padrão, exceto Fenrir/Unicorn com campo vazio */
+ if((c.id===32909498||c.id===68304193)&&D.P.field.length===0)need=0;
+ if(need===0){ D.selHand=-1; doSummon("P",i,pos,[]); return; }
+ if(D.P.field.length<need){toast("Você precisa de "+need+" monstro(s) em campo para tributar"); return;}
+ D.pendingSummon={handIdx:i,pos:pos,need:need,chosen:[],card:c}; renderDuel();
+}
+/* ===== Turno da IA ===== */
+async function aiTurn(){
+ if(!D||D.over)return; D.busy=true; renderDuel();
+ var A="A", P="P", s=D.A;
+ await sleep(650);
+ /* magias */
+ for(var i=s.hand.length-1;i>=0;i--){
+   var c=s.hand[i]; if(!/Spell/.test(c.type))continue;
+   var use=false;
+   if(c.fx==="raigeki"&&D.P.field.length>=1)use=true;
+   if(c.fx==="darkhole"&&D.P.field.length>s.field.length)use=true;
+   if(c.fx==="duster"&&D.P.st.length>=1)use=true;
+   if(c.fx==="draw2"||c.fx==="draw1"||c.fx==="searchAny")use=true;
+   if(c.fx==="reborn"&&s.gy.some(function(m){return /Monster/.test(m.type)})&&s.field.length<5)use=true;
+   if(!use)continue;
+   s.hand.splice(i,1); dlog("✨ A IA ativou <b>"+c.name+"</b>.");
+   if(c.fx==="fissure"||c.fx==="drain"){c.faceDown=false; s.st.push(c); await resolveFx(A,c,null);} else {await resolveFx(A,c,null); s.gy.push(c);}
+   renderDuel(); if(checkEnd()){D.busy=false;return;}
+   await sleep(550);
+ }
+ /* shifter da mão */
+ var shIdx=s.hand.findIndex(function(c){return c.fx==="shifter"});
+ if(shIdx>=0&&Math.random()<0.7){await useHandEffect(A,shIdx); await sleep(400);}
+ /* invocar: o mais forte invocável */
+ var guard=0;
+ while(canNormal(A)&&s.field.length<5&&guard++<3){
+   var best=-1,bestScore=-1;
+   s.hand.forEach(function(c,idx){ if(!/Monster/.test(c.type)||c.fx==="ash"||c.fx==="nibiru")return; var need=tributeNeed(c); if((c.id===32909498||c.id===68304193)&&s.field.length===0)need=0; if(need>s.field.length)return; var score=c.a-need*700; if(score>bestScore){bestScore=score;best=idx;} });
+   if(best<0)break;
+   var card=s.hand[best]; var nd=tributeNeed(card); if((card.id===32909498||card.id===68304193)&&s.field.length===0)nd=0;
+   var trib=[]; if(nd>0){ var sorted=s.field.map(function(m,ix){return [effAtk(m),ix]}).sort(function(a,b){return a[0]-b[0]}); for(var t=0;t<nd;t++)trib.push(sorted[t][1]); }
+   var pos=(card.d>card.a&&card.a<1000)||isYubel(card)?"ATK":"ATK";
+   doSummon(A,best,pos,trib);
+   await sleep(550);
+   if(!canNormal(A))break;
+ }
+ /* baixar armadilhas */
+ for(var j=s.hand.length-1;j>=0;j--){ var tc=s.hand[j]; if(/Trap/.test(tc.type)&&s.st.length<5){ setFromHand(A,j); await sleep(300);} }
+ /* batalha */
+ var firstTurnBattleBlocked=(D.turnNo===1&&D.first==="A");
+ if(!firstTurnBattleBlocked&&!s.noAttack){
+   D.phase="battle"; renderDuel(); await sleep(500);
+   for(var fi=0;fi<s.field.length;fi++){
+     var m=s.field[fi]; if(!m||m.pos!=="ATK"||m.attacked)continue;
+     if(checkEnd())break;
+     var target=-1;
+     if(!D.P.field.length){ await doBattle(A,fi,P,null); }
+     else {
+       var bestT=-1,bestVal=-1e9;
+       D.P.field.forEach(function(pm,pi){ var val; if(isYubel(m)){val=effAtk(pm);} else if(pm.pos==="ATK"){val=effAtk(m)>effAtk(pm)?(effAtk(pm)+500):(effAtk(m)===effAtk(pm)?0:-1e8);} else {val=effAtk(m)>pm.d?400:-1e8;}
+         if(val>bestVal){bestVal=val;bestT=pi;} });
+       if(bestVal>-1e8){ await doBattle(A,fi,P,bestT); }
+     }
+     await sleep(600);
+     if(D.over){D.busy=false;return;}
+   }
+ }
+ if(D.shifterTurns>0)D.shifterTurns--;
+ D.busy=false;
+ if(checkEnd())return;
+ D.turnNo++;
+ startTurn("P");
+}
+$("btnToBattle").onclick=function(){ if(!D||D.turnOf!=="P"||D.busy||D.over)return; if(D.turnNo===1&&D.first==="P"){toast("No primeiro turno do duelo não há Fase de Batalha"); return;} D.phase="battle"; D.selHand=-1; dlog("⚔️ Você entrou na <b>Fase de Batalha</b>."); renderDuel(); };
+$("btnEndTurn").onclick=function(){
+ if(!D||D.turnOf!=="P"||D.busy||D.over)return;
+ dlog("⏭️ Você terminou o turno (Fase Final).");
+ if(D.shifterTurns>0)D.shifterTurns--;
+ if(D.mode==="friend"){ finishFriendTurn(); return; }
+ D.turnNo++; startTurn("A"); aiTurn();
+};
+/* ===== Início do duelo ===== */
+function launchDuel(cfg){
+ uidC=1;
+ D={mode:cfg.mode,P:cfg.P,A:cfg.A,turnNo:1,first:cfg.first,turnOf:cfg.first,phase:"main",busy:false,over:false,log:[],selHand:-1,selField:-1,selST:null,attacker:-1,targeting:null,pendingSummon:null,shifterTurns:0,shifterBy:null,noAttackFor:null,localAbs:cfg.localAbs||1,needJoin:!!cfg.needJoin,deckLabels:cfg.deckLabels||{}};
+ D.P.deckLabel=cfg.pLabel; D.A.deckLabel=cfg.aLabel;
+ $("duelResult").classList.remove("show");
+ $("friendOut").style.display="none";
+ for(var i=0;i<5;i++){ if(D.P.deck.length)D.P.hand.push(D.P.deck.pop()); if(D.A.deck.length&&!cfg.needJoin)D.A.hand.push(D.A.deck.pop()); }
+ dlog("🏟️ <b>Duelo iniciado!</b> Você ("+cfg.pLabel+") vs "+(cfg.mode==="friend"?"seu amigo":"a IA")+" ("+cfg.aLabel+"). Cada um com 8000 LP e 5 cartas.");
+ if(cfg.mode==="friend"&&cfg.needJoin)dlog("Seu amigo ainda vai escolher o deck dele quando abrir o link — ele entra com 5 cartas e 8000 LP.");
+ startTurn(cfg.first);
+ if(cfg.mode==="ai"&&cfg.first==="A")aiTurn();
+ document.querySelector(".board").scrollIntoView({behavior:"smooth"});
+}
+function startAiDuel(){
+ var pk=$("selPlayerDeck").value, ek=$("selEnemyDeck").value;
+ var pd=playerDeckListForDuel(pk); if(!pd){toast("Deck inválido");return;}
+ var ed=ENEMY_DUEL[ek];
+ launchDuel({mode:"ai",P:newSide("Você",pd.list),A:newSide("IA",ed.cards),first:$("selFirst").value,pLabel:pd.label,aLabel:ed.label});
+}
+$("btnStartDuel").onclick=startAiDuel;
+$("btnRematch").onclick=function(){ if(D&&D.mode==="friend"){$("friendCodeIn").value=""; toast("Para revanche com amigo, crie um duelo novo na seção 12"); document.getElementById("btnFriendCreate").scrollIntoView({behavior:"smooth"}); return;} startAiDuel(); };
+$("btnChangeDecks").onclick=function(){ document.querySelector(".duel-setup").scrollIntoView({behavior:"smooth"}); };
+
+/* ===== Teste de mão inicial ===== */
+var STARTER_IDS={1225009:1,75730490:1,18940725:1,54334420:1,32909498:1,68304193:1,31149212:1,9674034:1,25801745:1,39931513:1,8633261:1};
+var HANDTRAP_IDS={14558127:1,10045474:1,91800273:1,94145021:1,73642296:1,97268402:1,24508238:1,27204311:1};
+var BRICK_IDS={81497285:1,2347656:1,9822220:1,80611581:1,29587993:1,69327790:1,94392192:1,78534861:1,48452496:1,78371393:1,90829280:1};
+$("btnDrawHand").onclick=function(){
+ var d=state.decks[state.deckKey]; var pool=[];
+ d.main.forEach(function(c){for(var i=0;i<c.qty;i++)pool.push(c)});
+ shuffle(pool); var hand=pool.slice(0,5);
+ $("handTest").innerHTML=hand.map(function(c){return '<div class="hc"><img loading="lazy" src="'+IMG(c.id)+'" alt="'+c.name+'" data-detail="'+c.id+'"><div class="hn">'+c.name+'</div></div>'}).join("");
+ document.querySelectorAll("#handTest [data-detail]").forEach(function(im){im.onclick=function(){openCard(+im.dataset.detail)}});
+ var starters=[],traps=[],bricks=[],others=[];
+ hand.forEach(function(c){var st=cardStats(c);
+   if(STARTER_IDS[c.id]||st.fx==="searchAny"||st.fx==="draw2"||st.fx==="welcome")starters.push(c.name);
+   else if(HANDTRAP_IDS[c.id])traps.push(c.name);
+   else if(BRICK_IDS[c.id])bricks.push(c.name);
+   else others.push(c.name);});
+ var score=starters.length*2.2+traps.length*1.4+others.filter(function(n){return true}).length*0.4-bricks.length*(starters.length?0.5:1.3);
+ var verdict,cls,advice;
+ if(score>=5){verdict="MÃO BOA ✅"; cls="good"; advice="Dá para jogar o plano A do deck. Indo primeiro: faça a linha do starter e termine com as armadilhas/respostas baixadas. Indo segundo: segure as handtraps para a primeira busca e a primeira invocação importante do oponente.";}
+ else if(score>=2.8){verdict="MÃO MÉDIA ⚠️"; cls=""; advice="Joga, mas sem folga: priorize baixar as armadilhas e guardar qualquer handtrap para o motor do oponente. Se o starter for parado, seu plano B é controlar o jogo até comprar a próxima peça do combo.";}
+ else{verdict="MÃO RUIM ❌"; cls="bad"; advice="Mão lenta ou com tijolo: indo primeiro, baixe tudo que der e passe — sobreviver ao turno 2 é a missão. Indo segundo, suas respostas precisam render o dobro: use cada negação só no efeito que liga o combo dele, nunca na primeira carta qualquer.";}
+ if(!starters.length)advice+=" <strong>Faltou starter</strong> — nenhuma carta inicia o combo sozinha, então o valor da mão está nas respostas.";
+ if(!traps.length&&!/Trap/.test(hand.map(function(c){return c.type}).join()))advice+=" E você ficou <strong>sem nenhuma resposta</strong> para o turno do oponente — cuidado redobrado.";
+ $("handVerdict").innerHTML='<div class="verdict '+cls+'"><strong>'+verdict+'</strong> (nota '+score.toFixed(1).replace(".",",")+')<br>'
+  +(starters.length?'<strong>Starter(s):</strong> '+starters.join(", ")+'.<br>':"")
+  +(traps.length?'<strong>Resposta(s)/handtrap(s):</strong> '+traps.join(", ")+'.<br>':"")
+  +(bricks.length?'<strong>Tijolo(s) na mão:</strong> '+bricks.join(", ")+' — carta forte que não entra sozinha.<br>':"")
+  +advice+'</div>';
+};
+/* ===== Importar .ydk ===== */
+function parseYdk(text){
+ var secs={main:[],extra:[],side:[]}, cur=null;
+ text.split(/\r?\n/).forEach(function(line){line=line.trim();
+  if(line==="#main")cur="main"; else if(line==="#extra")cur="extra"; else if(line==="!side")cur="side";
+  else if(/^\d+$/.test(line)&&cur)secs[cur].push(+line);});
+ return secs;
+}
+function buildDeckFromIdSections(secs,name,desc){
+ var ids=[]; ["main","extra","side"].forEach(function(s){secs[s].forEach(function(id){ids.push(id)})});
+ return fetchCardsByIds(ids).then(function(){
+  var out={name:name,desc:desc,main:[],extra:[],side:[]};
+  ["main","extra","side"].forEach(function(s){var map={}; secs[s].forEach(function(id){map[id]=(map[id]||0)+1});
+   Object.keys(map).forEach(function(id){var base=cardIndexLookup(+id); out[s].push(C(+id,base.name,base.type,base.price||0,map[id]))});});
+  return out;
+ });
+}
+function registerCustomDeck(key,deck){
+ state.decks[key]=deck; state.deckKey=key; state.tab="main"; syncTabs(); renderDeck();
+ var sel=$("selPlayerDeck"); var exists=false; for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===key)exists=true;
+ if(!exists){var o=document.createElement("option"); o.value=key; o.textContent=deck.name; sel.appendChild(o);}
+ sel.value=key;
+}
+$("btnImportYdk").onclick=function(){$("fileYdk").click()};
+$("fileYdk").addEventListener("change",function(){
+ var f=this.files[0]; if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){
+   var secs=parseYdk(rd.result);
+   var total=secs.main.length+secs.extra.length+secs.side.length;
+   if(!total){$("importMsg").textContent="Não encontrei cartas nesse arquivo. Confira se é um .ydk válido (linhas #main, #extra e !side com os códigos das cartas)."; return;}
+   $("importMsg").textContent="Lendo "+total+" cartas e buscando nomes e imagens na API…";
+   buildDeckFromIdSections(secs,"Deck importado (.ydk)","Deck carregado do arquivo "+f.name+" — Main, Extra e Side vindos do seu .ydk.").then(function(deck){
+     registerCustomDeck("imported",deck);
+     $("importMsg").textContent="✅ Deck importado! Ele já está montado na seção 3 e selecionado para o duelo contra a IA.";
+     document.querySelector(".builder-head").scrollIntoView({behavior:"smooth"});
+   });
+ };
+ rd.readAsText(f); this.value="";
+});
+/* ===== Compartilhar deck por código ===== */
+var lastShareCode="";
+function genShareCode(){
+ var d=state.decks[state.deckKey];
+ function sec(s){return d[s].map(function(c){return c.id+"x"+c.qty}).join(",")}
+ var payload=sec("main")+"|"+sec("extra")+"|"+sec("side");
+ lastShareCode="DDA1."+b64enc(payload);
+ $("shareCodeOut").value=lastShareCode;
+ $("shareMsg").textContent="Código gerado para “"+(d.name||DECKS[state.deckKey].name)+"”. Mande para seu amigo colar aqui.";
+ return lastShareCode;
+}
+$("btnGenCode").onclick=genShareCode;
+$("btnWaCode").onclick=function(){
+ var code=lastShareCode||genShareCode();
+ var msg="Meu deck no Duel Deck AI 🎴\nCódigo: "+code+"\nCola esse código em “Compartilhar deck por código” no app para carregar o deck igualzinho.";
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+};
+$("btnLoadCode").onclick=function(){
+ var raw=($("shareCodeIn").value||"").trim();
+ var quick={"DDA-LAB":"labrynth","DDA-KAS":"kashtira","DDA-FLO":"floo"};
+ if(quick[raw.toUpperCase()]){ state.deckKey=quick[raw.toUpperCase()]; state.tab="main"; syncTabs(); renderDeck(); $("shareMsg").textContent="✅ Deck pronto carregado: "+DECKS[state.deckKey].name+"."; document.querySelector(".builder-head").scrollIntoView({behavior:"smooth"}); return; }
+ var m=raw.match(/DDA1\.[A-Za-z0-9\-_]+/);
+ if(!m){$("shareMsg").textContent="Código não reconhecido. Confira se copiou o código inteiro (começa com DDA1.) ou use um código rápido: DDA-LAB, DDA-KAS, DDA-FLO."; return;}
+ try{
+   var payload=b64dec(m[0].slice(5)); var parts=payload.split("|");
+   var secs={main:[],extra:[],side:[]};
+   ["main","extra","side"].forEach(function(s,i){ (parts[i]||"").split(",").filter(Boolean).forEach(function(pair){var kv=pair.split("x"); var id=+kv[0],q=+kv[1]||1; for(var j=0;j<q;j++)secs[s].push(id);});});
+   $("shareMsg").textContent="Carregando o deck do código e buscando as cartas na API…";
+   buildDeckFromIdSections(secs,"Deck de um amigo (código)","Deck carregado pelo código compartilhado — confira as quantidades e ajuste do seu jeito.").then(function(deck){
+     registerCustomDeck("shared",deck);
+     $("shareMsg").textContent="✅ Deck do seu amigo carregado e montado na seção 3!";
+     document.querySelector(".builder-head").scrollIntoView({behavior:"smooth"});
+   });
+ }catch(e){ $("shareMsg").textContent="Não consegui ler esse código — ele pode estar incompleto. Peça para seu amigo gerar e mandar de novo."; }
+};
+/* ===== Escanear carta (câmera + código de 8 dígitos) ===== */
+$("btnScan").onclick=function(){$("fileScan").click()};
+$("fileScan").addEventListener("change",function(){
+ var f=this.files[0]; if(!f)return;
+ var img=$("scanPreview"); img.src=URL.createObjectURL(f); img.style.display="block";
+ $("scanMsg").textContent="Foto capturada! Agora digite o código de 8 dígitos do canto inferior esquerdo da carta na foto e toque em “Buscar carta”.";
+ $("scanCode").focus(); this.value="";
+});
+$("btnScanLookup").onclick=function(){
+ var raw=($("scanCode").value||"").replace(/\D/g,"");
+ if(raw.length<6){$("scanMsg").textContent="Digite o código da carta (6 a 8 dígitos, ex.: 14558127 para Ash Blossom)."; return;}
+ var id=parseInt(raw,10);
+ $("scanMsg").textContent="Buscando a carta #"+id+" na API…"; $("scanResult").innerHTML="";
+ fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?id="+id).then(function(r){if(!r.ok)throw 0; return r.json()}).then(function(j){
+   var c=j.data[0]; cacheCard(c);
+   var price=c.card_prices&&c.card_prices[0]?parseFloat(c.card_prices[0].tcgplayer_price)||0:0;
+   var isExtra=/Fusion|Synchro|XYZ|Link/.test(c.type);
+   $("scanMsg").textContent="Carta encontrada: "+c.name+". Adicione ao deck ou marque na sua coleção.";
+   $("scanResult").innerHTML='<div class="res"><img loading="lazy" src="'+c.card_images[0].image_url_small+'" alt="'+c.name+'" data-detail="'+c.id+'"><div class="info"><div class="nm">'+c.name+'</div><div class="tp">'+c.type+'</div><div class="pr">'+money(price)+'</div><button class="add" id="scanAdd">+ Adicionar ao '+(isExtra?"Extra":"Main")+'</button><button class="add" id="scanColl" style="margin-top:6px">✓ Marcar na coleção</button></div></div>';
+   document.querySelector("#scanResult [data-detail]").onclick=function(){openCard(c.id)};
+   $("scanAdd").onclick=function(){addCard({id:c.id,name:c.name,type:c.type,price:price,sec:isExtra?"extra":"main"})};
+   $("scanColl").onclick=function(){state.collection[c.id]=1; renderDeck(); renderCollectionSummary(); toast(c.name+" marcada na sua coleção ✓")};
+ }).catch(function(){$("scanMsg").textContent="Nenhuma carta com o código "+raw+". Confira os dígitos na foto — o código fica no canto inferior esquerdo da carta.";});
+};
+/* ===== Duelar com um amigo: estado por link/código ===== */
+function serSide(s){ if(!s)return null; return {lp:s.lp,
+ deck:s.deck.map(function(c){return c.id}), hand:s.hand.map(function(c){return c.id}),
+ field:s.field.map(function(m){return {i:m.id,p:m.pos,n:m.negated?1:0}}),
+ st:s.st.map(function(m){return {i:m.id,f:m.faceDown?1:0}}),
+ gy:s.gy.map(function(c){return c.id}), ban:s.ban.map(function(c){return c.id})};}
+function deserSide(name,data){
+ var s={name:name,lp:data?data.lp:8000,deck:[],hand:[],field:[],st:[],gy:[],ban:[],normalUsed:0,noAttack:false};
+ if(!data)return s;
+ function inst(id){return mkInst(cardIndexLookup(id))}
+ s.deck=data.deck.map(inst); s.hand=data.hand.map(inst); s.gy=data.gy.map(inst); s.ban=data.ban.map(inst);
+ s.field=data.field.map(function(f){var m=inst(f.i); m.pos=f.p; m.negated=!!f.n; m.attacked=false; return m});
+ s.st=data.st.map(function(f){var m=inst(f.i); m.faceDown=!!f.f; return m});
+ return s;
+}
+function encodeFriendState(){
+ var nextAbs=D.localAbs===1?2:1;
+ var abs={}; abs[D.localAbs]=serSide(D.P); abs[nextAbs===D.localAbs?D.localAbs:nextAbs]=null;
+ var pSide=D.P, aSide=D.A;
+ var s1=D.localAbs===1?pSide:aSide, s2=D.localAbs===1?aSide:pSide;
+ var labels={}; labels[D.localAbs]=D.P.deckLabel; labels[nextAbs]=D.A.deckLabel;
+ var st={v:1,t:D.turnNo+1,next:nextAbs,needJoin:!!D.needJoin,labels:labels,s1:serSide(s1),s2:D.needJoin?null:serSide(s2),log:D.log.slice(0,10)};
+ return "DDA-DUELO1."+b64enc(JSON.stringify(st));
+}
+function finishFriendTurn(){
+ if(checkEnd())return;
+ var code=encodeFriendState();
+ var link="#duelo="+code;
+ try{history.replaceState(null,"",link);}catch(e){}
+ $("friendLinkOut").value=link;
+ $("friendCodeOut").value=code;
+ var waMsg="É a sua vez no nosso duelo de Yu-Gi-Oh! 🎴\nAbre o Duel Deck AI, vai em “Duelar com um amigo”, cola este código e joga seu turno:\n"+code+"\n(Ou toca no link do duelo, se ele abrir o app direto.)";
+ $("btnFriendWa").href="https://wa.me/?text="+encodeURIComponent(waMsg);
+ $("friendOut").style.display="block";
+ D.busy=true; D.turnOf="A";
+ dlog("📨 Turno encerrado e embalado no link/código — envie para seu amigo jogar o turno dele.");
+ renderDuel();
+ $("friendOut").scrollIntoView({behavior:"smooth"});
+ toast("Link do duelo gerado! Envie para seu amigo.");
+}
+$("btnFriendCopy").onclick=function(){var v=$("friendLinkOut").value; if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast("Link copiado!")},function(){toast("Copie manualmente no campo")}); };
+$("btnFriendCopyCode").onclick=function(){var v=$("friendCodeOut").value; if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast("Código copiado!")},function(){toast("Copie manualmente no campo")}); };
+$("btnFriendCreate").onclick=function(){
+ var pd=playerDeckListForDuel($("selFriendDeck").value); if(!pd){toast("Deck inválido");return;}
+ var P=newSide("Você",pd.list);
+ var A=newSide("Amigo",[]); 
+ launchDuel({mode:"friend",P:P,A:A,first:"P",pLabel:pd.label,aLabel:"Deck do amigo (ele escolhe ao abrir o link)",localAbs:1,needJoin:true});
+ toast("Duelo criado! Jogue seu turno e termine para gerar o link.");
+};
+var pendingFriend=null;
+function loadFriendFromText(raw,fromLink){
+ var m=(raw||"").match(/DDA-DUELO1\.[A-Za-z0-9\-_]+/);
+ if(!m){$("friendMsg").textContent="Não encontrei um código de duelo válido aí. Confira se copiou o link ou o código inteiro (começa com DDA-DUELO1.)."; return;}
+ var st; try{st=JSON.parse(b64dec(m[0].slice("DDA-DUELO1.".length)))}catch(e){$("friendMsg").textContent="Esse código de duelo está incompleto ou corrompido. Peça um novo link ao seu amigo."; return;}
+ var ids=[]; [st.s1,st.s2].forEach(function(s){if(!s)return; s.deck.concat(s.hand,s.gy,s.ban).forEach(function(id){ids.push(id)}); s.field.forEach(function(f){ids.push(f.i)}); s.st.forEach(function(f){ids.push(f.i)});});
+ $("friendMsg").textContent="Carregando o duelo e buscando as cartas na API…";
+ fetchCardsByIds(ids).then(function(){
+   pendingFriend=st;
+   if(st.needJoin){ $("friendJoinBox").style.display="block"; $("friendMsg").textContent="Duelo encontrado! Ele foi criado por "+(st.labels[1]||"seu amigo")+" e ainda falta o seu deck — escolha acima e toque em “Entrar no duelo”."; $("friendJoinBox").scrollIntoView({behavior:"smooth"}); return; }
+   beginFriendTurn(st,null);
+ });
+}
+function beginFriendTurn(st,joinDeckList){
+ var localAbs=st.next;
+ var mineData=localAbs===1?st.s1:st.s2, oppData=localAbs===1?st.s2:st.s1;
+ var P,A;
+ if(joinDeckList){ P=newSide("Você",joinDeckList.list); for(var i=0;i<5;i++)if(P.deck.length)P.hand.push(P.deck.pop()); P.deckLabel=joinDeckList.label; }
+ else { P=deserSide("Você",mineData); P.deckLabel=st.labels[localAbs]; }
+ A=deserSide("Amigo",oppData); A.deckLabel=st.labels[localAbs===1?2:1];
+ uidC=1000;
+ D={mode:"friend",P:P,A:A,turnNo:st.t,first:localAbs===1?"P":"A",turnOf:"P",phase:"main",busy:false,over:false,log:(st.log||[]).slice().reverse(),selHand:-1,selField:-1,selST:null,attacker:-1,targeting:null,pendingSummon:null,shifterTurns:0,shifterBy:null,noAttackFor:null,localAbs:localAbs,needJoin:false,deckLabels:st.labels};
+ $("duelResult").classList.remove("show"); $("friendOut").style.display="none"; $("friendJoinBox").style.display="none";
+ dlog("📩 <b>Duelo com amigo carregado!</b> Turno "+st.t+" — é a sua vez, com "+(st.labels[localAbs]||"seu deck")+" contra "+(st.labels[localAbs===1?2:1]||"o deck dele")+".");
+ startTurn("P");
+ $("friendMsg").textContent="✅ Duelo carregado — é o seu turno no tabuleiro da seção 6. Ao terminar, o novo link aparece aqui na seção 12.";
+ document.querySelector(".board").scrollIntoView({behavior:"smooth"});
+}
+$("btnFriendLoad").onclick=function(){loadFriendFromText($("friendCodeIn").value,false)};
+$("btnFriendJoin").onclick=function(){
+ if(!pendingFriend)return;
+ var pd=playerDeckListForDuel($("selJoinDeck").value); if(!pd){toast("Deck inválido");return;}
+ var st=pendingFriend; pendingFriend=null; st.needJoin=false;
+ beginFriendTurn(st,pd);
+};
+/* ===== Inicialização das seções novas ===== */
+var _renderEnemiesOrig=renderEnemies;
+renderEnemies=function(){_renderEnemiesOrig(); renderSideGuide();};
+renderSideGuide(); renderCombos(); renderDuelStats(); renderCollectionSummary();
+(function(){
+ try{
+  var src=(location.hash||"")+" "+(location.search||"");
+  var m=src.match(/DDA-DUELO1\.[A-Za-z0-9\-_]+/);
+  if(m){ $("friendCodeIn").value="#duelo="+m[0]; loadFriendFromText(m[0],true); toast("Link de duelo detectado — carregando…"); }
+ }catch(e){}
+})();
+
+renderEnemies(); renderCounters(); renderDeck(); renderScenarios();
+</script>
+</body>
+</html>
