@@ -799,6 +799,46 @@ body.in-duel .handcard .hs{display:none}
  body.in-duel .duel-log{flex:1 1 auto;min-height:0;max-height:none;margin:0;font-size:10.5px;padding:7px 9px}
 }
 
+
+/* Correção: o aviso de virar o celular NÃO pode cobrir o campo.
+   Vira uma faixa fina no topo; campo e cartas ficam visíveis e jogáveis em pé. */
+.rotate-hint{inset:auto 10px auto 10px;top:104px;padding:0;background:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.rotate-hint.show{display:block}
+.rotate-card{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;
+ text-align:left;padding:10px 12px;border-radius:12px}
+.rotate-card svg{width:30px;height:30px;flex:none}
+.rotate-card h3{font-size:14px;margin:0 0 2px}
+.rotate-card p{font-size:12px;line-height:1.4;margin:0}
+.rotate-card .btn{margin:0;flex:none;width:auto;padding:10px 14px;pointer-events:auto;font-size:13px}
+.rotate-card .rc-txt{flex:1;min-width:0}
+/* Correção: animação de entrada da página prendia os elementos fixos
+   (mão no rodapé e janela de corrente) no fim do tabuleiro, fora da tela.
+   Durante o duelo, sem animação nos ancestrais do campo. */
+body.in-duel .page.active,body.in-duel .page.active>*{animation:none!important}
+/* Campo compacto no celular em pé: os dois lados + banner cabem na tela,
+   com a mão fixa visível no rodapé. */
+@media (orientation:portrait) and (max-width:640px){
+ body.in-duel .board.mat{padding:10px 8px 12px;margin-top:10px}
+ body.in-duel .mat-half{padding:8px}
+ body.in-duel .mat-half .mat-label,body.in-duel .duelside>.mat-label{display:none}
+ body.in-duel .zones{max-width:252px;gap:6px;margin:4px auto}
+ body.in-duel .opp-hand i{width:22px;height:32px}
+ body.in-duel .lpnum{font-size:24px}
+ body.in-duel .side-head{margin:2px 0}
+ body.in-duel .side-head strong{font-size:14px}
+ body.in-duel .piles{font-size:10px}
+ body.in-duel .piles span{padding:2px 7px}
+ body.in-duel .gy-card{flex-basis:34px}
+ body.in-duel .turn-banner{margin:8px 0;padding:9px 10px}
+ body.in-duel .turn-who{font-size:20px}
+ body.in-duel .phase-steps{margin-top:7px;gap:4px}
+ body.in-duel .phase-steps span{font-size:11px;padding:5px 9px}
+ body.in-duel .phase-hint{font-size:12px;margin-top:6px;min-height:0}
+ body.in-duel .duel-log{max-height:150px}
+ body.in-duel .big-controls .btn,body.in-duel .big-controls .btn-ghost{min-height:50px;font-size:15px}
+}
+
 /* ---------- Rodapé / toast ---------- */
 footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%);
@@ -919,13 +959,8 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
   </section>
   <section class="page" data-page="duelar">
-  <div class="step"><b>1</b><h2>Situações de duelo</h2></div>
-  <p class="hint">O assistente coloca você em situações reais contra o meta. Escolha a jogada — a explicação aparece na hora.</p>
-  <div class="score" id="score"></div>
-  <div id="scenarios"></div>
-
-  <div class="step"><b>2</b><h2>Duelar contra a IA</h2></div>
-  <p class="hint"><strong style="color:var(--gold)">Novo visual Duel Links + campo Speed Duel:</strong> 3 zonas de monstro e 3 zonas de magia/armadilha para cada lado, igual ao Duel Links. No celular, o duelo roda <strong style="color:var(--gold)">em paisagem</strong> — ao começar a partida, vire o aparelho de lado (o app tenta travar a tela deitada durante o duelo e libera no fim) e <strong style="color:var(--gold)">o campo inteiro cabe numa tela só, sem rolar</strong>: os dois lados, os LP, as fases, os controles e a sua mão, tudo visível de uma vez. <strong style="color:var(--gold)">Fusões funcionam de verdade:</strong> ao ativar <strong>Polimerização</strong> ou <strong>Super Polymerization</strong>, o painel de Invocação-Fusão abre — você escolhe o monstro no <strong>Deck Adicional</strong> (chip dourado “Deck Adicional” no seu lado do campo) e toca nos materiais da mão e do campo; com Super Polymerization, monstros do campo do oponente também servem de material. <strong>Instant Fusion</strong> paga 1000 LP e invoca uma Fusão de Nível 5 ou menor direto do Deck Adicional. A IA também faz as fusões dela. Simulador simplificado, mas com as regras de verdade: 8.000 de vida, compra por turno, 1 Invocação-Normal por turno (Floowandereeze invoca mais), tributos para Nível 5+, fases Principal → Batalha → Final. Os decks de duelo são versões reduzidas (cerca de 30 cartas) dos decks completos, com cartas de treino como Raigeki e Monster Reborn para o duelo andar. Efeitos com <strong>corrente (chain) de verdade</strong>: toda ativação — sua ou da IA — abre a <strong>janela de corrente</strong> mostrando o Elo 1, e o oponente pode responder com o Elo 2 antes de resolver: <strong>Ash Blossom</strong> nega efeitos de busca e <strong>Infinite Impermanence</strong> (da mão ou baixada) nega efeitos de monstro. Os dois lados podem ir adicionando elos, e no fim a corrente resolve <strong>de trás para frente</strong> (último elo primeiro), com cada resolução no registro do duelo — efeito negado não resolve. Ao invocar um monstro com efeito, toque em “✨ Ativar efeito” para disparar a corrente dele, ou siga para a Batalha. Nibiru tributa o campo inteiro, Raigeki e Dark Hole destroem os monstros, Yubel reflete o dano de batalha. No deck Rikka: <strong>Glamour</strong> adiciona 2 Rikkas do deck, <strong>Konkon</strong> fica ativa e tributa monstros do oponente como custo, <strong>Predaprimitive</strong> busca as Predaplant, <strong>Moonlit Waters</strong> busca Rikka e <strong>Predapruning</strong> revive Planta do cemitério. Cada ativação aparece explicada no registro do duelo.</p>
+  <div class="step"><b>1</b><h2>Duelar contra a IA</h2></div>
+  <p class="hint">Escolha os decks e toque em <strong style="color:var(--gold)">Começar duelo</strong>: o <strong style="color:var(--gold)">campo Speed Duel (3+3 zonas)</strong> e a <strong style="color:var(--gold)">sua mão</strong> aparecem na hora, aqui embaixo. Dá para jogar <strong style="color:var(--gold)">com o celular em pé</strong> (a mão fica fixa no rodapé) ou deitado, estilo Duel Links. Toque numa carta da mão para ampliar, ler o efeito e jogar; efeitos abrem a janela de corrente. Regras completas no botão ❓ Ajuda dentro do duelo.</p>
   <div class="duel-setup">
     <div><label for="selPlayerDeck">Seu deck</label><select id="selPlayerDeck">
       <option value="labrynth">Labrynth Anti-Meta</option>
@@ -1021,7 +1056,7 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
     <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeitos encontrados: nenhum</b> no fluxo testado. Conferência extra desta revisão: o nome <b style="color:var(--text)">“Snake-Eyes Poplar”</b> (com “s”, diferente de Snake-Eye Ash e Snake-Eye Oak) foi confirmado no banco oficial de cartas — é a grafia certa da carta 90241276, e era assim que ela já aparecia no campo, no cemitério e na corrente. O único ajuste de texto foi na pergunta de treino “Oponente abre com Snake-Eye Ash em campo”, que citava a carta sem o “s” e foi uniformizada.</p>
   </div>
 
-  <div class="step"><b>3</b><h2>Duelar com um amigo (por link)</h2></div>
+  <div class="step"><b>2</b><h2>Duelar com um amigo (por link)</h2></div>
   <div class="toolbox">
     <h3>Como funciona</h3>
     <p><strong style="color:var(--text)">1.</strong> Você cria o duelo, escolhe seu deck e joga seu turno normalmente no tabuleiro desta aba.<br>
@@ -1070,6 +1105,12 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
       </div>
     </div>
   </div>
+
+  <div class="step"><b>3</b><h2>Situações de duelo (treino)</h2></div>
+  <p class="hint">O assistente coloca você em situações reais contra o meta. Escolha a jogada — a explicação aparece na hora.</p>
+  <div class="score" id="score"></div>
+  <div id="scenarios"></div>
+
 
   </section>
   <section class="page" data-page="colecao">
@@ -1155,14 +1196,14 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   <p>Partida perdida? Toque em <strong>“🏳️ Desistir”</strong> nos botões do duelo e toque de novo para confirmar: o duelo termina na hora como derrota e entra nas suas estatísticas — sem precisar jogar até os LP zerarem.</p>
   <h4>Se algo parecer travado</h4>
   <p>O duelo tem destrave automático: se uma janela de corrente ficar aberta sem resposta por 25 segundos, o jogo passa sozinho e continua. E ao fim de cada corrente, o painel mostra o <strong>resumo</strong> — o que resolveu e o que foi negado — por alguns segundos antes de fechar.</p>
-  <p style="font-size:12px;color:var(--muted)">Versão do motor de duelo: <strong style="color:var(--gold)">12</strong> — se os efeitos não aparecerem, confira se esta é a versão aberta no seu aparelho.</p>
+  <p style="font-size:12px;color:var(--muted)">Versão do motor de duelo: <strong style="color:var(--gold)">13</strong> — se os efeitos não aparecerem, confira se esta é a versão aberta no seu aparelho.</p>
 </div></dialog>
-<div class="rotate-hint" id="rotateHint" role="dialog" aria-label="Vire o celular para jogar em paisagem">
+<div class="rotate-hint" id="rotateHint" role="dialog" aria-label="Dica: vire o celular para jogar em paisagem, ou jogue em pé">
   <div class="rotate-card">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 5h3"/><path d="M20.5 8.5A8.5 8.5 0 0 1 22 13"/><path d="M22 9.5V13h-3.5"/></svg>
-    <h3>Vire o celular de lado</h3>
-    <p>O duelo roda em <strong>paisagem</strong>, igual ao Duel Links: o campo Speed Duel inteiro aparece de uma vez, sem rolar a tela. É só girar o aparelho.</p>
-    <button class="btn" id="btnRotateSkip">Jogar em pé mesmo assim</button>
+    <div class="rc-txt"><h3>Dica: deitado fica maior</h3>
+    <p>Virando o celular de lado, o campo inteiro cabe numa tela só. <strong>Mas dá para jogar em pé</strong> — o campo e suas cartas já estão aí embaixo.</p></div>
+    <button class="btn" id="btnRotateSkip">Entendi</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -2778,6 +2819,7 @@ function enterDuelLandscape(){
   } else tryLockLandscape();
  }catch(e){}
  setTimeout(updateRotateHint,120);
+ setTimeout(function(){rotateDismissed=true; updateRotateHint();},7000);
 }
 function exitDuelLandscape(){
  if(!document.body.classList.contains("in-duel"))return;
