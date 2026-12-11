@@ -7,6 +7,9 @@ Assistente de Yu-Gi-Oh! que monta decks contra o meta, com simulador de duelo co
 - **Counter decks por matchup** — escolha o deck inimigo (Snake-Eye Fire King, Yubel, Tenpai, Voiceless Voice, Ryzeal) e veja o ponto fraco dele e 3 decks counter, com explicação de por que funcionam.
 - **Deck completo** — Main Deck (40), Extra Deck (15) e Side Deck (15), com cartas separadas por Monstros, Magias e Armadilhas, imagem oficial de cada carta, quantidade editável e preço aproximado em US$ e R$.
 - **Duelar contra a IA** — simulador jogável: 8000 LP, compra, Fase Principal, Batalha e Final, com efeitos simplificados de Ash Blossom, Infinite Impermanence, Nibiru, Raigeki, Dark Hole e mais. Log completo do duelo e tela de vitória/derrota.
+- **Campo estilo Duel Links** — campo de Speed Duel com 3 zonas de monstro e 3 de magia/armadilha por lado, em paisagem, com as imagens das cartas como nos jogos clássicos de Yu-Gi-Oh!.
+- **Visualizador de cartas** — toque em qualquer carta (mão, campo, cemitério ou deck) para vê-la grande, com o efeito completo e botões de Invocar, Ativar, Virar e mudar de posição.
+- **Fusões** — Polimerização, Super Polimerização (usando até monstros do oponente) e Fusão Instantânea abrem um painel para escolher a Fusão e os materiais da mão e do campo; a IA também faz fusões.
 - **Duelar com um amigo por link** — jogue seu turno e compartilhe o link no WhatsApp; seu amigo abre o link e joga o turno dele. Sem servidor, sem cadastro.
 - **Guia de Side Deck** — o que tirar e o que colocar nos jogos 2 e 3 contra cada matchup.
 - **Combos passo a passo** — a linha de combo de cada deck, carta por carta, até o campo final.
