@@ -1057,17 +1057,17 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 12/12/2026</h3>
+    <h3>🛡️ Revisão noturna do simulador — 13/12/2026</h3>
     <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Teste completo de ponta a ponta no motor de duelo: <b style="color:var(--text)">Rikka Predaplant</b> (jogador) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA), com o jogador começando. Mão inicial do teste: Rikka Glamour, Mudan the Rikka Fairy, Ash Blossom ×2 e Princess Dracaena. Cada etapa abaixo foi executada no tabuleiro de verdade, toque a toque, até o turno 5.</p>
     <ul class="review-list">
       <li><span class="ok">✅</span><b>Ativar magia:</b> no turno 1, Rikka Glamour foi ativada da mão — formou a corrente (Elo 1), a IA não respondeu e ela resolveu, adicionando <b>Rikka Petal</b> e <b>Hellebore the Rikka Fairy</b> do deck à mão.</li>
       <li><span class="ok">✅</span><b>Invocar:</b> Rikka Petal invocada por Invocação-Normal em Posição de Ataque no turno 1 e Princess Dracaena, the Thirsting Tree invocada no turno 3 — as duas entraram em campo normalmente, com o registro confirmando nome, ATK/DEF e posição.</li>
       <li><span class="ok">✅</span><b>Ativar efeito de monstro:</b> ao invocar a Petal, o aviso dourado “✨ Ativar efeito de Rikka Petal” apareceu; o efeito formou corrente própria e resolveu — a Petal se tributou (foi ao cemitério) e buscou <b>Rikka Black Princess</b> do deck para a mão.</li>
       <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 4, a IA invocou Snake-Eyes Poplar e ativou o efeito de busca (Elo 1); a janela roxa de corrente abriu oferecendo “🌸 Elo 2: Ash Blossom — negar Snake-Eyes Poplar”. A Ash foi descartada da mão, a corrente de 2 elos resolveu de trás para frente e a busca do Poplar foi <b>negada</b> — ele ficou em campo, mas sem buscar nada.</li>
-      <li><span class="ok">✅</span><b>Avançar de fase:</b> no turno 1 o botão de fase vira “Encerrar turno” (quem começa não tem Fase de Batalha, com aviso explicando na tela); no turno 3 o botão levou da Fase Principal para a Fase de Batalha, com o aviso no registro. Os turnos alternaram jogador → IA → jogador até o turno 5 sem travar e sem nenhum erro no console. A IA ainda fez Invocação-Fusão de Mudragon of the Swamp com Polymerization e batalhou nos turnos dela.</li>
+      <li><span class="ok">✅</span><b>Avançar de fase:</b> no turno 1 o botão de fase vira “Fase Final” (quem começa não tem Fase de Batalha, com aviso explicando na tela); no turno 3 o botão levou da Fase Principal para a Fase de Batalha, com o aviso no registro. Os turnos alternaram jogador → IA → jogador até o turno 5 sem travar e sem nenhum erro no console. A IA ainda fez Invocação-Fusão de Mudragon of the Swamp com Polymerization e batalhou nos turnos dela.</li>
       <li><span class="ok">✅</span><b>Imagens das cartas:</b> as 148 cartas do banco local conferem com os 148 arquivos de imagem do app, e nenhuma imagem quebrou durante o teste — mão, campo dos dois lados, cemitérios, visualizador de carta ampliada e janela de corrente, tudo com a arte oficial.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> com o celular em pé, ao tocar numa carta da mão o painel ampliado mostrava a carta e o efeito inteiro, mas os botões <b style="color:var(--text)">Invocar / Ativar / Baixar</b> ficavam escondidos abaixo do texto — era preciso rolar o painel para jogar a carta. Agora, em pé, a carta aparece um pouco menor e os botões de ação ficam <b style="color:var(--text)">presos no rodapé do painel</b>, sempre visíveis. O restante do fluxo (invocar, efeito, corrente com Ash, fases e imagens) passou de novo, toque a toque, até o turno 5, sem nenhum erro no console — a IA fundiu Mudragon of the Swamp com Polymerization no turno 2 e atacou direto (seus LP caíram para 6100).</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> na Fase de Batalha (e no turno 1) apareciam <b style="color:var(--text)">dois botões “Encerrar turno”</b> lado a lado — o de avançar de fase e o de encerrar o turno faziam a mesma coisa com o mesmo nome. Agora o botão de fase mostra <b style="color:var(--text)">“Fase Final ⏭️”</b> nesses momentos, deixando claro para onde ele leva, e o “Encerrar turno” continua sendo o atalho direto. O restante do fluxo (invocar, efeito, corrente com Ash, fases e imagens) passou de novo, toque a toque, até o turno 5, sem nenhum erro no console — a IA fundiu Mudragon of the Swamp com Polymerization no turno 2 e atacou direto (seus LP caíram para 6100), e a Ash negou a busca do Poplar no turno 4.</p>
   </div>
 
   <div class="step"><b>2</b><h2>Duelar com um amigo (por link)</h2></div>
@@ -2436,7 +2436,7 @@ function renderDuel(){
  var canAct=D.turnOf==="P"&&!D.busy&&!D.over&&!D.chain;
  var bp=$("btnPhaseNext");
  bp.disabled=!canAct||D.phase==="end";
- bp.textContent=D.phase==="battle"?"Encerrar turno ⏭️":(D.phase==="main"&&(D.turnNo===1&&D.first==="P")?"Encerrar turno ⏭️":"Encerrar fase ⏭️");
+ bp.textContent=D.phase==="battle"?"Fase Final ⏭️":(D.phase==="main"&&(D.turnNo===1&&D.first==="P")?"Fase Final ⏭️":"Encerrar fase ⏭️");
  bp.style.opacity=bp.disabled?".45":"1";
  var be=$("btnEndTurn"); be.disabled=!canAct; be.style.opacity=be.disabled?".45":"1";
  var bs=$("btnSurrender");
