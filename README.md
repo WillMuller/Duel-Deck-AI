@@ -1,5 +1,9 @@
 # Duel Deck AI 🎴
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+
+**▶️ Jogue agora:** https://willmuller.github.io/Duel-Deck-AI/
+
 Assistente de Yu-Gi-Oh! que monta decks contra o meta, com simulador de duelo contra a IA e duelos com amigos por link.
 
 ## O que faz
@@ -21,9 +25,15 @@ Assistente de Yu-Gi-Oh! que monta decks contra o meta, com simulador de duelo co
 
 ## Como usar
 
-Abra o `index.html` no navegador (ou acesse a página publicada). Não precisa instalar nada.
+Acesse pelo link acima ou abra o `index.html` no navegador. Não precisa instalar nada nem fazer cadastro.
 
 As cartas e imagens vêm da API pública do [YGOPRODeck](https://ygoprodeck.com/), que é atualizada sempre que saem cartas novas — por isso o app acompanha os lançamentos sozinho. As listas de meta e counters são revisadas a cada formato.
+
+## 🎮 Controles no duelo
+
+- **Toque numa carta** da mão ou do campo para ver o efeito completo e as ações (Invocar, Ativar, Virar, mudar de posição)
+- Use os botões de fase para avançar: Compra → Principal → Batalha → Final
+- No celular, jogue em **paisagem** (celular deitado) para o campo estilo Duel Links caber inteiro na tela
 
 ## Decks incluídos
 
