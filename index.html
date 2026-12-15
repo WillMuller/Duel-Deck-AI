@@ -583,6 +583,13 @@ table.stat-table th{background:rgba(4,16,44,.9);color:var(--cyan);font-family:va
 .chain-opt b{display:block;font-size:15px;line-height:1.25}
 .chain-opt small{display:block;font-size:12px;font-weight:600;line-height:1.35;opacity:.88;margin-top:2px}
 .chain-pass{width:100%;margin-top:8px;min-height:52px;font-size:15.5px}
+/* Contagem visível da janela de decisão: barra que encolhe em 25s —
+   se zerar, o jogo passa sozinho (destrave anti-travamento). */
+.chain-timer{margin-top:10px;font-size:12px;font-weight:700;color:#ffe9a8}
+.chain-timer .bar{height:6px;border-radius:999px;background:rgba(3,8,24,.85);
+ border:1px solid rgba(255,201,38,.45);overflow:hidden;margin-top:4px}
+.chain-timer .bar i{display:block;height:100%;width:100%;border-radius:999px;
+ background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-hi))}
 /* Painel de decisão SEMPRE visível: a janela de corrente, a janela de efeito
    e as perguntas do duelo aparecem fixas na parte de baixo da tela, por cima
    do tabuleiro. */
@@ -1089,17 +1096,17 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 14/12/2026</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Teste completo de ponta a ponta no motor de duelo: <b style="color:var(--text)">Rikka Predaplant</b> (jogador) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA), com o jogador começando. Mão inicial do teste: Rikka Glamour, Mudan the Rikka Fairy, Ash Blossom ×2 e Princess Dracaena. Cada etapa abaixo foi executada no tabuleiro de verdade, toque a toque, até o turno 4 — e o fluxo inteiro foi repetido uma segunda vez para confirmar a corrente da Ash.</p>
+    <h3>🛡️ Revisão noturna do simulador — 15/12/2026</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Dois duelos completos de teste, toque a toque no tabuleiro: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA). Mão inicial: Rikka Glamour, Mudan the Rikka Fairy, Ash Blossom ×2 e Princess Dracaena. O segundo duelo repetiu o fluxo inteiro para confirmar a corrente da Ash dentro do tempo da janela.</p>
     <ul class="review-list">
-      <li><span class="ok">✅</span><b>Ativar magia:</b> no turno 1, Rikka Glamour foi ativada da mão — formou a corrente (Elo 1), a IA não respondeu e ela resolveu, adicionando <b>Rikka Petal</b> e <b>Hellebore the Rikka Fairy</b> do deck à mão.</li>
-      <li><span class="ok">✅</span><b>Invocar:</b> Rikka Petal invocada por Invocação-Normal em Posição de Ataque no turno 1, entrando em campo normalmente.</li>
-      <li><span class="ok">✅</span><b>Ativar efeito de monstro:</b> o aviso dourado “✨ Ativar efeito de Rikka Petal” apareceu na hora; o efeito formou corrente própria e resolveu do jeito da carta de verdade — a Petal <b>continuou em campo</b> (não se tributa), pegou <b>Rikka Princess</b> do deck para a mão na escolha mão/Cemitério e ligou a trava de só invocar Planta por Invocação-Especial no turno.</li>
-      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 4, a IA invocou Snake-Eyes Poplar e ativou o efeito de busca (Elo 1); a janela roxa de corrente abriu sozinha oferecendo “Elo 2 · Ash Blossom — Negar o Elo 1 (Snake-Eyes Poplar)”. A Ash foi descartada da mão para o cemitério, a busca foi <b>negada</b> e o Poplar ficou em campo sem buscar nada (depois atacou direto por 700, LP em 3500).</li>
-      <li><span class="ok">✅</span><b>Avançar de fase:</b> no turno 1 o botão de fase mostra “Fase Final ⏭️ (1º turno: sem Batalha)”; no turno 3 ele levou da Fase Principal para a Fase de Batalha e virou “Fase Final ⏭️”, com “Encerrar turno” ao lado como atalho. A IA fundiu Mudragon of the Swamp, destruiu a Petal em batalha (LP 6100) e os turnos alternaram sem travar e sem nenhum erro no console.</li>
-      <li><span class="ok">✅</span><b>Imagens das cartas:</b> nenhuma imagem quebrou durante os dois duelos do teste — mão, campo dos dois lados, cemitérios, visualizador de carta ampliada e janela de corrente, tudo com a arte oficial (com o arquivo local do app como reserva automática).</li>
+      <li><span class="ok">✅</span><b>Ativar magia:</b> Rikka Glamour ativada da mão no turno 1 — formou corrente, resolveu e adicionou <b>Rikka Petal</b> e <b>Hellebore the Rikka Fairy</b> do deck à mão.</li>
+      <li><span class="ok">✅</span><b>Invocar:</b> Rikka Petal por Invocação-Normal em Posição de Ataque, entrando em campo normalmente.</li>
+      <li><span class="ok">✅</span><b>Ativar efeito:</b> a janela dourada “✨ Ativar efeito de Rikka Petal” abriu na hora; o efeito resolveu sem tributar a Petal, o painel de destino mostrou <b>uma opção de cada</b> (mão ou Cemitério, sem botão duplicado — a correção de ontem segue firme) e a <b>Rikka Princess</b> foi para a mão.</li>
+      <li><span class="ok">✅</span><b>Avançar de fase:</b> turno 1 sem Batalha (“Fase Final ⏭️ (1º turno: sem Batalha)”); a IA fundiu Mudragon of the Swamp e destruiu a Petal em batalha (LP 6100); no turno 3 o botão levou da Principal para a Batalha e o “Encerrar turno” passou a vez sem travar.</li>
+      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 4 a IA invocou Snake-Eyes Poplar e ativou a busca (Elo 1); a janela roxa abriu oferecendo “Elo 2 · Ash Blossom — Negar o Elo 1”. Tocando na Ash, ela foi descartada para o cemitério, o painel mostrou <b>“Elo 1: Snake-Eyes Poplar · NEGADO”</b> e a busca não aconteceu.</li>
+      <li><span class="ok">✅</span><b>Imagens e Extra Deck:</b> nenhuma imagem quebrou nos dois duelos (mão, campo, cemitérios, visualizador e corrente com a arte oficial, arquivo local como reserva) e o painel do <b>Extra Deck (15)</b> abriu listando as cartas com os botões Invocar apagados quando faltam materiais. Nenhum erro no console.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> nos painéis de escolha obrigatória aparecia um <b style="color:var(--text)">botão duplicado</b> da primeira opção — no destino da Petal, “Adicionar à mão” aparecia duas vezes (a opção dourada e um botão azul embaixo); o mesmo acontecia na <b style="color:var(--text)">posição de invocação</b> e no <b style="color:var(--text)">nível da Primrose</b>. Agora esses painéis mostram só as opções de verdade, uma de cada. Se você não tocar em nada por 25 segundos, o jogo continua escolhendo o padrão sozinho, como antes — só sumiu o botão repetido. Motor de duelo atualizado para a <b style="color:var(--text)">versão 17</b>.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Novidade desta revisão:</b> durante o teste, a janela de corrente e o painel da Petal no cemitério passaram sozinhos depois de 25 segundos sem toque — é o destrave anti-travamento funcionando, mas ele era <b style="color:var(--text)">invisível</b>: dava para perder a Ash sem perceber. Agora essas janelas mostram uma <b style="color:var(--text)">contagem regressiva com barra dourada</b> (“⏱️ Sem toque, o jogo passa sozinho em 25s”, ficando vermelha nos últimos 5 segundos). O tempo continua o mesmo de sempre — só ficou visível. Nenhum defeito novo foi encontrado nos fluxos testados; visual e funções seguem como estavam.</p>
   </div>
   <div class="step"><b>2</b><h2>Duelar com um amigo (por link)</h2></div>
   <div class="toolbox">
@@ -1944,15 +1951,36 @@ function bindOptionButtons(opts,finish){
  opts.forEach(function(o,i){var b=document.querySelector('[data-chain-opt="'+i+'"]'); if(b)b.onclick=function(){finish(o);};});
 }
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}}
+/* Contagem visível de 25s nas janelas de decisão (corrente e painéis
+   automáticos): o jogador vê quanto tempo falta antes de o jogo passar
+   sozinho — nada de perder a Ash Blossom sem perceber. */
+function chainTimerHTML(){
+ return '<div class="chain-timer">⏱️ Sem toque, o jogo passa sozinho em <b class="ct-secs">25</b>s<div class="bar"><i class="ct-bar"></i></div></div>';
+}
+function startChainTimer(){
+ var secs=document.querySelector(".ct-secs"), bar=document.querySelector(".ct-bar");
+ if(!secs||!bar)return function(){};
+ var left=25;
+ var iv=setInterval(function(){
+   left--;
+   if(left<0)left=0;
+   secs.textContent=left;
+   bar.style.width=(left/25*100)+"%";
+   if(left<=5)secs.style.color="#ff5d6c";
+   if(left<=0)clearInterval(iv);
+ },1000);
+ return function(){clearInterval(iv);};
+}
 function askChainResponse(chain){
  return new Promise(function(res){
-   var done=false;
-   function finish(v){if(done)return; done=true; res(v);}
+   var done=false, stopTimer=function(){};
+   function finish(v){if(done)return; done=true; stopTimer(); res(v);}
    var opts=chainResponses("P",chain);
    var nextNo=chain.links.length+1, last=chain.links[chain.links.length-1];
    showChainWindow(chain,'<div class="chain-q">⚡ <b>SUA VEZ DE RESPONDER!</b> <b>'+escA(sideOf(last.owner).name)+'</b> ativou <b>'+escA(last.name)+'</b> (Elo '+chain.links.length+'). Suas opções já estão na tela — toque numa para entrar na corrente como <b>Elo '+nextNo+'</b>, ou passe e deixe resolver:</div>'+
      optionButtonsHTML(opts,nextNo)+
-     '<button class="btn-ghost chain-pass" id="chainPass">⏭️ Passar — não responder (deixa resolver)</button>');
+     '<button class="btn-ghost chain-pass" id="chainPass">⏭️ Passar — não responder (deixa resolver)</button>'+chainTimerHTML());
+   stopTimer=startChainTimer();
    buzz();
    bindOptionButtons(opts,finish);
    var pb=$("chainPass"); if(pb)pb.onclick=function(){finish(null);};
@@ -1970,14 +1998,14 @@ function askChainResponse(chain){
 function askOptionsPanel(head,q,opts,passLabel){
  if(D)D.extraOpen=false;
  return new Promise(function(res){
-   var done=false;
-   function finish(v){if(done)return; done=true; hideChainWindow(); res(v);}
+   var done=false, stopTimer=function(){};
+   function finish(v){if(done)return; done=true; stopTimer(); hideChainWindow(); res(v);}
    var p=$("duelPrompt"); if(!p){res(null); return;}
    p.innerHTML='<div class="chain-head">'+head+'</div><div class="chain-q">'+q+'</div>'+
      optionButtonsHTML(opts,null)+
-     (passLabel?'<button class="btn-ghost chain-pass" id="optPass">'+passLabel+'</button>':"");
+     (passLabel?'<button class="btn-ghost chain-pass" id="optPass">'+passLabel+'</button>':"")+chainTimerHTML();
    p.classList.remove("fx-on"); p.classList.remove("fus-on"); p.classList.add("show"); p.classList.add("chain-on");
-   p.scrollTop=0; buzz();
+   p.scrollTop=0; stopTimer=startChainTimer(); buzz();
    bindOptionButtons(opts,finish);
    var pb=$("optPass"); if(pb)pb.onclick=function(){finish(null);};
    setTimeout(function(){
