@@ -514,6 +514,14 @@ table.stat-table th{background:rgba(4,16,44,.9);color:var(--cyan);font-family:va
 .phase-steps span.done{color:var(--cyan);border-color:rgba(63,210,255,.55)}
 .phase-hint{color:var(--muted);font-size:13px;line-height:1.5;margin-top:9px;min-height:20px}
 .phase-hint b{color:var(--gold)}
+/* Indicador rápido do turno: Invocação-Normal, atacantes prontos e mão —
+   o que antes só aparecia tentando jogar a carta. */
+.turn-status{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.turn-status:empty{display:none}
+.turn-status span{font-size:11.5px;font-weight:800;color:#cfe6ff;background:rgba(3,12,34,.9);
+ border:1.5px solid rgba(84,178,255,.4);border-radius:999px;padding:5px 10px}
+.turn-status span.ok{color:#3ddc84;border-color:rgba(61,220,132,.6)}
+.turn-status span.used{color:var(--muted);opacity:.75}
 .ai-note{margin:10px auto 0;max-width:560px;text-align:left;font-size:14px;line-height:1.5;
  border-radius:10px;padding:11px 15px;color:#ffe9a8;
  border:1.5px solid rgba(255,201,38,.65);
@@ -1069,6 +1077,7 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
       <div class="phase-steps" id="phaseSteps" aria-label="Fase atual do turno">
         <span data-ph="draw">1 · Comprar</span><span data-ph="main">2 · Principal</span><span data-ph="battle">3 · Batalha</span><span data-ph="end">4 · Final</span>
       </div>
+      <div class="turn-status" id="turnStatus" aria-label="Resumo rápido do turno"></div>
       <div class="phase-hint" id="phaseHint"></div>
       <div class="ai-note" id="aiNote" style="display:none"></div>
     </div>
@@ -1096,16 +1105,18 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 20/12/2026</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, celular em pé: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA), até o turno 5. Mão inicial: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
+    <h3>🛡️ Revisão noturna do simulador — 21/12/2026</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, celular em pé: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA), até o turno 5 — e um reteste depois da correção, também até o turno 5. Mão inicial: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
     <ul class="review-list">
-      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1) e a busca trouxe a <b>Rikka Petal</b>, invocada por Invocação-Normal; a janela dourada de efeito abriu na hora e a <b>Rikka Princess</b> veio para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), buscou a <b>Rikka Konkon</b> e a Konkon trouxe a <b>Hellebore</b> (2600) para a mão. No turno 3 o <b>Predaplant Lilizard</b> foi invocado em Ataque.</li>
-      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA ativou <b>Polymerization</b> e fundiu Poplar + Garunix no <b>Mudragon of the Swamp</b> (1900) — a Ash foi corretamente <b>não oferecida</b>. No turno 4 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1) e a janela ofereceu “Elo 2 · Ash Blossom — Negar o Elo 1”: tocando nela, o registro confirmou <b>Poplar negado</b> e a busca não aconteceu. A IA então atacou o Lilizard com o Mudragon e o LP caiu para <b>7300</b>, como manda a diferença de ATK.</li>
-      <li><span class="ok">✅</span><b>Avançar de fase:</b> turno 1 sem Batalha; no turno 3, Principal → Batalha pelos botões, com a tela rolando sozinha até o botão de ataque (novidade de ontem, conferida). A prévia avisou “seu monstro é destruído · você perde 700 LP”, o <b>cancelar ataque</b> funcionou e a Fase Final passou o turno sem travar, até o turno 5.</li>
-      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou no duelo inteiro — as <b>148 imagens salvas no app</b> carregaram do próprio aparelho — e não houve erro no console.</li>
+      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1), a busca trouxe a <b>Rikka Petal</b>, invocada por Invocação-Normal, e a janela dourada de efeito trouxe a <b>Rikka Princess</b> para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), buscou a <b>Rikka Konkon</b> e a Konkon trouxe a <b>Hellebore</b> (2600). A Petal ainda voltou do Cemitério na Fase Final do oponente, e no turno 3 o <b>Predaplant Lilizard</b> foi invocado em Ataque.</li>
+      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA ativou <b>Polymerization</b> e fundiu Poplar + Garunix no <b>Mudragon of the Swamp</b> (1900) — a Ash foi corretamente <b>não oferecida</b>. No turno 4 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1), a janela ofereceu “Elo 2 · Ash Blossom — Negar o Elo 1” e, tocando nela no reteste, o registro confirmou <b>Poplar negado</b>, sem busca. Depois a IA atacou o Lilizard com o Mudragon (LP <b>7300</b> no duelo principal).</li>
+      <li><span class="ok">✅</span><b>Avançar de fase e atacar com prévia:</b> turno 1 sem Batalha; no turno 3, Principal → Batalha pelos botões, a prévia avisou “seu monstro é destruído · você perde 700 LP”, o <b>cancelar ataque</b> funcionou e a Fase Final passou o turno sem travar, até o turno 5.</li>
+      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou nos dois duelos — as <b>148 imagens salvas no app</b> carregaram do próprio aparelho — e o console ficou limpo.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> nos painéis de escolha (tributo, busca, posição), os botões de fase, encerrar turno e desistir continuavam clicáveis no meio da escolha — dava para passar o turno com a jogada pendurada — e o prazo de 25s cancelava a escolha de quem demorava lendo as opções no celular. Agora, enquanto um painel de escolha está aberto, <b style="color:var(--text)">os controles ficam apagados até você tocar numa opção</b> e o prazo dessas escolhas é de <b style="color:var(--text)">60 segundos</b> (a resposta de corrente continua em 25s, porque ali passar é a resposta certa). No reteste apareceu ainda um segundo defeito da mesma família: o resumo “Corrente resolvida” some sozinho em 3,2s e esse timer apagava um painel de escolha aberto logo em seguida — agora ele nunca apaga painel novo. Também foi corrigido o texto da opção da <b style="color:var(--text)">Rikka Princess</b> na corrente, que dizia “do campo” mesmo com ela na mão — agora diz “da mão” ou “do Cemitério”, conforme onde ela estiver. Visual e demais funções seguem como estavam. Ficou sem teste nesta noite: duelo com amigo por link e os outros decks da IA.</p>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 19/12/2026:</b> duelo até o turno 5 (Glamour → Petal → Princess, Mudan tributando a Petal, Konkon trazendo a Hellebore, Ash negando o Poplar e Lilizard caindo para o Mudragon, LP 7300). Novidade daquela noite: ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo em campo passou a mostrar os botões de invocação apagados, com o motivo escrito. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível no topo, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> na Fase Final da IA, quando o painel perguntava se a <b style="color:var(--text)">Rikka Petal</b> voltava do Cemitério, o banner ainda marcava <b style="color:var(--text)">“Fase de Batalha”</b> (a fase nunca virava “Final” no turno da IA) e o botão de fase, mesmo apagado, dizia “Ir para a Batalha”. Agora o banner marca <b style="color:var(--text)">4 · Final</b>, a dica avisa que a decisão é sua e o botão diz “Fase Final”. Conferido no reteste, nos turnos 2 e 4.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Novidade desta revisão:</b> um <b style="color:var(--text)">resumo rápido do turno</b> logo abaixo das fases, no banner — no seu turno mostra se a <b style="color:var(--text)">Invocação-Normal está livre ou usada</b>, quantos monstros estão <b style="color:var(--text)">prontos para atacar</b> e mão/campo; no turno do oponente, quantas <b style="color:var(--text)">respostas você segura na mão</b> (Ash, Impermanence, Nibiru, Shifter). É só leitura: não muda regra nenhuma e vale igual no duelo com amigo. Visual e demais funções seguem como estavam. Ficou sem teste nesta noite: duelo com amigo por link e os outros decks da IA.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">— Willian Muller/@WillMuller</p>
   </div>
   <div class="step"><b>2</b><h2>Duelar com um amigo (por link)</h2></div>
   <div class="toolbox">
@@ -3557,8 +3568,26 @@ function renderDuel(){
  else { who.innerHTML="🔴 TURNO DA IA<small>Turno "+D.turnNo+" · "+(PHASE_NAMES[D.phase]||"")+"</small>"; }
  var order=["draw","main","battle","end"], cur=order.indexOf(D.phase);
  steps.querySelectorAll("span").forEach(function(sp){var i=order.indexOf(sp.dataset.ph); sp.classList.toggle("on",i===cur&&!D.over); sp.classList.toggle("done",i<cur&&!D.over);});
+ /* Resumo rápido (novidade 21/12): no seu turno, se a Invocação-Normal
+    ainda está livre e quantos monstros podem atacar; no turno do
+    oponente, quantas respostas você segura na mão. Só leitura — não
+    muda nenhuma regra e vale igual no duelo com amigo. */
+ var tsEl=$("turnStatus");
+ if(tsEl){
+   if(D.over)tsEl.innerHTML="";
+   else if(D.turnOf==="P"){
+     var readyAtk=D.P.field.filter(function(m){return canAttackWith(m)}).length;
+     tsEl.innerHTML='<span class="'+(canNormal("P")?"ok":"used")+'">⭐ Invocação-Normal: '+(canNormal("P")?"livre":"usada")+'</span>'
+       +'<span>⚔️ Prontos p/ atacar: '+readyAtk+'</span>'
+       +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>';
+   } else {
+     var resp=D.P.hand.filter(function(c){return c.fx==="ash"||c.fx==="imperm"||c.fx==="nibiru"||c.fx==="shifter"}).length;
+     tsEl.innerHTML='<span class="'+(resp?"ok":"used")+'">🛡️ Respostas na mão: '+resp+'</span>'
+       +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>';
+   }
+ }
  if(D.over)hint.innerHTML="Veja o resultado logo abaixo do tapete — ou comece uma revanche.";
- else if(D.turnOf!=="P")hint.innerHTML=D.mode==="friend"?"Seu amigo está jogando o turno dele.":"A IA está jogando — acompanhe as jogadas dela no quadro dourado e no registro abaixo.";
+ else if(D.turnOf!=="P")hint.innerHTML=(D.choiceOpen&&D.phase==="end")?"<b>Fase Final do oponente:</b> a decisão é sua — toque numa opção do painel dourado.":(D.mode==="friend"?"Seu amigo está jogando o turno dele.":"A IA está jogando — acompanhe as jogadas dela no quadro dourado e no registro abaixo.");
  else if(D.phase==="draw")hint.innerHTML="<b>Fase de Compra:</b> você comprou 1 carta do deck. A Fase Principal começa em instantes…";
  else if(D.phase==="main")hint.innerHTML="<b>Fase Principal:</b> toque numa carta da sua mão para <b>Invocar</b>, <b>Ativar</b> ou <b>Baixar</b> — e no botão dourado <b>🃏 Extra Deck</b> para invocar <b>Link, Xyz, Sincro ou Fusão</b> com seus monstros em campo. Quando terminar, toque em <b>⚔️ Ir para a Batalha (atacar)</b> — ou direto no botão <b>⚔️ Atacar</b> de um monstro seu em campo.";
  else if(D.phase==="battle")hint.innerHTML="<b>Fase de Batalha:</b> toque no botão <b>⚔️ Atacar com…</b> de um monstro seu e depois no alvo — ou toque direto nos monstros em campo.";
@@ -3581,7 +3610,7 @@ function renderDuel(){
  var canAct=D.turnOf==="P"&&!D.busy&&!D.over&&!D.chain&&!D.choiceOpen;
  var bp=$("btnPhaseNext");
  bp.disabled=!canAct||D.phase==="end";
- bp.textContent=D.phase==="battle"?"Fase Final ⏭️":(D.phase==="draw"?"Fase Principal ⏭️":(D.phase==="main"&&(D.turnNo===1&&D.first==="P")?"Fase Final ⏭️ (1º turno: sem Batalha)":"⚔️ Ir para a Batalha (atacar)"));
+ bp.textContent=(D.phase==="battle"||D.phase==="end")?"Fase Final ⏭️":(D.phase==="draw"?"Fase Principal ⏭️":(D.phase==="main"&&(D.turnNo===1&&D.first==="P")?"Fase Final ⏭️ (1º turno: sem Batalha)":"⚔️ Ir para a Batalha (atacar)"));
  bp.style.opacity=bp.disabled?".45":"1";
  var be=$("btnEndTurn"); be.disabled=!canAct; be.style.opacity=be.disabled?".45":"1";
  var bx=$("btnExtraDeck");
@@ -4032,6 +4061,10 @@ async function aiTurn(){
    }
  }
  sweepInstant("A");
+ /* A fase precisa virar "end" ANTES do painel da Petal: sem isso o
+    banner continuava marcando Batalha/Principal enquanto o jogador
+    decidia na Fase Final do oponente (defeito visto em 21/12). */
+ D.phase="end";
  dlog("⏭️ <b>Fase Final</b> — a IA terminou o turno.");
  renderDuel();
  await petalEndPhaseRevive("P");
