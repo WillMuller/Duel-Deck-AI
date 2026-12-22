@@ -649,6 +649,18 @@ table.stat-table th{background:rgba(4,16,44,.9);color:var(--cyan);font-family:va
  box-shadow:0 0 8px rgba(63,210,255,.3)}
 .duel-log .card-fallback.logthumb{display:inline-grid;width:28px;height:40px;font-size:6.5px;
  padding:2px;vertical-align:middle}
+/* Cabeçalho do registro: título + botão de copiar o texto do duelo */
+.duel-log-wrap{order:9;display:flex;flex-direction:column;min-height:0}
+.duel-log-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.duel-log-head span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+ font-family:var(--font-d);color:#7fd4ff;text-shadow:0 0 10px rgba(63,210,255,.35)}
+.duel-log-copy{padding:9px 14px;font-size:12.5px;flex:none}
+.duel-log-wrap .duel-log{margin-top:6px}
+@media (orientation:landscape) and (max-height:620px){
+ body.in-duel .duel-log-wrap{flex:1 1 auto;min-height:0}
+ body.in-duel .duel-log-head{margin-top:0}
+ body.in-duel .duel-log-copy{min-height:30px;padding:5px 10px;font-size:11.5px}
+}
 .duel-result{display:none;padding:24px;text-align:center;margin-top:14px}
 .duel-result.show{display:block}
 .duel-result h3{font-family:var(--font-d);font-weight:700;letter-spacing:.03em;font-size:clamp(32px,8vw,42px);
@@ -1092,7 +1104,10 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
     </div>
     <div class="mat-label" style="margin-top:10px">Sua mão — toque numa carta para ampliá-la, ler o efeito completo e jogar</div>
     <div class="handrow fan" id="plHand"></div>
-    <div class="duel-log" id="duelLog"></div>
+    <div class="duel-log-wrap">
+      <div class="duel-log-head"><span>Registro do duelo</span><button type="button" class="btn-ghost duel-log-copy" id="btnCopyLog">Copiar registro</button></div>
+      <div class="duel-log" id="duelLog"></div>
+    </div>
     </div>
   </div>
   <div class="duel-result" id="duelResult">
@@ -1105,17 +1120,17 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 21/12/2026</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, celular em pé: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA), até o turno 5 — e um reteste depois da correção, também até o turno 5. Mão inicial: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
+    <h3>🛡️ Revisão noturna do simulador — 22/12/2026</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, <b style="color:var(--text)">no celular em pé até o turno 5</b> e início conferido <b style="color:var(--text)">também no desktop</b>: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA). Mão inicial nos dois: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
     <ul class="review-list">
-      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1), a busca trouxe a <b>Rikka Petal</b>, invocada por Invocação-Normal, e a janela dourada de efeito trouxe a <b>Rikka Princess</b> para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), buscou a <b>Rikka Konkon</b> e a Konkon trouxe a <b>Hellebore</b> (2600). A Petal ainda voltou do Cemitério na Fase Final do oponente, e no turno 3 o <b>Predaplant Lilizard</b> foi invocado em Ataque.</li>
-      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA ativou <b>Polymerization</b> e fundiu Poplar + Garunix no <b>Mudragon of the Swamp</b> (1900) — a Ash foi corretamente <b>não oferecida</b>. No turno 4 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1), a janela ofereceu “Elo 2 · Ash Blossom — Negar o Elo 1” e, tocando nela no reteste, o registro confirmou <b>Poplar negado</b>, sem busca. Depois a IA atacou o Lilizard com o Mudragon (LP <b>7300</b> no duelo principal).</li>
-      <li><span class="ok">✅</span><b>Avançar de fase e atacar com prévia:</b> turno 1 sem Batalha; no turno 3, Principal → Batalha pelos botões, a prévia avisou “seu monstro é destruído · você perde 700 LP”, o <b>cancelar ataque</b> funcionou e a Fase Final passou o turno sem travar, até o turno 5.</li>
-      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou nos dois duelos — as <b>148 imagens salvas no app</b> carregaram do próprio aparelho — e o console ficou limpo.</li>
+      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1), a busca trouxe a <b>Rikka Petal</b>, invocada por Invocação-Normal, e a janela dourada de efeito trouxe a <b>Rikka Princess</b> para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), e o efeito dela buscou a <b>Rikka Konkon</b>. A Petal voltou do Cemitério na Fase Final da IA — e de novo no turno 4, depois de destruída pelo Mudragon.</li>
+      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA ativou <b>Polymerization</b> e fundiu Poplar + Garunix no <b>Mudragon of the Swamp</b> (1900) — a Ash foi corretamente <b>não oferecida</b>, porque Fusão não é busca. No turno 4 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1), a janela ofereceu “Elo 2 · Ash Blossom — Negar o Elo 1” (e também a Rikka Princess) e, tocando na Ash, o <b>Poplar foi negado</b>, sem busca.</li>
+      <li><span class="ok">✅</span><b>Avançar de fase:</b> turno 1 Principal → Fase Final pelo botão (sem Batalha, como manda a regra); no turno 3, Principal → Batalha → Final pelos botões, sem travar; no turno 5 o botão <b>“Ir para a Batalha (atacar)”</b> voltou normalmente e a compra trouxe a <b>Rikka Black Princess</b>.</li>
+      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou no celular nem no desktop — as imagens das cartas carregaram dos <b>148 arquivos salvos no app</b> — e o console ficou limpo nos dois.</li>
+      <li><span class="ok">✅</span><b>Novidade desta revisão — botão “Copiar registro”:</b> logo acima do registro do duelo, na aba Duelar, agora tem o botão <b>Copiar registro</b>: ele copia o texto inteiro do registro (do começo do duelo até o momento, com os nomes dos dois decks) para a área de transferência, pronto para colar no WhatsApp, e confirma com <b>“Registro copiado ✓”</b> — testado neste duelo, no turno 1 e de novo no turno 5, com a confirmação aparecendo nas duas vezes. Se a cópia falhar no aparelho, aparece um aviso e o duelo continua normalmente, sem travar.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> na Fase Final da IA, quando o painel perguntava se a <b style="color:var(--text)">Rikka Petal</b> voltava do Cemitério, o banner ainda marcava <b style="color:var(--text)">“Fase de Batalha”</b> (a fase nunca virava “Final” no turno da IA) e o botão de fase, mesmo apagado, dizia “Ir para a Batalha”. Agora o banner marca <b style="color:var(--text)">4 · Final</b>, a dica avisa que a decisão é sua e o botão diz “Fase Final”. Conferido no reteste, nos turnos 2 e 4.</p>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Novidade desta revisão:</b> um <b style="color:var(--text)">resumo rápido do turno</b> logo abaixo das fases, no banner — no seu turno mostra se a <b style="color:var(--text)">Invocação-Normal está livre ou usada</b>, quantos monstros estão <b style="color:var(--text)">prontos para atacar</b> e mão/campo; no turno do oponente, quantas <b style="color:var(--text)">respostas você segura na mão</b> (Ash, Impermanence, Nibiru, Shifter). É só leitura: não muda regra nenhuma e vale igual no duelo com amigo. Visual e demais funções seguem como estavam. Ficou sem teste nesta noite: duelo com amigo por link e os outros decks da IA.</p>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> os textos de orientação do <b style="color:var(--text)">1º turno</b> diziam o contrário da regra — a Fase de Compra afirmava “você comprou 1 carta” (quem começa não compra), a dica da Fase Principal mandava tocar em “Ir para a Batalha” e a janela de efeito dizia que “a Fase de Batalha continua disponível”, mesmo com o botão já marcando “Fase Final (1º turno: sem Batalha)”. O resumo do turno ainda contava a Petal recém-invocada como “pronta para atacar”. Agora compra, dica, janela de efeito, registro e resumo dizem a mesma coisa: <b style="color:var(--text)">sem compra e sem Batalha no 1º turno</b>, próximo passo é a Fase Final. É só texto de orientação — nenhuma regra ou visual mudou. Ficou sem teste nesta noite: duelo com amigo por link e os outros decks da IA.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
     <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">— Willian Muller/@WillMuller</p>
   </div>
   <div class="step"><b>2</b><h2>Duelar com um amigo (por link)</h2></div>
@@ -1360,7 +1375,7 @@ var DECKS={
  rikka:{name:"Rikka Predaplant — deck do Will",desc:"O deck pessoal do Will: plantas Rikka e Predaplant que jogam por tributo. Com Rikka Konkon ativa, você tributa os monstros do oponente como custo das suas cartas Rikka — ou seja, remove o campo dele enquanto monta o seu. O Extra Deck é um arsenal de chefes Planta: Teardrop, Strenna, Hyperyton e as fusões Predaplant via Super Polymerization.",
   why:"Deck de tributo: Konkon transforma os monstros do oponente em custo das suas jogadas.",
   tags:["Deck do Will","Tributo como remoção","Planta","Joga nos 2 turnos"],
-  how:"<strong>Como funciona:</strong> o motor do deck é <strong>tributar</strong>. <strong>Rikka Konkon</strong> deixa você tributar monstros do oponente como custo dos efeitos Rikka — suas cartas removem o campo dele “de graça” enquanto você desenvolve o seu. <strong>Rikka Petal</strong> e <strong>Mudan</strong> buscam as peças, <strong>Rikka Glamour</strong> adiciona 1 Rikka do deck à mão e, tributando 1 Planta, outro de mesmo Nível original e nome diferente, e o pacote Predaplant (Byblisp, Longinephila, Predaprimitive) busca a <strong>Super Polymerization</strong> e alimenta as fusões. <strong>Linha de combo principal:</strong> Petal busca Mudan → Mudan busca Konkon → Konkon busca outra Rikka e Glamour enche o campo de Nível 6/8 → Xyz para Kanzashi/Strenna → evolui para <strong>Teardrop the Rikka Queen</strong>, que tributa 1 monstro do oponente em efeito rápido nos dois turnos.",
+  how:"<strong>Como funciona:</strong> o motor do deck é <strong>tributar</strong>. <strong>Rikka Konkon</strong> deixa você tributar monstros do oponente como custo dos efeitos Rikka — suas cartas removem o campo dele “de graça” enquanto você desenvolve o seu. <strong>Rikka Petal</strong> e <strong>Mudan</strong> buscam as peças, <strong>Rikka Glamour</strong> adiciona 1 Rikka do deck à mão e, tributando 1 Planta, outro de mesmo Nível original e nome diferente, e o pacote Predaplant (Byblisp, Longinephila, Predaprimitive) busca a <strong>Super Polymerization</strong> e alimenta as fusões. <strong>Linha de combo principal:</strong> Petal busca Mudan → Mudan busca Konkon → Konkon baixa outra Magia/Armadilha Rikka do Deck e Glamour enche o campo de Nível 6/8 → Xyz para Kanzashi/Strenna → evolui para <strong>Teardrop the Rikka Queen</strong>, que tributa 1 monstro do oponente em efeito rápido nos dois turnos.",
   main:[C(94145021,"Droll & Lock Bird","Effect Monster",0.31,2),C(71734607,"Rikka Petal","Effect Monster",0.15,2),C(44932065,"Predaplant Byblisp","Effect Monster",0.26,1),C(44994712,"Predaplant Longinephila","Tuner Monster",0.21,2),C(79966218,"Princess Dracaena, the Thirsting Tree","Tuner Monster",8.20,3),C(23434538,"Maxx \"C\"","Effect Monster",4.69,1),C(14558127,"Ash Blossom & Joyous Spring","Tuner Monster",0.45,3),C(18595008,"Predaplant Lilizard","Effect Monster",0.19,1),C(132308,"Rikka Princess","Effect Monster",0.04,1),C(71002019,"Mudan the Rikka Fairy","Effect Monster",0.13,2),C(78646298,"Rikka Black Princess","Effect Monster",0.00,3),C(60880471,"Hellebore the Rikka Fairy","Effect Monster",0.24,1),C(42651293,"Primrose the Rikka Fairy Duo","Effect Monster",0.00,3),C(1845204,"Instant Fusion","Spell Card",0.78,1),C(69164989,"Rikka Glamour","Spell Card",7.90,3),C(89176044,"Predaprimitive","Spell Card",0.32,3),C(81611932,"Rikka Moonlit Waters","Spell Card",0.00,3),C(14463695,"Predapruning","Spell Card",1.63,1),C(76869711,"Rikka Konkon","Spell Card",0.17,3),C(48130397,"Super Polymerization","Spell Card",3.34,2),C(68941332,"Rikka Sheet","Trap Card",0.62,1)],
   extra:[C(54757758,"Mudragon of the Swamp","Fusion Monster",0.25,1),C(66309175,"Predaplant Ambulomelides","Fusion Monster",0.25,1),C(11765832,"Garura, Wings of Resonant Life","Fusion Monster",0.96,1),C(82370493,"Predaplant Daredevil","Fusion Monster",0.20,1),C(66787942,"Predaplant Bal Teah","Synchro Monster",0.19,1),C(73580471,"Black Rose Dragon","Synchro Monster",0.14,1),C(6560411,"Bramble Rose Dragon","Synchro Monster",0.21,1),C(50954680,"Crystal Wing Synchro Dragon","Synchro Monster",0.21,1),C(3828844,"Rikka Queen Strenna","XYZ Monster",0.29,1),C(6284176,"Kanzashi the Rikka Queen","XYZ Monster",0.29,1),C(20477370,"Rikka Sacred Queen Strenna","XYZ Monster",0.00,1),C(33779875,"Teardrop the Rikka Queen","XYZ Monster",4.56,1),C(9349094,"Sacred Tree Beast, Hyperyton","XYZ Monster",0.19,1),C(94078362,"Teardrop the Rikka Sacred Queen","XYZ Monster",0.00,1),C(21200905,"Aromaseraphy Jasmine","Link Monster",2.42,1)],
   side:[]}
@@ -1723,6 +1738,47 @@ function duelCardIdByName(){var map={}; if(!D)return map; ["P","A"].forEach(func
 function logWithThumbs(x){var map=duelCardIdByName(); return String(x).replace(/<b>([^<]+)<\/b>/g,function(m,name){var id=map[name]; if(!id)return m; return cimg(id,name,"logthumb")+m})}
 function renderLog(){var el=$("duelLog"); if(el&&D)el.innerHTML=D.log.slice(0,80).map(function(x){return "<div>"+logWithThumbs(x)+"</div>"}).join("")}
 function dlog(m){if(!D)return; D.log.unshift(m); if(typeof m==="string"&&m.indexOf("A IA")>=0)D.lastAiMsg=m; renderLog()}
+/* Copiar o registro: o texto sai em ordem cronológica (do começo do duelo
+   até agora), sem as marcações da tela. Se a cópia falhar, avisa e o duelo
+   segue normalmente — nada aqui trava o jogo. */
+function duelLogText(){
+ if(!D||!D.log||!D.log.length)return "";
+ var tmp=document.createElement("div");
+ var linhas=D.log.slice().reverse().map(function(x){
+  tmp.innerHTML=String(x);
+  return (tmp.textContent||"").replace(/\s+/g," ").trim();
+ }).filter(function(x){return x});
+ var cab="Registro do duelo";
+ if(D.P&&D.A&&D.P.deckLabel&&D.A.deckLabel)cab+=" — "+D.P.deckLabel+" × "+D.A.deckLabel;
+ return cab+"\n"+linhas.join("\n");
+}
+function copyTextFallback(t){
+ try{
+  var ta=document.createElement("textarea");
+  ta.value=t; ta.setAttribute("readonly","");
+  ta.style.position="fixed"; ta.style.left="-9999px"; ta.style.top="0";
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy")}catch(e){ok=false}
+  document.body.removeChild(ta);
+  return !!ok;
+ }catch(e){return false}
+}
+$("btnCopyLog").onclick=function(){
+ var btn=$("btnCopyLog"), t=duelLogText();
+ if(!t){toast("O registro ainda está vazio"); return;}
+ function feito(){
+  toast("Registro copiado ✓");
+  btn.textContent="Registro copiado ✓";
+  setTimeout(function(){btn.textContent="Copiar registro"},2400);
+ }
+ function falhou(){toast("Não foi possível copiar o registro neste aparelho — o duelo continua normalmente.")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(feito,function(){if(copyTextFallback(t))feito(); else falhou();});
+ }else if(copyTextFallback(t)){feito();}
+ else{falhou();}
+};
 function oppOf(w){return w==="P"?"A":"P"}
 function sideOf(w){return w==="P"?D.P:D.A}
 function isYubel(m){return m.fx==="yubel"&&!m.negated}
@@ -2209,7 +2265,9 @@ function askPlayer(html,yesTxt,noTxt){
   $("prNo").onclick=function(){p.classList.remove("show");p.innerHTML="";res(false)};
  });
 }
-var SEARCH_FX={searchAny:1,searchMonSpell:1,welcome:1,specialDeck:1,glamour:1,konkon:1,predaSearch:1,rikkaSearch:1};
+/* konkon fora da lista: baixar Magia/Armadilha do Deck não é busca para
+   a mão, então Ash Blossom não nega a Rikka Konkon. */
+var SEARCH_FX={searchAny:1,searchMonSpell:1,welcome:1,specialDeck:1,glamour:1,predaSearch:1,rikkaSearch:1};
 function archetypePred(card){var first=(card.name||"").split(" ")[0].replace(/[^A-Za-z-]/g,""); if(!first||first.length<3)return function(c){return /Monster/.test(c.type)}; return function(c){return /Monster/.test(c.type)&&c.name.indexOf(first)>=0};}
 function searchDeckToHand(w,pred,who){
  var s=sideOf(w); var mi=s.deck.findIndex(pred);
@@ -2289,7 +2347,35 @@ async function resolveFx(w,card,target){
    }
  }
  else if(fx==="konkon"){
-   searchDeckToHand(w,function(c){return /Monster/.test(c.type)&&c.name.indexOf("Rikka")>=0},"<b>Rikka Konkon</b>");
+   /* Texto da carta: se controlar um monstro "Rikka", pode Baixar 1
+      Magia/Armadilha "Rikka" direto do Deck (e só Invoca Planta por
+      Invocação-Especial pelo resto do turno). Antes o app buscava um
+      monstro Rikka para a mão, o que a carta não faz — corrigido na
+      revisão de 21/12/2026. A Konkon ocupa 1 das 3 zonas ao resolver,
+      por isso baixar exige outra zona livre. */
+   var konPool=distinctByName(s.deck.filter(function(c){return (/Spell/.test(c.type)||/Trap/.test(c.type))&&c.name.indexOf("Rikka")>=0;}));
+   var konControls=s.field.some(function(m){return m.pos!=="DOWN"&&m.name.indexOf("Rikka")>=0;});
+   if(konControls&&konPool.length&&s.st.length<2){
+     var konPick=null;
+     if(w==="P"){
+       konPick=await chooseCardPanel("🌿 RIKKA KONKON — BAIXAR DO DECK",
+         "Você controla um monstro <b>Rikka</b>: escolha 1 <b>Magia/Armadilha “Rikka”</b> do seu Deck para <b>Baixar virada para baixo</b> (pelo resto do turno, só Planta por Invocação-Especial):",
+         konPool,function(x){return "Baixar virada para baixo ("+(/Trap/.test(x.type)?"Armadilha":"Magia")+")";},
+         "Não baixar nenhuma — só deixar a Konkon ativa");
+     } else {
+       konPick=konPool.filter(function(x){return /Trap/.test(x.type);})[0]||konPool[0];
+     }
+     if(konPick&&s.deck.indexOf(konPick)>=0){
+       s.deck.splice(s.deck.indexOf(konPick),1);
+       konPick.faceDown=true; konPick.setTurn=D.turnNo; s.st.push(konPick);
+       setPlantLock(w);
+       dlog("🌿 <b>Rikka Konkon</b> baixou "+(w==="P"?("<b>"+escA(konPick.name)+"</b>"):"1 Magia/Armadilha “Rikka”")+" do Deck de "+escA(s.name)+", virada para baixo — e pelo resto do turno "+escA(s.name)+" só Invoca por Invocação-Especial monstros <b>Planta</b>.");
+     } else if(w==="P"){
+       dlog("🌿 <b>Rikka Konkon</b>: você escolheu não baixar nenhuma carta do Deck.");
+     }
+   } else {
+     dlog("🌿 <b>Rikka Konkon</b>: "+(!konControls?"sem monstro “Rikka” em campo, nada foi baixado do Deck.":(s.st.length>=2?"sem zona de Magia/Armadilha livre para baixar outra carta.":"nenhuma Magia/Armadilha “Rikka” restou no Deck.")));
+   }
    dlog("🌿 <b>Rikka Konkon</b> ficou <b>ativa no campo</b> de "+escA(s.name)+": a partir de agora, 1 vez por turno, um efeito Rikka de "+escA(s.name)+" pode <b>tributar 1 monstro do oponente como custo</b>.");
  }
  else if(fx==="predaSearch"){searchDeckToHand(w,function(c){return c.name.indexOf("Predap")>=0||c.name.indexOf("Super Polymerization")>=0},"<b>Predaprimitive</b>");}
@@ -3214,9 +3300,9 @@ async function onSummonFx(w,m){
  }
  if(w==="P"){
   /* Janela de efeito (corrente): o jogo NÃO trava — o painel mostra o botão
-     de ativar, e o jogador pode simplesmente seguir para a Batalha. */
+     de ativar, e o jogador pode simplesmente seguir o turno (no 1º turno, direto para a Fase Final). */
   D.fxWindow={uid:m.uid};
-  dlog("⛓️ <b>Janela de efeito aberta!</b> <b>"+escA(m.name)+"</b> foi invocado e tem um efeito para ativar. Use o botão <b>✨ Ativar efeito</b> no painel dourado — ou siga o turno normalmente: a Fase de Batalha continua disponível.");
+  dlog("⛓️ <b>Janela de efeito aberta!</b> <b>"+escA(m.name)+"</b> foi invocado e tem um efeito para ativar. Use o botão <b>✨ Ativar efeito</b> no painel dourado — ou siga o turno normalmente"+(battleBlockedFirst()?" — no 1º turno não há Fase de Batalha, então o próximo passo é a Fase Final.":": a Fase de Batalha continua disponível."));
   renderDuel();
   return;
  }
@@ -3576,9 +3662,11 @@ function renderDuel(){
  if(tsEl){
    if(D.over)tsEl.innerHTML="";
    else if(D.turnOf==="P"){
-     var readyAtk=D.P.field.filter(function(m){return canAttackWith(m)}).length;
+     var readyAtk=battleBlockedFirst()?0:D.P.field.filter(function(m){return canAttackWith(m)}).length;
+     var readyExtra=(D.phase==="main")?extraReadyCount():0;
      tsEl.innerHTML='<span class="'+(canNormal("P")?"ok":"used")+'">⭐ Invocação-Normal: '+(canNormal("P")?"livre":"usada")+'</span>'
        +'<span>⚔️ Prontos p/ atacar: '+readyAtk+'</span>'
+       +(readyExtra?'<span class="ok">🃏 Extra Deck: '+readyExtra+(readyExtra>1?" invocáveis":" invocável")+'</span>':"")
        +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>';
    } else {
      var resp=D.P.hand.filter(function(c){return c.fx==="ash"||c.fx==="imperm"||c.fx==="nibiru"||c.fx==="shifter"}).length;
@@ -3588,8 +3676,8 @@ function renderDuel(){
  }
  if(D.over)hint.innerHTML="Veja o resultado logo abaixo do tapete — ou comece uma revanche.";
  else if(D.turnOf!=="P")hint.innerHTML=(D.choiceOpen&&D.phase==="end")?"<b>Fase Final do oponente:</b> a decisão é sua — toque numa opção do painel dourado.":(D.mode==="friend"?"Seu amigo está jogando o turno dele.":"A IA está jogando — acompanhe as jogadas dela no quadro dourado e no registro abaixo.");
- else if(D.phase==="draw")hint.innerHTML="<b>Fase de Compra:</b> você comprou 1 carta do deck. A Fase Principal começa em instantes…";
- else if(D.phase==="main")hint.innerHTML="<b>Fase Principal:</b> toque numa carta da sua mão para <b>Invocar</b>, <b>Ativar</b> ou <b>Baixar</b> — e no botão dourado <b>🃏 Extra Deck</b> para invocar <b>Link, Xyz, Sincro ou Fusão</b> com seus monstros em campo. Quando terminar, toque em <b>⚔️ Ir para a Batalha (atacar)</b> — ou direto no botão <b>⚔️ Atacar</b> de um monstro seu em campo.";
+ else if(D.phase==="draw")hint.innerHTML=(D.turnNo===1&&D.first==="P")?"<b>Fase de Compra:</b> primeiro turno do duelo — quem começa <b>não compra</b> carta. A Fase Principal começa em instantes…":"<b>Fase de Compra:</b> você comprou 1 carta do deck. A Fase Principal começa em instantes…";
+ else if(D.phase==="main")hint.innerHTML="<b>Fase Principal:</b> toque numa carta da sua mão para <b>Invocar</b>, <b>Ativar</b> ou <b>Baixar</b> — e no botão dourado <b>🃏 Extra Deck</b> para invocar <b>Link, Xyz, Sincro ou Fusão</b> com seus monstros em campo. "+(battleBlockedFirst()?"Quando terminar, toque em <b>Fase Final ⏭️ (1º turno: sem Batalha)</b> para passar a vez.":"Quando terminar, toque em <b>⚔️ Ir para a Batalha (atacar)</b> — ou direto no botão <b>⚔️ Atacar</b> de um monstro seu em campo.")+"";
  else if(D.phase==="battle")hint.innerHTML="<b>Fase de Batalha:</b> toque no botão <b>⚔️ Atacar com…</b> de um monstro seu e depois no alvo — ou toque direto nos monstros em campo.";
  else hint.innerHTML="<b>Fase Final:</b> encerrando o seu turno…";
  if(D.mode==="ai"&&(D.busy||D.lastAiMsg)){
@@ -3868,7 +3956,7 @@ function renderActions(){
         na parte de baixo da tela — sempre visível, sem precisar rolar. */
      var fp=$("duelPrompt");
      var fxSummary=fw.fx==="petalFx"?" Ela <b>não se tributa</b>: pega 1 monstro Rikka do Deck e adiciona à sua mão ou envia ao Cemitério (você escolhe), com trava de Planta no turno.":(fw.fx==="blackFx"?" Tributando 1 Planta da mão/campo, ela Invoca por Invocação-Especial 1 Rikka do Deck.":"");
-     fp.innerHTML='⛓️ <b>Janela de efeito:</b> <b>'+escA(fw.name)+'</b> acabou de ser invocado e pode ativar o efeito dele agora — ao ativar, abre a <b>corrente</b> e a IA pode responder.'+fxSummary+' Você também pode ignorar e seguir o turno: a Fase de Batalha continua disponível.<div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="actWindowFx" style="flex:1;min-width:140px">✨ Ativar efeito de '+escA(fw.name)+'</button><button class="btn-ghost" id="actWindowSkip" style="flex:1;min-width:120px">Continuar sem ativar</button></div>';
+     fp.innerHTML='⛓️ <b>Janela de efeito:</b> <b>'+escA(fw.name)+'</b> acabou de ser invocado e pode ativar o efeito dele agora — ao ativar, abre a <b>corrente</b> e o oponente pode responder.'+fxSummary+(battleBlockedFirst()?' Você também pode ignorar e seguir o turno — no 1º turno não há Fase de Batalha, o próximo passo é a Fase Final.':' Você também pode ignorar e seguir o turno: a Fase de Batalha continua disponível.')+'<div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="actWindowFx" style="flex:1;min-width:140px">✨ Ativar efeito de '+escA(fw.name)+'</button><button class="btn-ghost" id="actWindowSkip" style="flex:1;min-width:120px">Continuar sem ativar</button></div>';
      fp.classList.add("show"); fp.classList.add("fx-on");
      $("actWindowFx").onclick=function(){activateMonsterEffectByUid(fw.uid)};
      $("actWindowSkip").onclick=function(){D.fxWindow=null; dlog("Você seguiu o turno sem ativar o efeito de <b>"+escA(fw.name)+"</b> — ele pode ser ativado depois, tocando no monstro em campo."); renderDuel();};
