@@ -591,9 +591,13 @@ table.stat-table th{background:rgba(4,16,44,.9);color:var(--cyan);font-family:va
 .chain-opt b{display:block;font-size:15px;line-height:1.25}
 .chain-opt small{display:block;font-size:12px;font-weight:600;line-height:1.35;opacity:.88;margin-top:2px}
 .chain-pass{width:100%;margin-top:8px;min-height:52px;font-size:15.5px}
-/* Contagem visível da janela de decisão: barra que encolhe em 25s —
-   se zerar, o jogo passa sozinho (destrave anti-travamento). */
-.chain-timer{margin-top:10px;font-size:12px;font-weight:700;color:#ffe9a8}
+/* Contagem visível da janela de decisão: barra que encolhe em 60s —
+   se zerar, o jogo passa sozinho (destrave anti-travamento). Fica fixa
+   no rodapé do painel (sticky): com 3+ opções de resposta o painel rola
+   e, sem isso, o cronômetro nascia fora da vista (revisão 23/12/2026). */
+.chain-timer{margin-top:10px;font-size:12px;font-weight:700;color:#ffe9a8;
+ position:sticky;bottom:0;z-index:2;padding:7px 9px;border-radius:8px;
+ background:rgba(10,6,32,.94);box-shadow:0 -6px 14px rgba(10,6,32,.55)}
 .chain-timer .bar{height:6px;border-radius:999px;background:rgba(3,8,24,.85);
  border:1px solid rgba(255,201,38,.45);overflow:hidden;margin-top:4px}
 .chain-timer .bar i{display:block;height:100%;width:100%;border-radius:999px;
@@ -1120,17 +1124,18 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 22/12/2026</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, <b style="color:var(--text)">no celular em pé até o turno 5</b> e início conferido <b style="color:var(--text)">também no desktop</b>: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA). Mão inicial nos dois: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
+    <h3>🛡️ Revisão noturna do simulador — 23/12/2026</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, <b style="color:var(--text)">no celular em pé até o turno 7</b>: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA). Mão inicial: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
     <ul class="review-list">
-      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1), a busca trouxe a <b>Rikka Petal</b>, invocada por Invocação-Normal, e a janela dourada de efeito trouxe a <b>Rikka Princess</b> para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), e o efeito dela buscou a <b>Rikka Konkon</b>. A Petal voltou do Cemitério na Fase Final da IA — e de novo no turno 4, depois de destruída pelo Mudragon.</li>
-      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA ativou <b>Polymerization</b> e fundiu Poplar + Garunix no <b>Mudragon of the Swamp</b> (1900) — a Ash foi corretamente <b>não oferecida</b>, porque Fusão não é busca. No turno 4 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1), a janela ofereceu “Elo 2 · Ash Blossom — Negar o Elo 1” (e também a Rikka Princess) e, tocando na Ash, o <b>Poplar foi negado</b>, sem busca.</li>
-      <li><span class="ok">✅</span><b>Avançar de fase:</b> turno 1 Principal → Fase Final pelo botão (sem Batalha, como manda a regra); no turno 3, Principal → Batalha → Final pelos botões, sem travar; no turno 5 o botão <b>“Ir para a Batalha (atacar)”</b> voltou normalmente e a compra trouxe a <b>Rikka Black Princess</b>.</li>
-      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou no celular nem no desktop — as imagens das cartas carregaram dos <b>148 arquivos salvos no app</b> — e o console ficou limpo nos dois.</li>
-      <li><span class="ok">✅</span><b>Novidade desta revisão — botão “Copiar registro”:</b> logo acima do registro do duelo, na aba Duelar, agora tem o botão <b>Copiar registro</b>: ele copia o texto inteiro do registro (do começo do duelo até o momento, com os nomes dos dois decks) para a área de transferência, pronto para colar no WhatsApp, e confirma com <b>“Registro copiado ✓”</b> — testado neste duelo, no turno 1 e de novo no turno 5, com a confirmação aparecendo nas duas vezes. Se a cópia falhar no aparelho, aparece um aviso e o duelo continua normalmente, sem travar.</li>
+      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1) e buscou a <b>Rikka Petal</b>, invocada por Invocação-Normal; a janela dourada de efeito trouxe a <b>Rikka Princess</b> para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), e buscou a <b>Rikka Konkon</b>, que baixou a <b>Rikka Sheet</b> do Deck. A Petal voltou do Cemitério na Fase Final da IA, buscou a <b>Rikka Black Princess</b> no turno 3 e a <b>Predaplant Lilizard</b> completou o campo (3/3). No ataque do turno 4, a <b>Rikka Sheet</b> baixada destruiu o <b>Mudragon of the Swamp</b> e cancelou o ataque.</li>
+      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA fundiu Poplar + Garunix com <b>Polymerization</b> — a Ash foi corretamente <b>não oferecida</b>, porque Fusão não é busca. No turno 6 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1), a janela ofereceu “Elo 2 · Ash Blossom — Negar o Elo 1” (e também a Rikka Princess) e, tocando na Ash, o <b>Poplar foi negado</b>, sem busca. Foi nessa janela que apareceu o defeito abaixo.</li>
+      <li><span class="ok">✅</span><b>Avançar de fase:</b> turno 1 Principal → Fase Final pelo botão (sem Batalha, como manda a regra); no turno 3, Principal → Batalha → Final pelos botões, sem travar; os turnos seguintes seguiram normalmente até o turno 7.</li>
+      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou durante o duelo — as imagens das cartas carregaram dos <b>148 arquivos salvos no app</b> — e o console ficou limpo.</li>
+      <li><span class="ok">✅</span><b>Novidade desta revisão — tecla P/Esc passa na corrente:</b> no computador, com a janela roxa de corrente aberta, apertar <b>P</b> ou <b>Esc</b> passa a vez na hora, sem caçar o botão “Passar” no fim do painel. No celular nada muda: continua tocando nas opções.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> os textos de orientação do <b style="color:var(--text)">1º turno</b> diziam o contrário da regra — a Fase de Compra afirmava “você comprou 1 carta” (quem começa não compra), a dica da Fase Principal mandava tocar em “Ir para a Batalha” e a janela de efeito dizia que “a Fase de Batalha continua disponível”, mesmo com o botão já marcando “Fase Final (1º turno: sem Batalha)”. O resumo do turno ainda contava a Petal recém-invocada como “pronta para atacar”. Agora compra, dica, janela de efeito, registro e resumo dizem a mesma coisa: <b style="color:var(--text)">sem compra e sem Batalha no 1º turno</b>, próximo passo é a Fase Final. É só texto de orientação — nenhuma regra ou visual mudou. Ficou sem teste nesta noite: duelo com amigo por link e os outros decks da IA.</p>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> a janela de corrente expirava em <b style="color:var(--text)">25 segundos</b> — no turno 4 ela passou sozinha enquanto as 3 opções (Ash Blossom, Rikka Princess e Rikka Sheet) eram lidas, o Poplar buscou o Flamberge e a Ash ficou na mão. Para piorar, com 3 opções o painel rola e o <b style="color:var(--text)">cronômetro nascia fora da vista</b>, embaixo do botão Passar. Agora o prazo da corrente é de <b style="color:var(--text)">60 segundos</b>, igual ao dos painéis de escolha, e o cronômetro fica <b style="color:var(--text)">fixo no rodapé do painel</b>, sempre visível enquanto você lê. Também corrigido um detalhe do registro: o nome alternativo da miniatura da Ash Blossom saía com “&amp;amp;” duplicado. Nenhuma regra ou visual do duelo mudou. Ficou sem teste nesta noite: duelo com amigo por link, os outros decks da IA e o modo paisagem.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 22/12/2026:</b> botão “Copiar registro” acima do registro do duelo e textos de orientação do 1º turno corrigidos (sem compra e sem Batalha). <b style="color:#3ddc84">21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisão completa — 22/12/2026:</b> duelo inteiro jogado toque a toque no celular em pé, do turno 1 até a <b style="color:var(--text)">vitória no turno 15 (8000 × 0)</b>, com Extra Deck, Link Summon da Aromaseraphy Jasmine, resposta a ataque com a Rikka Sheet, correntes com Ash Blossom e Rikka Princess e declaração de ataque com prévia de dano. <b style="color:var(--text)">Bug achado ao vivo e corrigido:</b> com as 3 zonas cheias, monstro de Nível 5+ não podia ser invocado por tributo — agora pode, porque o tributo libera a zona, e a mensagem de bloqueio explica a diferença. Também corrigidos: monstro virado para baixo não ativa efeito (e ganhou <b style="color:var(--text)">Invocação por Virada</b> no turno seguinte), Magia Rápida não sai da mão no turno do oponente, Infinite Impermanence da mão só com o campo vazio, carta baixada neste turno não ativa neste turno, Cosmic Cyclone pagando 1000 LP e banindo 1 carta, Dimensional Fissure/Macro Cosmos/Dimension Shifter banindo monstros dos dois lados, Skill Drain sem banir, estado do monstro zerado ao voltar ao campo, Planta virada para baixo fora dos tributos de Planta, IA baixando monstro fraco em Defesa e motivos de bloqueio de ataque listados monstro a monstro. As zonas do campo viraram botões nomeados, tocáveis e focáveis pelo teclado. Reteste depois das correções no celular em pé até o turno 5, incluindo campo cheio com o botão de tributo aparecendo, e início de duelo conferido no desktop. <b style="color:var(--text)">Pendências honestas:</b> o modo paisagem só foi revisado no código, sem teste visual nesta revisão; algumas simplificações de efeitos continuam; e o <b style="color:var(--text)">reteste no celular do Will continua pendente</b>.</p>
     <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">— Willian Muller/@WillMuller</p>
   </div>
   <div class="step"><b>2</b><h2>Duelar com um amigo (por link)</h2></div>
@@ -1276,7 +1281,7 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   <h4>Desistir de um duelo</h4>
   <p>Partida perdida? Toque em <strong>“🏳️ Desistir”</strong> nos botões do duelo e toque de novo para confirmar: o duelo termina na hora como derrota e entra nas suas estatísticas — sem precisar jogar até os LP zerarem.</p>
   <h4>Se algo parecer travado</h4>
-  <p>O duelo tem destrave automático: se uma janela de corrente ficar aberta sem resposta por 25 segundos, o jogo passa sozinho e continua. E ao fim de cada corrente, o painel mostra o <strong>resumo</strong> — o que resolveu e o que foi negado — por alguns segundos antes de fechar.</p>
+  <p>O duelo tem destrave automático: se uma janela de corrente ficar aberta sem resposta por 60 segundos, o jogo passa sozinho e continua. No computador, apertar <strong>P</strong> (ou <strong>Esc</strong>) também passa a vez na janela de corrente. E ao fim de cada corrente, o painel mostra o <strong>resumo</strong> — o que resolveu e o que foi negado — por alguns segundos antes de fechar.</p>
   <p style="font-size:12px;color:var(--muted)">Versão do motor de duelo: <strong style="color:var(--gold)">17</strong> — se os efeitos não aparecerem, confira se esta é a versão aberta no seu aparelho.</p>
 </div></dialog>
 <div class="rotate-hint" id="rotateHint" role="dialog" aria-label="Dica: vire o celular para jogar em paisagem, ou jogue em pé">
@@ -1718,7 +1723,7 @@ function b64dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4)s+=
 /* ===== Motor do duelo ===== */
 var D=null, uidC=1;
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
-function mkInst(base){var st=cardStats(base);return {uid:uidC++,id:base.id,name:base.name,type:base.type,a:st.a,d:st.d,l:st.l,fx:st.fx}}
+function mkInst(base){var st=cardStats(base);return {uid:uidC++,id:base.id,name:base.name,type:base.type,a:st.a,d:st.d,l:st.l,baseL:st.l,fx:st.fx}}
 function expandList(list){var o=[];list.forEach(function(c){for(var i=0;i<(c.qty||1);i++)o.push(mkInst(c))});return o}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function newSide(name,list,extraList){return {name:name,lp:8000,deck:shuffle(expandList(list)),extra:expandList(extraList||[]),hand:[],field:[],st:[],gy:[],ban:[],normalUsed:0,noAttack:false}}
@@ -1735,7 +1740,7 @@ function playerDeckListForDuel(key){
  return {list:list,extra:extra,label:(DECKS[srcKey]?DECKS[srcKey].name:(d.name||"Meu deck"))};
 }
 function duelCardIdByName(){var map={}; if(!D)return map; ["P","A"].forEach(function(w){var s=sideOf(w); [s.deck,s.hand,s.field,s.st,s.gy,s.ban,(s.extra||[])].forEach(function(arr){(arr||[]).forEach(function(c){if(c&&c.id&&c.name){map[c.name]=c.id; map[escA(c.name)]=c.id;}})})}); return map}
-function logWithThumbs(x){var map=duelCardIdByName(); return String(x).replace(/<b>([^<]+)<\/b>/g,function(m,name){var id=map[name]; if(!id)return m; return cimg(id,name,"logthumb")+m})}
+function logWithThumbs(x){var map=duelCardIdByName(); return String(x).replace(/<b>([^<]+)<\/b>/g,function(m,name){var id=map[name]; if(!id)return m; var plain=name.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'"); return cimg(id,plain,"logthumb")+m})}
 function renderLog(){var el=$("duelLog"); if(el&&D)el.innerHTML=D.log.slice(0,80).map(function(x){return "<div>"+logWithThumbs(x)+"</div>"}).join("")}
 function dlog(m){if(!D)return; D.log.unshift(m); if(typeof m==="string"&&m.indexOf("A IA")>=0)D.lastAiMsg=m; renderLog()}
 /* Copiar o registro: o texto sai em ordem cronológica (do começo do duelo
@@ -1788,8 +1793,14 @@ function sendToGY(w,m,reason){
  if(reason&&/tributo/i.test(reason))D.tributedTurn=D.turnNo;
  var fiss=false;
  if(m.banishWhenLeaves){fiss=true; m.banishWhenLeaves=false;}
- sideOf(ow).st.forEach(function(x){if(!x.faceDown&&(x.fx==="fissure"||x.fx==="drain"))fiss=true});
- if(D.shifterTurns>0&&D.shifterBy===ow&&/Monster/.test(m.type))fiss=true;
+ /* Dimensional Fissure/Macro Cosmos valem para os monstros dos DOIS
+    jogadores, estejam elas de que lado estiverem; Skill Drain NÃO
+    bane nada. Dimension Shifter também bane os monstros dos dois
+    lados enquanto estiver ativo, não só os do oponente de quem ativou. */
+ if(/Monster/.test(m.type)){
+   [D.P,D.A].forEach(function(sd){sd.st.forEach(function(x){if(!x.faceDown&&x.fx==="fissure")fiss=true;});});
+   if(D.shifterTurns>0)fiss=true;
+ }
  if(fiss){s.ban.push(m); dlog("↪ <b>"+escA(m.name)+"</b> foi <b>banido</b> em vez de ir ao cemitério ("+reason+").");}
  else{s.gy.push(m); dlog("✝ <b>"+escA(m.name)+"</b> foi para o cemitério de "+escA(s.name)+" ("+reason+").");
   if(m.id===11765832){dlog("🪽 <b>Garura, Wings of Resonant Life</b>: ao cair no cemitério, "+escA(s.name)+" comprou 1 carta."); drawCards(w,1,"efeito do Garura");}}
@@ -1873,10 +1884,14 @@ function chainResponses(w,chain){
  var oppMon=(monRef&&o.field.indexOf(monRef)>=0&&monRef.pos!=="DOWN")?monRef:strongestMonster(o.field);
  if(oppMon){
    var hi=s.hand.findIndex(function(c){return c.fx==="imperm";});
-   if(hi>=0)add({type:"imperm",from:"hand",idx:hi,card:s.hand[hi],targetLinkIdx:(monIdx>=0?monIdx:null),targetMonster:oppMon,prio:95,
+   /* Impermanence da mão só ativa se o controlador não controlar
+      nenhuma carta; com carta em campo, ela precisa estar baixada. */
+   if(hi>=0&&!s.field.length&&!s.st.length)add({type:"imperm",from:"hand",idx:hi,card:s.hand[hi],targetLinkIdx:(monIdx>=0?monIdx:null),targetMonster:oppMon,prio:95,
      desc:"Negar os efeitos de "+oppMon.name+(monIdx>=0?" e o Elo "+(monIdx+1):"")+" até o fim do turno"});
    var bi=s.hand.findIndex(function(c){return c.fx==="book";});
-   if(bi>=0)add({type:"book",from:"hand",idx:bi,card:s.hand[bi],targetMonster:oppMon,prio:70,
+   /* Magia Rápida da mão só ativa no próprio turno; no turno do
+      oponente ela precisa estar baixada desde o turno anterior. */
+   if(bi>=0&&D.turnOf===w)add({type:"book",from:"hand",idx:bi,card:s.hand[bi],targetMonster:oppMon,prio:70,
      desc:"Virar "+oppMon.name+" para baixo em Defesa"});
  }
  /* Cartas baixadas: armadilhas e magias rápidas (baixada neste turno não ativa) */
@@ -1894,8 +1909,8 @@ function chainResponses(w,chain){
      desc:"Igualar os campos destruindo monstros do oponente"});
    else if(c.fx==="destroy1"&&o.field.length){var sm=strongestMonster(o.field);
      add({type:"spell",from:"field",idx:i,card:c,prio:75,desc:"Destruir "+(sm?sm.name:"o monstro mais forte do oponente")});}
-   else if(c.fx==="cyclone"&&o.st.length)add({type:"spell",from:"field",idx:i,card:c,prio:55,
-     desc:"Remover até 2 Magias/Armadilhas do oponente"});
+   else if(c.fx==="cyclone"&&o.st.length&&s.lp>1000)add({type:"spell",from:"field",idx:i,card:c,prio:55,
+     desc:"Pagar 1000 LP e banir 1 Magia/Armadilha do oponente"});
    else if(c.fx==="fissure")add({type:"spell",from:"field",idx:i,card:c,prio:50,
      desc:"Fica ativa: monstros destruídos serão banidos"});
    else if(c.fx==="superPoly"){var spPlan=aiPlanFusion(w,true);
@@ -1910,8 +1925,8 @@ function chainResponses(w,chain){
  });
  /* Mão: magias rápidas e handtraps */
  var ci=s.hand.findIndex(function(c){return c.fx==="cyclone";});
- if(ci>=0&&o.st.length)add({type:"spell",from:"hand",idx:ci,card:s.hand[ci],prio:56,
-   desc:"Remover até 2 Magias/Armadilhas do oponente"});
+ if(ci>=0&&D.turnOf===w&&o.st.length&&s.lp>1000)add({type:"spell",from:"hand",idx:ci,card:s.hand[ci],prio:56,
+   desc:"Pagar 1000 LP e banir 1 Magia/Armadilha do oponente"});
  var shi=s.hand.findIndex(function(c){return c.fx==="shifter";});
  if(shi>=0&&!s.gy.length&&!D.shifterTurns)add({type:"shifter",from:"hand",idx:shi,card:s.hand[shi],prio:65,
    desc:"Monstros enviados ao cemitério serão banidos por 2 turnos"});
@@ -1919,12 +1934,12 @@ function chainResponses(w,chain){
  if(ni>=0&&canSpecialSummon(w,s.hand[ni])&&D.summonsThisTurn&&(D.summonsThisTurn[ow]||0)>=5)add({type:"nibiru",from:"hand",idx:ni,card:s.hand[ni],prio:98,
    desc:"O oponente invocou 5+ monstros neste turno: tributar o campo todo!"});
  var spi=s.hand.findIndex(function(c){return c.fx==="superPoly";});
- if(spi>=0){var spPlan2=aiPlanFusion(w,true);
+ if(spi>=0&&D.turnOf===w){var spPlan2=aiPlanFusion(w,true);
    if(spPlan2){var spF2=s.extra.filter(function(x){return x.uid===spPlan2.targetUid;})[0];
      add({type:"spell",from:"hand",idx:spi,card:s.hand[spi],fusionPlan:spPlan2,prio:90,
        desc:"Invocação-Fusão em corrente"+(spF2?": "+spF2.name:"")+" usando monstros dos dois campos"});}}
  var ifi=s.hand.findIndex(function(c){return c.fx==="instantFusion";});
- if(ifi>=0){var ifPlan2=aiPlanInstant(w);
+ if(ifi>=0&&D.turnOf===w){var ifPlan2=aiPlanInstant(w);
    if(ifPlan2)add({type:"spell",from:"hand",idx:ifi,card:s.hand[ifi],instantPlan:ifPlan2,prio:60,
      desc:"Pagar 1000 LP e invocar uma Fusão Nv 5 ou menor do Deck Adicional"});}
  /* Rikka Princess da mão/Cemitério: embaralha ela + tributa 1 Planta e nega
@@ -1932,7 +1947,7 @@ function chainResponses(w,chain){
  var prMonIdx=-1;
  chain.links.forEach(function(L,i){if(L.owner!==w&&L.kind==="monster"&&!L.negated&&!targeted[i])prMonIdx=i;});
  if(prMonIdx>=0&&!usedOnce("princessNegate",w)&&s.field.some(function(m){return m.name.indexOf("Rikka")>=0&&m.pos!=="DOWN";})
-    &&s.field.some(function(m){return isPlantM(m);})){
+    &&s.field.some(function(m){return isPlantM(m)&&m.pos!=="DOWN";})){
    var prH=s.hand.filter(function(c){return c.id===132308;})[0];
    var prG=s.gy.filter(function(c){return c.id===132308;})[0];
    var prCard=prH||prG;
@@ -1941,7 +1956,7 @@ function chainResponses(w,chain){
  }
  /* Efeito rápido de monstro em campo (Hellebore nega um monstro do oponente) */
  s.field.forEach(function(m,i){
-   if(m.fx==="helleFx"&&!m.negated&&!m.fxUsed&&o.field.length){
+   if(m.fx==="helleFx"&&m.pos!=="DOWN"&&!m.negated&&!m.fxUsed&&o.field.length){
      var hm=strongestMonster(o.field);
      add({type:"monster",from:"monsterField",idx:i,card:m,monster:m,prio:72,
        desc:"Efeito rápido: negar os efeitos de "+(hm?hm.name:"um monstro do oponente")+" até o fim do turno"});
@@ -1974,10 +1989,10 @@ function battleResponses(defW,atk){
      desc:"Ativar a armadilha baixada em resposta ao ataque"});
  });
  var bi=s.hand.findIndex(function(c){return c.fx==="book";});
- if(bi>=0)add({type:"book",from:"hand",idx:bi,card:s.hand[bi],targetMonster:atk,prio:81,
+ if(bi>=0&&D.turnOf===defW)add({type:"book",from:"hand",idx:bi,card:s.hand[bi],targetMonster:atk,prio:81,
    desc:"Virar "+atk.name+" para baixo — o ataque é cancelado"});
  var hi=s.hand.findIndex(function(c){return c.fx==="imperm";});
- if(hi>=0)add({type:"imperm",from:"hand",idx:hi,card:s.hand[hi],targetMonster:atk,prio:79,
+ if(hi>=0&&!s.field.length&&!s.st.length)add({type:"imperm",from:"hand",idx:hi,card:s.hand[hi],targetMonster:atk,prio:79,
    desc:"Negar os efeitos de "+atk.name+" até o fim do turno"});
  opts.sort(function(a,b){return b.prio-a.prio;});
  return opts;
@@ -2025,15 +2040,18 @@ function bindOptionButtons(opts,finish){
  opts.forEach(function(o,i){var b=document.querySelector('[data-chain-opt="'+i+'"]'); if(b)b.onclick=function(){finish(o);};});
 }
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}}
-/* Contagem visível de 25s nas janelas de decisão (corrente e painéis
+/* Contagem visível de 60s nas janelas de decisão (corrente e painéis
    automáticos): o jogador vê quanto tempo falta antes de o jogo passar
-   sozinho — nada de perder a Ash Blossom sem perceber. */
+   sozinho — nada de perder a Ash Blossom sem perceber. Eram 25s na
+   corrente; na revisão de 23/12/2026 a janela expirou lendo as 3 opções
+   (Ash, Rikka Princess e Rikka Sheet), então o prazo igualou o dos
+   painéis de escolha: ler as opções no celular não custa a jogada. */
 function chainTimerHTML(total){
- total=total||25;
+ total=total||60;
  return '<div class="chain-timer">⏱️ Sem toque, o jogo passa sozinho em <b class="ct-secs">'+total+'</b>s<div class="bar"><i class="ct-bar"></i></div></div>';
 }
 function startChainTimer(total){
- total=total||25;
+ total=total||60;
  var secs=document.querySelector(".ct-secs"), bar=document.querySelector(".ct-bar");
  if(!secs||!bar)return function(){};
  var left=total;
@@ -2050,8 +2068,13 @@ function startChainTimer(total){
 function askChainResponse(chain){
  return new Promise(function(res){
    var done=false, stopTimer=function(){};
-   function finish(v){if(done)return; done=true; stopTimer(); res(v);}
+   function finish(v){if(done)return; done=true; stopTimer(); document.removeEventListener("keydown",onKey); res(v);}
    var opts=chainResponses("P",chain);
+   /* Atalho de teclado (novidade 23/12/2026): P ou Esc passa a vez na
+      janela de corrente, sem caçar o botão Passar no fim do painel. */
+   function onKey(e){var t=e.target; if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+     if(e.key==="p"||e.key==="P"||e.key==="Escape")finish(null);}
+   document.addEventListener("keydown",onKey);
    var nextNo=chain.links.length+1, last=chain.links[chain.links.length-1];
    showChainWindow(chain,'<div class="chain-q">⚡ <b>SUA VEZ DE RESPONDER!</b> <b>'+escA(sideOf(last.owner).name)+'</b> ativou <b>'+escA(last.name)+'</b> (Elo '+chain.links.length+'). Suas opções já estão na tela — toque numa para entrar na corrente como <b>Elo '+nextNo+'</b>, ou passe e deixe resolver:</div>'+
      optionButtonsHTML(opts,nextNo)+
@@ -2061,12 +2084,12 @@ function askChainResponse(chain){
    bindOptionButtons(opts,finish);
    var pb=$("chainPass"); if(pb)pb.onclick=function(){finish(null);};
    /* Destrave de segurança: a corrente NUNCA pode ficar esperando um toque
-      para sempre. Se em 25s não houver resposta, o jogo passa sozinho. */
+      para sempre. Se em 60s não houver resposta, o jogo passa sozinho. */
    setTimeout(function(){
      if(done)return;
      dlog("⏱️ Sem resposta na janela de corrente — o duelo <b>seguiu sozinho</b> para não travar (conta como “passar”).");
      finish(null);
-   },25000);
+   },60000);
  });
 }
 /* Janela automática genérica (ataque declarado, Nibiru): as opções
@@ -2078,7 +2101,7 @@ function askOptionsPanel(head,q,opts,passLabel){
    /* Painel de escolha aberto (tributo, busca, posição): os controles de
       fase/turno ficam apagados até a escolha terminar — antes dava para
       encerrar o turno no meio da escolha e a jogada ficava pendurada.
-      E o prazo é de 60s (a resposta de corrente continua em 25s): ler
+      E o prazo é de 60s (desde 23/12/2026 a resposta de corrente também): ler
       as opções no celular não pode custar a jogada. */
    if(D){D.choiceOpen=(D.choiceOpen||0)+1; D.chainSummaryToken=(D.chainSummaryToken||0)+1;}
    function finish(v){if(done)return; done=true; stopTimer(); if(D&&D.choiceOpen>0)D.choiceOpen--; hideChainWindow(); renderDuel(); res(v);}
@@ -2125,8 +2148,8 @@ function resolveNibiru(w,card){
  var sumA=all.reduce(function(t,m){return t+m.a;},0), sumD=all.reduce(function(t,m){return t+m.d;},0);
  s.field.slice().forEach(function(m){sendToGY(w,m,"tributo do Nibiru");}); s.field=[];
  o.field.slice().forEach(function(m){sendToGY(ow,m,"tributo do Nibiru");}); o.field=[];
- card.pos="ATK"; card.attacked=false; card.changed=true; card.negated=false; card.atkMod=0; card.fxUsed=false;
- s.field.push(card);
+ resetSummonState(card,"ATK");
+ s.field.push(card); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1;
  var tok={uid:uidC++,id:0,name:"Primal Being Token",type:"Token",a:sumA,d:sumD,l:11,fx:"",pos:"ATK",attacked:false};
  o.field.push(tok);
  dlog("☄️ <b>NIBIRU!</b> Todos os monstros foram tributados! Nibiru ("+card.a+"/"+card.d+") entrou no campo de "+escA(s.name)+" e um Token Primitivo ("+sumA+"/"+sumD+") no campo de "+escA(o.name)+".");
@@ -2163,7 +2186,7 @@ async function executeChainLink(L,chain){
    var pt=(L.negatesLink!=null&&chain)?chain.links[L.negatesLink]:null;
    if(pt)pt.negated=true;
    s.deck.push(L.card); shuffle(s.deck);
-   var plants=s.field.filter(function(m){return isPlantM(m);}).sort(function(a,b){return effAtk(a)-effAtk(b);});
+   var plants=s.field.filter(function(m){return isPlantM(m)&&m.pos!=="DOWN";}).sort(function(a,b){return effAtk(a)-effAtk(b);});
    if(plants.length){var pv=plants[0]; s.field.splice(s.field.indexOf(pv),1); sendToGY(L.owner,pv,"tributo do efeito da Rikka Princess");}
    dlog("👑 <b>Rikka Princess</b> foi embaralhada no Deck e uma Planta foi tributada: o efeito de <b>"+(pt?escA(pt.name):"monstro")+"</b> foi <b>negado</b>!");
    return;
@@ -2294,8 +2317,19 @@ async function resolveFx(w,card,target){
  else if(fx==="raigeki"){var n=o.field.length; o.field.slice().forEach(function(m,i){}); var cnt=o.field.length; for(var i=o.field.length-1;i>=0;i--)destroyMonster(ow,i,"Raigeki"); dlog("⚡ <b>"+escA(card.name)+"</b> destruiu "+cnt+" monstro(s) de "+escA(o.name)+"!");}
  else if(fx==="darkhole"){var a1=s.field.length,a2=o.field.length; for(var i2=s.field.length-1;i2>=0;i2--)destroyMonster(w,i2,"Dark Hole"); for(var j=o.field.length-1;j>=0;j--)destroyMonster(ow,j,"Dark Hole"); dlog("🕳️ <b>Dark Hole</b> destruiu todos os monstros do campo ("+(a1+a2)+")!");}
  else if(fx==="duster"){var n2=o.st.length; o.st.slice().forEach(function(x){o.gy.push(x)}); o.st=[]; dlog("🪶 <b>Harpie's Feather Duster</b> destruiu "+n2+" Magia(s)/Armadilha(s) de "+escA(o.name)+"!");}
- else if(fx==="cyclone"){var n3=Math.min(2,o.st.length); for(var k=0;k<n3;k++){var x=o.st.pop(); o.gy.push(x);} dlog("🌀 <b>Cosmic Cyclone</b> removeu "+n3+" Magia(s)/Armadilha(s) de "+escA(o.name)+".");}
- else if(fx==="reborn"){var pool=s.gy.filter(function(m){return /Monster/.test(m.type)&&canSpecialSummon(w,m)}); if(pool.length&&s.field.length<3){pool.sort(function(x,y){return y.a-x.a}); var m2=pool[0]; s.gy.splice(s.gy.indexOf(m2),1); m2.pos="ATK"; m2.attacked=false; s.field.push(m2); dlog("✨ <b>"+escA(card.name)+"</b> reviveu <b>"+escA(m2.name)+"</b> ("+m2.a+"/"+m2.d+") em Posição de Ataque!");} else dlog(card.name+": sem monstro válido no cemitério — efeito perdido.");}
+ else if(fx==="cyclone"){
+   /* Cosmic Cyclone: paga 1000 LP e BANE 1 Magia/Armadilha — antes o
+      app removia até 2 para o Cemitério sem custo (efeito da Twin
+      Twisters, não dela). */
+   if(s.lp<=1000){dlog("🌀 <b>Cosmic Cyclone</b>: LP insuficiente para pagar 1000 — efeito perdido.");}
+   else if(!o.st.length){dlog("🌀 <b>Cosmic Cyclone</b>: o oponente não tem Magia/Armadilha em campo — efeito perdido.");}
+   else{
+     s.lp-=1000;
+     var cx=o.st.pop(); o.ban.push(cx);
+     dlog("🌀 <b>Cosmic Cyclone</b>: "+escA(s.name)+" pagou 1000 LP (LP agora: "+s.lp+") e <b>baniu</b> "+(cx.faceDown?"1 carta baixada":("<b>"+escA(cx.name)+"</b>"))+" de "+escA(o.name)+".");
+   }
+ }
+ else if(fx==="reborn"){var pool=s.gy.filter(function(m){return /Monster/.test(m.type)&&canSpecialSummon(w,m)}); if(pool.length&&s.field.length<3){pool.sort(function(x,y){return y.a-x.a}); var m2=pool[0]; s.gy.splice(s.gy.indexOf(m2),1); resetSummonState(m2,"ATK"); s.field.push(m2); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1; dlog("✨ <b>"+escA(card.name)+"</b> reviveu <b>"+escA(m2.name)+"</b> ("+m2.a+"/"+m2.d+") em Posição de Ataque!"); await onSummonFx(w,m2);} else dlog(card.name+": sem monstro válido no cemitério — efeito perdido.");}
  else if(fx==="searchAny"||fx==="searchMon"){searchDeckToHand(w,archetypePred(card),"<b>"+card.name+"</b>");}
  else if(fx==="glamour"){
    /* Texto da carta: adiciona 1 monstro "Rikka" do Deck à mão; se um
@@ -2383,7 +2417,7 @@ async function resolveFx(w,card,target){
    konkonTributeCost(w,card);
    searchDeckToHand(w,function(c){return /Monster/.test(c.type)&&c.name.indexOf("Rikka")>=0},"<b>Rikka Moonlit Waters</b>");
  }
- else if(fx==="welcome"||fx==="specialDeck"){var mi2=s.deck.findIndex(function(c){return /Monster/.test(c.type)&&c.l>=4&&canSpecialSummon(w,c)}); if(mi2>=0&&s.field.length<3){var mc2=s.deck.splice(mi2,1)[0]; mc2.pos="ATK"; mc2.attacked=false; s.field.push(mc2); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1; dlog("✨ <b>"+escA(card.name)+"</b> invocou especialmente <b>"+escA(mc2.name)+"</b> ("+effAtk(mc2)+"/"+mc2.d+") do deck!"); await onSummonFx(w,mc2);} else dlog(card.name+": sem espaço ou sem monstro no deck — efeito perdido.");}
+ else if(fx==="welcome"||fx==="specialDeck"){var mi2=s.deck.findIndex(function(c){return /Monster/.test(c.type)&&c.l>=4&&canSpecialSummon(w,c)}); if(mi2>=0&&s.field.length<3){var mc2=s.deck.splice(mi2,1)[0]; resetSummonState(mc2,"ATK"); s.field.push(mc2); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1; dlog("✨ <b>"+escA(card.name)+"</b> invocou especialmente <b>"+escA(mc2.name)+"</b> ("+effAtk(mc2)+"/"+mc2.d+") do deck!"); await onSummonFx(w,mc2);} else dlog(card.name+": sem espaço ou sem monstro no deck — efeito perdido.");}
  else if(fx==="imperm"){if(target){target.negated=true; target.atkMod=(target.atkMod||0)-0; dlog("🚫 <b>Infinite Impermanence</b> negou os efeitos de <b>"+escA(target.name)+"</b> até o fim do turno"+(target.fx==="yubel"?" — Yubel perde a reflexão de dano!":"")+".");} }
  else if(fx==="book"){if(target){target.pos="DOWN"; target.negated=false; dlog("📖 <b>Book of Moon</b> virou <b>"+escA(target.name)+"</b> para baixo em Defesa.");}}
  else if(fx==="barrier"){o.field.forEach(function(m){m.negated=true; m.atkMod=(m.atkMod||0)-1000}); D.noAttackFor=ow; dlog("🧱 <b>"+escA(card.name)+"</b>: os monstros de "+escA(o.name)+" foram negados, perderam 1000 de ATK e <b>não podem atacar no próximo turno</b> deles.");}
@@ -2597,9 +2631,7 @@ async function performFusion(w,plan){
    var mc=arr.splice(ix,1)[0]; names.push(escA(mc.name));
    sendToGY(mt.side,mc,"material de Fusão de "+fusion.name);
  }
- fusion.pos=plan.pos||"ATK"; fusion.attacked=false; fusion.changed=true; fusion.negated=false; fusion.atkMod=0; fusion.fxUsed=false; fusion.noAtk=false; fusion.instant=false;
- var drainActive=false; [D.P,D.A].forEach(function(sd){sd.st.forEach(function(x){if(!x.faceDown&&x.fx==="drain")drainActive=true})});
- if(drainActive)fusion.negated=true;
+ resetSummonState(fusion,plan.pos||"ATK");
  s.field.push(fusion); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1;
  dlog("🧬 <b>INVOCAÇÃO-FUSÃO!</b> "+escA(s.name)+" fundiu <b>"+names.join("</b> + <b>")+"</b> e invocou <b>"+escA(fusion.name)+"</b> ("+fusion.a+"/"+fusion.d+", Nv "+fusion.l+") em Posição de "+(fusion.pos==="ATK"?"Ataque":"Defesa")+"!");
  renderDuel();
@@ -2615,7 +2647,7 @@ async function performInstantFusion(w,plan){
  var f=s.extra.splice(ti,1)[0];
  s.lp-=1000;
  dlog("⚡ <b>Instant Fusion</b>: "+escA(s.name)+" pagou 1000 LP (LP agora: "+s.lp+").");
- f.pos="ATK"; f.attacked=false; f.changed=true; f.negated=false; f.atkMod=0; f.fxUsed=false; f.noAtk=true; f.instant=true;
+ resetSummonState(f,"ATK"); f.noAtk=true; f.instant=true;
  s.field.push(f); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1;
  dlog("⚡ <b>"+escA(f.name)+"</b> foi invocado especialmente do Deck Adicional! Ele <b>não pode atacar</b> e será <b>destruído na Fase Final</b> deste turno.");
  renderDuel();
@@ -2951,11 +2983,7 @@ async function confirmExtraSummon(pos){
    });
    entries.forEach(function(e){sendToGY(e.side,e.card,"material de "+es.kind+" de "+target.name)});
  }
- target.pos=es.kind==="Link"?"ATK":pos;
- target.attacked=false; target.changed=true; target.negated=false; target.atkMod=0;
- target.fxUsed=false; target.noAtk=false; target.instant=false;
- var drainActive=false; [D.P,D.A].forEach(function(sd){sd.st.forEach(function(x){if(!x.faceDown&&x.fx==="drain")drainActive=true})});
- if(drainActive)target.negated=true;
+ resetSummonState(target,es.kind==="Link"?"ATK":pos);
  s.field.push(target); s.summons++; if(D.summonsThisTurn)D.summonsThisTurn.P=(D.summonsThisTurn.P||0)+1;
  dlog(extraKindIcon(es.kind)+" <b>INVOCAÇÃO-"+es.kind.toUpperCase()+"!</b> Você usou <b>"+names.join("</b> + <b>")+"</b> como material e invocou <b>"+escA(target.name)+"</b> ("+extraStatsTxt(target)+") do Extra Deck em Posição de "+(target.pos==="ATK"?"Ataque":"Defesa")+"!"
    +(es.kind==="Xyz"?" Os materiais ficaram acoplados embaixo dele.":""));
@@ -3024,6 +3052,22 @@ function drainOnField(){
  [D.P,D.A].forEach(function(sd){sd.st.forEach(function(x){if(!x.faceDown&&x.fx==="drain")on=true;});});
  return on;
 }
+/* Estado limpo ao (re)entrar em campo: um monstro que saiu e voltou
+   não pode carregar flags da invocação anterior — normalSummoned e
+   summonedByPlantFx liberariam a busca da Mudan sem direito, noAtk da
+   Instant Fusion travaria o ataque para sempre e o Nível alterado
+   (Dracaena/Primrose) ficaria errado. Toda entrada em campo passa
+   por aqui. */
+function resetSummonState(card,pos){
+ if(card.baseL===undefined){var st0=STATS_DB[card.id]; card.baseL=st0?st0[2]:card.l;}
+ card.l=card.baseL;
+ card.pos=pos||"ATK"; card.attacked=false; card.changed=true; card.atkMod=0;
+ card.fxUsed=false; card.noAtk=false; card.instant=false;
+ card.normalSummoned=false; card.summonedByPlantFx=false;
+ card.banishWhenLeaves=false; card.summonTurn=D?D.turnNo:0;
+ card.negated=drainOnField();
+ return card;
+}
 /* Invocação-Especial genérica a partir de mão/deck/cemitério.
    NÃO mexe em normalUsed: efeito não consome a Invocação-Normal. */
 async function specialSummonCard(w,card,fromArr,pos,opts){
@@ -3031,9 +3075,7 @@ async function specialSummonCard(w,card,fromArr,pos,opts){
  var s=sideOf(w), ix=fromArr.indexOf(card);
  if(ix<0||s.field.length>=3)return null;
  fromArr.splice(ix,1);
- card.pos=pos||"ATK"; card.attacked=false; card.changed=true; card.atkMod=0; card.summonTurn=D.turnNo;
- card.fxUsed=false; card.noAtk=false; card.instant=false;
- card.negated=drainOnField();
+ resetSummonState(card,pos);
  if(opts.banishWhenLeaves)card.banishWhenLeaves=true;
  if(opts.byPlantFx)card.summonedByPlantFx=true;
  s.field.push(card); s.summons++;
@@ -3048,7 +3090,7 @@ function tributeOptionsFor(w,includeHand){
  /* Plantas que podem ser tributadas como custo: campo (+ mão).
     Com Rikka Konkon ativa, monstros do oponente também entram (1x/turno). */
  var s=sideOf(w), o=sideOf(oppOf(w)), out=[];
- s.field.forEach(function(m){if(isPlantM(m))out.push({card:m,from:"field",side:w});});
+ s.field.forEach(function(m){if(isPlantM(m)&&m.pos!=="DOWN")out.push({card:m,from:"field",side:w});});
  if(includeHand)s.hand.forEach(function(m){if(/Monster/.test(m.type)&&isPlantM(m))out.push({card:m,from:"hand",side:w});});
  if(konkonActive(w)&&!D["konkonUsed_"+w]){
    o.field.forEach(function(m){if(m.pos!=="DOWN")out.push({card:m,from:"oppField",side:oppOf(w)});});
@@ -3086,7 +3128,7 @@ async function payPlantTribute(w,includeHand,whoTxt){
  return chosen;
 }
 function canActivateMonsterFx(w,m){
- if(!m||m.negated||m.fxUsed)return false;
+ if(!m||m.pos==="DOWN"||m.negated||m.fxUsed)return false;
  var s=sideOf(w);
  if(m.fx==="petalFx"){
    return D.turnOf===w&&D.phase==="main"&&!usedOnce("petalMain",w)&&rikkaInDeck(w,71734607).length>0;
@@ -3109,6 +3151,7 @@ function canActivateMonsterFx(w,m){
 }
 function monsterFxNote(w,m){
  if(!m||!ACTIVATABLE_MON_FX[m.fx])return "";
+ if(m.pos==="DOWN")return m.name+" está virado para baixo — monstro virado para baixo não ativa efeito. Na sua Fase Principal, vire-o para cima (Invocação por Virada) para usar o efeito.";
  if(m.negated)return "Os efeitos de "+m.name+" estão negados neste turno.";
  if(m.fxUsed)return "O efeito de "+m.name+" já foi usado neste turno.";
  if(m.fx==="petalFx"){
@@ -3291,7 +3334,7 @@ async function petalEndPhaseRevive(w){
 var ACTIVATABLE_MON_FX={searchMon:1,petalFx:1,mudanFx:1,predaFx:1,blackFx:1,primroseFx:1,longiFx:1,helleFx:1,ambuFx:1};
 async function onSummonFx(w,m){
  if(m)m.summonTurn=D.turnNo;
- if(!m||m.negated)return;
+ if(!m||m.negated||m.pos==="DOWN")return;
  if(!ACTIVATABLE_MON_FX[m.fx])return;
  if(!canActivateMonsterFx(w,m)){
    var note=monsterFxNote(w,m);
@@ -3442,10 +3485,8 @@ async function doSummon(w,handIdx,pos,tributes){
  var s=sideOf(w); var card=s.hand[handIdx]; if(!card)return;
  (tributes||[]).slice().sort(function(a,b){return b-a}).forEach(function(fi){var tm=s.field.splice(fi,1)[0]; sendToGY(w,tm,"tributo");});
  s.hand.splice(handIdx,1);
- card.pos=pos; card.attacked=false; card.changed=true; card.negated=false; card.atkMod=0; card.fxUsed=false;
- card.normalSummoned=true; card.summonedByPlantFx=false; card.summonTurn=D.turnNo;
- var drainActive=false; [D.P,D.A].forEach(function(sd){sd.st.forEach(function(x){if(!x.faceDown&&x.fx==="drain")drainActive=true})});
- if(drainActive)card.negated=true;
+ resetSummonState(card,pos);
+ card.normalSummoned=true;
  s.field.push(card); s.normalUsed++; s.summons++; if(D.summonsThisTurn)D.summonsThisTurn[w]=(D.summonsThisTurn[w]||0)+1;
  dlog("⭐ "+escA(s.name)+" invocou <b>"+escA(card.name)+"</b> ("+card.a+"/"+card.d+", Nv "+card.l+") em "+(pos==="ATK"?"Posição de Ataque":"Defesa virado para baixo")+".");
  renderDuel();
@@ -3487,8 +3528,17 @@ function setFromHand(w,handIdx){
  dlog("🔒 "+escA(s.name)+" baixou 1 carta virada para baixo.");
  renderDuel();
 }
+function isQuickSpell(c){return !!c&&/Spell/.test(c.type)&&(c.fx==="book"||c.fx==="cyclone"||c.fx==="superPoly"||c.fx==="instantFusion");}
+function setThisTurnBlock(c){
+ if(!c||!c.faceDown||c.setTurn!==D.turnNo)return "";
+ if(/Trap/.test(c.type))return "Armadilha baixada neste turno só pode ser ativada no próximo turno.";
+ if(isQuickSpell(c))return "Magia Rápida baixada neste turno só pode ser ativada no próximo turno — da mão, ela só ativa no seu próprio turno.";
+ return "";
+}
 async function activateFieldST(w,stIdx){
  var s=sideOf(w); var card=s.st[stIdx]; if(!card)return;
+ var setBlock=setThisTurnBlock(card);
+ if(setBlock){if(w==="P")toast(setBlock); return;}
  if(card.fx==="fusion"||card.fx==="superPoly"){ if(w==="P"){startFusion(w,card,"field");} return; }
  if(card.fx==="instantFusion"){ if(w==="P"){startInstantFusion(w,card,"field");} return; }
  if(card.fx==="imperm"||card.fx==="book"){
@@ -3609,11 +3659,11 @@ function endDuel(winnerW){
 function zoneHTML(m,sideW,idx,kind){
  if(!m)return '<div class="zone"><span class="zlabel">'+(kind==="st"?"MAGIA /<br>ARMADILHA":"MONSTRO")+'</span></div>';
  if(kind==="st"){
-   if(m.faceDown)return '<div class="zone filled back" data-st="'+sideW+":"+idx+'"><div class="facedown">Yu-Gi-Oh!<br>virada p/ baixo</div></div>';
-   return '<div class="zone filled'+(D&&D.selST===sideW+":"+idx?" sel":"")+'" data-st="'+sideW+":"+idx+'">'+cimg(m.id,m.name)+'<div class="zstats"><span class="zn">'+escA(m.name)+'</span></div></div>';
+   if(m.faceDown)return '<div class="zone filled back" role="button" tabindex="0" aria-label="Carta baixada virada para baixo" data-st="'+sideW+":"+idx+'"><div class="facedown">Yu-Gi-Oh!<br>virada p/ baixo</div></div>';
+   return '<div class="zone filled'+(D&&D.selST===sideW+":"+idx?" sel":"")+'" role="button" tabindex="0" aria-label="'+escA(m.name)+'" data-st="'+sideW+":"+idx+'">'+cimg(m.id,m.name)+'<div class="zstats"><span class="zn">'+escA(m.name)+'</span></div></div>';
  }
  if(m.id===0)return '<div class="zone filled" data-mon="'+sideW+":"+idx+'" style="display:grid;place-items:center;background:#2a1a00;color:var(--gold);font-weight:800;font-size:11px;text-align:center;padding:4px">TOKEN<br>PRIMITIVO<div class="zstats" style="position:static;background:none"><span class="zs">ATK '+effAtk(m)+' · DEF '+m.d+'</span></div></div>';
- if(m.pos==="DOWN")return '<div class="zone filled back" data-mon="'+sideW+":"+idx+'"><div class="facedown">Yu-Gi-Oh!<br>Defesa virado p/ baixo</div></div>';
+ if(m.pos==="DOWN")return '<div class="zone filled back" role="button" tabindex="0" aria-label="'+(sideW==="P"?escA(m.name)+" virado para baixo em Defesa":"Monstro do oponente virado para baixo em Defesa")+'" data-mon="'+sideW+":"+idx+'"><div class="facedown">Yu-Gi-Oh!<br>Defesa virado p/ baixo</div></div>';
  var cls="zone filled"+(m.pos==="DEF"?" def":"");
  if(D&&D.selField===idx&&sideW==="P"&&D.turnOf==="P")cls+=" sel";
  if(D&&D.attacker>=0&&sideW==="P"&&D.turnOf==="P"&&idx===D.attacker)cls+=" sel";
@@ -3622,7 +3672,7 @@ function zoneHTML(m,sideW,idx,kind){
  if(D&&D.extraSel&&m.uid&&D.extraSel.sel.some(function(x){return x.uid===m.uid}))cls+=(sideW==="A"?" tgt":" sel");
  if(D&&D.targeting&&sideW==="A")cls+=" tgt";
  var stats=(m.pos==="DEF"?("DEF "+m.d+" · ATK "+effAtk(m)):("ATK "+effAtk(m)+" · DEF "+m.d))+(m.negated?" · NEGADO":"")+(m.noAtk?" · não ataca":"")+(m.attacked&&D&&D.turnOf===sideW?" · já atacou":"");
- return '<div class="'+cls+'" data-mon="'+sideW+":"+idx+'">'+cimg(m.id,m.name)+'<div class="zstats"><span class="zn">'+escA(m.name)+'</span><span class="zs">'+stats+'</span></div></div>';
+ return '<div class="'+cls+'" role="button" tabindex="0" aria-label="'+escA(m.name)+' — '+escA(stats)+'" data-mon="'+sideW+":"+idx+'">'+cimg(m.id,m.name)+'<div class="zstats"><span class="zn">'+escA(m.name)+'</span><span class="zs">'+stats+'</span></div></div>';
 }
 var PHASE_NAMES={draw:"Fase de Compra",main:"Fase Principal",battle:"Fase de Batalha",end:"Fase Final"};
 function renderDuel(){
@@ -3693,8 +3743,8 @@ function renderDuel(){
    var rot=n>1?((i-(n-1)/2)*3.2).toFixed(1):0;
    return '<button class="handcard'+(D.selHand===i||(D.fusionSel&&D.fusionSel.step==="mats"&&D.fusionSel.sel.some(function(x){return x.uid===c.uid}))?" sel":"")+'" data-hand="'+i+'" style="transform:rotate('+rot+'deg)">'+cimg(c.id,c.name)+'<div class="hn">'+escA(c.name)+'</div><div class="hs">'+escA(info)+'</div></button>'}).join("");
  document.querySelectorAll("[data-hand]").forEach(function(b){b.onclick=function(){openHandViewer(+b.dataset.hand)}});
- document.querySelectorAll("[data-mon]").forEach(function(z){z.onclick=function(){onZoneTap(z.dataset.mon)}});
- document.querySelectorAll("[data-st]").forEach(function(z){z.onclick=function(){onSTTap(z.dataset.st)}});
+ document.querySelectorAll("[data-mon]").forEach(function(z){z.onclick=function(){onZoneTap(z.dataset.mon)}; z.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault(); onZoneTap(z.dataset.mon);}};});
+ document.querySelectorAll("[data-st]").forEach(function(z){z.onclick=function(){onSTTap(z.dataset.st)}; z.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault(); onSTTap(z.dataset.st);}};});
  var canAct=D.turnOf==="P"&&!D.busy&&!D.over&&!D.chain&&!D.choiceOpen;
  var bp=$("btnPhaseNext");
  bp.disabled=!canAct||D.phase==="end";
@@ -3744,7 +3794,9 @@ function openHandViewer(i){
     acts.push({label:hss.label,cls:"btn",run:function(){useHandSpecial("P",i).catch(duelRecover)}});
     if(!canNormal("P"))note="Sua Invocação-Normal já foi usada neste turno, mas esta carta entra por Invocação-Especial pelo próprio efeito — tributo como custo de efeito não consome a Invocação-Normal.";
    }
-   if(canNormal("P")&&D.P.field.length<3){ var tn=tributeNeed(c);
+   /* Campo cheio não bloqueia Invocação-Tributo: tributar libera a
+      zona. Só monstro sem tributo fica de fora com as 3 zonas cheias. */
+   if(canNormal("P")&&(D.P.field.length<3||tributeNeed(c)>0)){ var tn=tributeNeed(c);
     /* Sem monstro em campo para tributar, a Invocação-Normal de Nv 5+
        não é jogável: o botão aparece apagado com o motivo, em vez de
        parecer jogável e só avisar depois do toque. Fenrir/Unicorn com
@@ -3755,21 +3807,39 @@ function openHandViewer(i){
     acts.push({label:"🛡️ Colocar em Defesa (virado p/ baixo)"+faltaTxt,cls:"btn-ghost",disabled:semTributo,run:function(){D.selHand=i; trySummon("DOWN")}});
    }
    else if(!canNormal("P")&&!hss)note=note||"Você já usou sua Invocação-Normal deste turno — este monstro fica para o próximo.";
-   else if(canNormal("P")&&D.P.field.length>=3)note=note||"Suas 3 zonas de monstro estão cheias (formato Speed Duel).";
+   else if(canNormal("P")&&D.P.field.length>=3)note=note||"Suas 3 zonas de monstro estão cheias (formato Speed Duel) e este monstro não pede tributo — sem zona livre, ele não entra agora. Um monstro de Nível 5+ poderia entrar tributando um dos seus.";
   } else if(/Spell/.test(c.type)){
    var spellLbl=(c.fx==="fusion"||c.fx==="superPoly")?"🧬 Invocação-Fusão — escolher a Fusão e os materiais":(c.fx==="instantFusion"?"⚡ Instant Fusion — invocar uma Fusão Nv 5 ou menor":"✨ Ativar magia");
    acts.push({label:spellLbl,cls:"btn",run:function(){activateSpellFromHand("P",i).catch(duelRecover)}});
    acts.push({label:"🔒 Baixar virada para baixo",cls:"btn-ghost",run:function(){setFromHand("P",i)}});
   } else {
-   if(c.fx==="imperm")acts.push({label:"✨ Ativar Impermanence da mão",cls:"btn",run:function(){activateSpellFromHand("P",i).catch(duelRecover)}});
+   if(c.fx==="imperm"&&!D.P.field.length&&!D.P.st.length)acts.push({label:"✨ Ativar Impermanence da mão",cls:"btn",run:function(){activateSpellFromHand("P",i).catch(duelRecover)}});
+   else if(c.fx==="imperm")note="Infinite Impermanence da mão só ativa se você não controlar nenhuma carta. Como você já tem carta em campo, baixe ela e ative a partir do próximo turno.";
    acts.push({label:"🔒 Baixar armadilha",cls:"btn-ghost",run:function(){setFromHand("P",i)}});
   }
  }
  openCard(c.id,{note:note,actions:acts});
 }
+function canFlipSummon(m){
+ return !!(m&&m.pos==="DOWN"&&D.turnOf==="P"&&D.phase==="main"&&!D.busy&&!D.chain&&!D.choiceOpen&&!m.changed&&m.summonTurn!==D.turnNo);
+}
+async function flipSummon(idx){
+ var m=D.P.field[idx]; if(!m||!canFlipSummon(m))return;
+ m.pos="ATK"; m.changed=true; m.normalSummoned=false; m.summonedByPlantFx=false;
+ dlog("🔄 <b>Invocação por Virada!</b> <b>"+escA(m.name)+"</b> foi virado para cima em Posição de Ataque — ele pode atacar neste turno.");
+ renderDuel();
+ await onSummonFx("P",m);
+ renderDuel(); checkEnd();
+}
 function openFieldViewer(idx){
  var m=D.P.field[idx]; if(!m||m.id===0)return;
- if(m.pos==="DOWN"){ openCard(m.id); return; }
+ if(m.pos==="DOWN"){
+   var actsD=[], noteD=monsterFxNote("P",m);
+   if(canFlipSummon(m))actsD.push({label:"🔄 Invocação por Virada — virar "+m.name+" para cima em Ataque",cls:"btn",run:function(){flipSummon(idx).catch(duelRecover)}});
+   else if(D.turnOf==="P"&&D.phase==="main")noteD=(noteD?noteD+" ":"")+"Ele foi baixado ou virado neste turno: a Invocação por Virada libera na sua próxima Fase Principal.";
+   openCard(m.id,{note:noteD,actions:actsD});
+   return;
+ }
  var acts=[], note="";
  if(canActivateMonsterFx("P",m)&&D.turnOf==="P"&&D.phase==="main"&&!D.busy&&!D.chain&&!D.choiceOpen)
    acts.push({label:"✨ Ativar efeito de "+m.name,cls:"btn",run:function(){activateMonsterEffect("P",idx).catch(duelRecover)}});
@@ -3780,7 +3850,7 @@ function openFieldViewer(idx){
    else if(m.pos==="ATK"||battleBlockedFirst())
      note=(note?note+" ":"")+attackBlockReason(m);
  }
- if(!m.changed&&!D.choiceOpen)acts.push({label:"🔄 Mudar posição (agora está em "+(m.pos==="ATK"?"Ataque":"Defesa")+")",cls:"btn-ghost",run:function(){var mm=D.P.field[idx]; if(!mm)return; mm.pos=mm.pos==="ATK"?"DEF":"ATK"; mm.changed=true; dlog("🔄 "+escA(mm.name)+" mudou para Posição de "+(mm.pos==="ATK"?"Ataque":"Defesa")+"."); renderDuel();}});
+ if(D.turnOf==="P"&&D.phase==="main"&&!m.changed&&!m.attacked&&!D.busy&&!D.chain&&!D.choiceOpen)acts.push({label:"🔄 Mudar posição (agora está em "+(m.pos==="ATK"?"Ataque":"Defesa")+")",cls:"btn-ghost",run:function(){var mm=D.P.field[idx]; if(!mm)return; mm.pos=mm.pos==="ATK"?"DEF":"ATK"; mm.changed=true; dlog("🔄 "+escA(mm.name)+" mudou para Posição de "+(mm.pos==="ATK"?"Ataque":"Defesa")+"."); renderDuel();}});
  openCard(m.id,{note:note,actions:acts});
 }
 function openGYViewer(uid){
@@ -3798,9 +3868,10 @@ function openGYViewer(uid){
 function openSTViewer(idx){
  var m=D.P.st[idx]; if(!m)return;
  var acts=[];
- var blocked=(m.faceDown&&m.setTurn===D.turnNo&&/Trap/.test(m.type))||!!D.choiceOpen;
+ var setBlock=setThisTurnBlock(m);
+ var blocked=!!setBlock||!!D.choiceOpen;
  if(!blocked)acts.push({label:"Ativar "+(m.faceDown?"esta carta":m.name),cls:"btn",run:function(){activateFieldST("P",idx).catch(duelRecover)}});
- openCard(m.id,{note:D.choiceOpen?"Termine a escolha no painel de decisão primeiro.":(blocked?"Armadilha baixada neste turno só pode ser ativada no próximo.":""),actions:acts});
+ openCard(m.id,{note:D.choiceOpen?"Termine a escolha no painel de decisão primeiro.":setBlock,actions:acts});
 }
 function onSTTap(key){
  if(!D||D.busy||D.chain||D.over||D.choiceOpen)return; var p=key.split(":"),w=p[0],idx=+p[1];
@@ -3937,7 +4008,7 @@ function renderActions(){
        ready.forEach(function(ai3){ var rm=D.P.field[ai3]; h+='<button class="btn" data-atk-with="'+ai3+'">⚔️ Atacar com '+escA(rm.name)+' (ATK '+effAtk(rm)+')</button>'; });
        h+='</div>';
      } else if(!D.P.field.length)h+='<p class="msg" style="margin:0">Fase de Batalha: você não tem monstro em campo para atacar. Toque em <b>Fase Final</b> para encerrar o turno.</p>';
-     else h+='<p class="msg" style="margin:0">Fase de Batalha: nenhum monstro seu pode atacar agora — '+escA(attackBlockReason(D.P.field[0]))+' Toque em <b>Fase Final</b> para encerrar o turno.</p>';
+     else h+='<p class="msg" style="margin:0">Fase de Batalha: nenhum monstro seu pode atacar agora — '+D.P.field.map(function(mm){return escA(attackBlockReason(mm));}).join(" ")+' Toque em <b>Fase Final</b> para encerrar o turno.</p>';
    }
    box.innerHTML=h;
    var db=$("actDirect"); if(db)db.onclick=function(){var ai=D.attacker; D.attacker=-1; doBattle("P",ai,"A",null).catch(duelRecover)};
@@ -3968,8 +4039,8 @@ function renderActions(){
  if(D.selST){
    var sp=D.selST.split(":"); if(sp[0]==="P"){ var sc=D.P.st[+sp[1]];
      if(sc){ h+='<div class="row"><span class="msg" style="margin:0;align-self:center"><b style="color:var(--gold)">'+(sc.faceDown?"Carta baixada":sc.name)+'</b></span>';
-       if(!(sc.faceDown&&sc.setTurn===D.turnNo&&/Trap/.test(sc.type)))h+='<button class="btn" id="actFieldST">Ativar '+(sc.faceDown?"esta carta":sc.name)+'</button>';
-       else h+='<span class="msg" style="margin:0">Armadilha baixada neste turno só pode ser ativada no próximo.</span>';
+       if(!setThisTurnBlock(sc))h+='<button class="btn" id="actFieldST">Ativar '+(sc.faceDown?"esta carta":sc.name)+'</button>';
+       else h+='<span class="msg" style="margin:0">'+escA(setThisTurnBlock(sc))+'</span>';
        h+='<button class="btn-ghost" id="actDeselST">Fechar</button></div>'; }
    }
    box.innerHTML=h;
@@ -3986,11 +4057,13 @@ function renderActions(){
    else if(D.phase==="main"&&monsterFxNote("P",fm))h+='<span class="msg" style="margin:0;align-self:center">'+escA(monsterFxNote("P",fm))+'</span>';
    if((D.phase==="main"||D.phase==="battle")&&!battleBlockedFirst()&&canAttackWith(fm))h+='<button class="btn" id="actAttack">⚔️ Atacar com este monstro'+(D.phase==="main"?" (vai para a Batalha)":"")+'</button>';
    else if(D.phase==="main"&&fm.pos==="ATK")h+='<span class="msg" style="margin:0;align-self:center">'+escA(attackBlockReason(fm))+'</span>';
-   if(D.phase==="main"&&!fm.changed&&fm.pos!=="DOWN")h+='<button class="btn" id="actChangePos">🔄 Mudar posição</button>';
+   if(canFlipSummon(fm))h+='<button class="btn" id="actFlip">🔄 Invocação por Virada (virar p/ cima em Ataque)</button>';
+   if(D.phase==="main"&&!fm.changed&&!fm.attacked&&fm.pos!=="DOWN")h+='<button class="btn" id="actChangePos">🔄 Mudar posição</button>';
    h+='<button class="btn-ghost" id="actCardInfo">ⓘ Ver efeito</button><button class="btn-ghost" id="actDeselF">Fechar</button></div></div>';
    box.innerHTML=h;
    var afx=$("actFieldFx"); if(afx)afx.onclick=function(){var i=D.selField; D.selField=-1; activateMonsterEffect("P",i).catch(duelRecover)};
    var ak=$("actAttack"); if(ak)ak.onclick=function(){startAttack(D.selField)};
+   var fl=$("actFlip"); if(fl)fl.onclick=function(){var i=D.selField; D.selField=-1; flipSummon(i).catch(duelRecover)};
    var cp=$("actChangePos"); if(cp)cp.onclick=function(){var m=D.P.field[D.selField]; m.pos=m.pos==="ATK"?"DEF":"ATK"; m.changed=true; dlog("🔄 "+escA(m.name)+" mudou para Posição de "+(m.pos==="ATK"?"Ataque":"Defesa")+"."); renderDuel()};
    $("actCardInfo").onclick=function(){openCard(fm.id)};
    $("actDeselF").onclick=function(){D.selField=-1; renderDuel()};
@@ -4008,18 +4081,19 @@ function renderActions(){
      else if(c.fx==="ash")h+='<span class="msg" style="margin:0;align-self:center">🌸 Ash Blossom é carta de resposta: o app pergunta na hora certa, quando o oponente fizer uma busca.</span>';
      var hss2=handSSInfo("P",c);
      if(hss2)h+='<button class="btn" id="actHandSS">'+escA(hss2.label)+'</button>';
-     if(canNormal("P")&&D.P.field.length<3){ var tn=tributeNeed(c);
+     if(canNormal("P")&&(D.P.field.length<3||tributeNeed(c)>0)){ var tn=tributeNeed(c);
        var semTributo2=tn>0&&D.P.field.length<tn&&!((c.id===32909498||c.id===68304193)&&D.P.field.length===0);
        var faltaTxt2=semTributo2?" — falta"+(tn-D.P.field.length>1?"m":"")+" "+(tn-D.P.field.length)+" monstro"+(tn-D.P.field.length>1?"s":"")+" em campo para tributar":"";
        var dis2=semTributo2?' disabled style="opacity:.45"':"";
        h+='<button class="'+(hss2?"btn-ghost":"btn")+'" id="actSummonAtk"'+dis2+'>⭐ Invocar em Ataque'+(tn?" ("+tn+" tributo"+(tn>1?"s":"")+")":"")+faltaTxt2+'</button><button class="btn-ghost" id="actSummonDef"'+dis2+'>🛡️ Colocar em Defesa (virado p/ baixo)'+faltaTxt2+'</button>'; }
      else if(!canNormal("P")&&!hss2)h+='<span class="msg" style="margin:0;align-self:center">Você já usou sua Invocação-Normal deste turno — este monstro fica para o próximo.</span>';
-     else if(canNormal("P")&&D.P.field.length>=3)h+='<span class="msg" style="margin:0;align-self:center">Suas 3 zonas de monstro estão cheias (formato Speed Duel).</span>';
+     else if(canNormal("P")&&D.P.field.length>=3)h+='<span class="msg" style="margin:0;align-self:center">Suas 3 zonas de monstro estão cheias (formato Speed Duel) e este monstro não pede tributo — sem zona livre, ele não entra agora. Um monstro de Nível 5+ poderia entrar tributando um dos seus.</span>';
    } else if(/Spell/.test(c.type)){
      var spellLbl2=(c.fx==="fusion"||c.fx==="superPoly")?"🧬 Invocação-Fusão — escolher a Fusão e os materiais":(c.fx==="instantFusion"?"⚡ Instant Fusion — invocar uma Fusão Nv 5 ou menor":"✨ Ativar magia");
      h+='<button class="btn" id="actSpell">'+spellLbl2+'</button><button class="btn-ghost" id="actSet">🔒 Baixar virada para baixo</button>';
    } else {
-     if(c.fx==="imperm")h+='<button class="btn" id="actSpell">✨ Ativar Impermanence da mão</button>';
+     if(c.fx==="imperm"&&!D.P.field.length&&!D.P.st.length)h+='<button class="btn" id="actSpell">✨ Ativar Impermanence da mão</button>';
+     else if(c.fx==="imperm")h+='<span class="msg" style="margin:0;align-self:center">Infinite Impermanence da mão só ativa se você não controlar nenhuma carta — baixe ela e ative a partir do próximo turno.</span>';
      h+='<button class="btn-ghost" id="actSet">🔒 Baixar armadilha</button>';
    }
    h+='<button class="btn-ghost" id="actInfo">ⓘ Ver efeito completo</button></div></div>';
@@ -4093,13 +4167,17 @@ async function aiTurn(){
  if(shIdx>=0&&Math.random()<0.7){await useHandEffect(A,shIdx); await sleep(400);}
  /* invocar: o mais forte invocável */
  var guard=0;
- while(canNormal(A)&&s.field.length<3&&guard++<3){
+ while(canNormal(A)&&guard++<3){
    var best=-1,bestScore=-1;
    s.hand.forEach(function(c,idx){ if(!/Monster/.test(c.type)||c.fx==="ash"||c.fx==="nibiru")return; var need=tributeNeed(c); if((c.id===32909498||c.id===68304193)&&s.field.length===0)need=0; if(need>s.field.length)return; var score=c.a-need*700; if(score>bestScore){bestScore=score;best=idx;} });
    if(best<0)break;
    var card=s.hand[best]; var nd=tributeNeed(card); if((card.id===32909498||card.id===68304193)&&s.field.length===0)nd=0;
    var trib=[]; if(nd>0){ var sorted=s.field.map(function(m,ix){return [effAtk(m),ix]}).sort(function(a,b){return a[0]-b[0]}); for(var t=0;t<nd;t++)trib.push(sorted[t][1]); }
-   var pos=(card.d>card.a&&card.a<1000)||isYubel(card)?"ATK":"ATK";
+   /* Monstro fraco e defensivo, sem efeito de invocação para disparar,
+      a IA baixa em Defesa virado para baixo em vez de entregar em
+      Ataque. Com efeito de busca/invocação (ou Yubel), entra em Ataque
+      para o efeito acontecer. */
+   var pos=(!isYubel(card)&&!ACTIVATABLE_MON_FX[card.fx]&&card.d>card.a&&card.a<1000)?"DOWN":"ATK";
    await doSummon(A,best,pos,trib);
    await sleep(550);
    if(!canNormal(A))break;
