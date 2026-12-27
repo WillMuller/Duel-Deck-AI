@@ -1124,17 +1124,17 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 24/12/2026</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo de teste toque a toque no tabuleiro, <b style="color:var(--text)">no celular em pé até o turno 7</b>: <b style="color:var(--text)">Rikka Predaplant</b> (jogador, começando) contra <b style="color:var(--text)">Snake-Eye Fire King</b> (IA). Mão inicial: Rikka Glamour, Mudan, Ash Blossom ×2 e Princess Dracaena.</p>
+    <h3>🛡️ Revisão noturna do simulador — 27/12/2026</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Revisão focada nos defeitos encontrados no motor do duelo, com o <b style="color:var(--text)">Rikka Predaplant</b> contra a IA: invocação, efeito, corrente com Ash Blossom, avanço de fases e imagens das cartas conferidos depois das correções abaixo.</p>
     <ul class="review-list">
-      <li><span class="ok">✅</span><b>Invocar e ativar efeito:</b> a <b>Rikka Glamour</b> abriu a corrente (Elo 1) e buscou a <b>Rikka Petal</b>, invocada por Invocação-Normal; o efeito dela trouxe a <b>Rikka Princess</b> para a mão. A <b>Mudan</b> entrou por Invocação-Especial tributando a Petal, em Defesa (2400), buscou a <b>Rikka Konkon</b> e a Konkon baixou a <b>Rikka Sheet</b> do Deck. A Petal voltou do Cemitério na Fase Final da IA, a <b>Predaplant Lilizard</b> completou o campo (3/3) no turno 3 e a <b>Predaprimitive</b> buscou a Longinephila no turno 7.</li>
-      <li><span class="ok">✅</span><b>Corrente com Ash Blossom:</b> no turno 2 a IA fundiu Poplar + Garunix com <b>Polymerization</b> — a Ash foi corretamente <b>não oferecida</b>, porque Fusão não é busca. No turno 4 o <b>Snake-Eyes Poplar</b> ativou a busca (Elo 1), a janela ofereceu Ash, Rikka Princess e Rikka Sheet como Elo 2 — com o <b>cronômetro de 60s visível</b> no rodapé do painel — e a <b>Ash negou o Poplar</b>, sem busca. No turno 6 o Poplar tentou de novo e quem negou foi a <b>Rikka Princess</b>, tributando a Petal. Foi nesse elo que apareceu o defeito abaixo.</li>
-      <li><span class="ok">✅</span><b>Avançar de fase e batalha:</b> turno 1 Principal → Fase Final pelo botão (sem Batalha, como manda a regra); nos turnos 3, 5 e 7, Principal → Batalha → Final pelos botões, sem travar. A prévia avisou que a Lilizard (1200) perderia para o Mudragon (1900) e o ataque foi cancelado; contra o Poplar (700) ela destruiu e tirou <b>500 LP</b> da IA duas vezes — placar no fim do teste: <b>8000 × 7000</b>. A Rikka Sheet baixada destruiu o Mudragon no ataque do turno 4 e cancelou o ataque.</li>
-      <li><span class="ok">✅</span><b>Imagens e estabilidade:</b> nenhuma imagem quebrou durante o duelo — as imagens das cartas carregaram dos <b>148 arquivos salvos no app</b> — e o console ficou limpo do turno 1 ao 7.</li>
-      <li><span class="ok">✅</span><b>Novidade desta revisão — tecla F avança de fase:</b> no computador, apertar <b>F</b> (de fase) faz o mesmo que o botão de fase — Principal → Batalha → Final — sem caçar o botão no fim do tabuleiro. Com corrente aberta, painel de escolha aberto ou no turno da IA, a tecla não faz nada, igual ao botão apagado. No celular nada muda: continua tocando nos botões.</li>
+      <li><span class="ok">✅</span><b>Ash Blossom oferecida onde faltava:</b> agora a Ash também responde a <b>Predapruning, Monster Reborn e Kashtira Birth</b> (reanimação do Cemitério), à <b>Primrose</b> (invoca Rikka do Deck) e à <b>Predaplant Ambulomelides</b> (adiciona Predaplant do Deck à mão). A <b>Rikka Konkon continua fora</b> de propósito: baixar Magia/Armadilha do Deck não é busca para a mão.</li>
+      <li><span class="ok">✅</span><b>Tributo com o campo cheio (3/3):</b> <b>Mudan</b> da mão, <b>Hellebore</b> do Cemitério e o efeito de campo da <b>Rikka Black Princess</b> só oferecem tributos que <b>liberam uma zona sua</b> (monstro do seu próprio campo). Tributar da mão ou monstro do oponente via Konkon não libera zona sua, então não é mais oferecido com o campo cheio — e <b>nunca consome o tributo nem o 1x por turno</b> se a invocação não puder acontecer. Quando não há como invocar, o app avisa o motivo na carta. A Hellebore também passou a poder voltar com o campo cheio, tributando uma Planta sua.</li>
+      <li><span class="ok">✅</span><b>Rikka Glamour sem “Cancelar” enganoso:</b> a escolha da primeira busca — e a segunda, depois do tributo — agora é <b>obrigatória e rotulada como tal</b>: tocar em cancelar não cai mais na escolha automática. A escolha automática só acontece se o <b>prazo de 60s estourar</b> sem toque. O mesmo vale para a escolha da Black Princess depois do tributo pago.</li>
+      <li><span class="ok">✅</span><b>Visualizador ampliado com imagem local primeiro:</b> tocar numa carta para ampliá-la agora usa a <b>imagem salva no app</b> (as 148 de <b>assets/cards/</b>) antes de qualquer URL, igual ao campo e à mão, mantendo a cadeia de reserva atual se uma fonte falhar.</li>
+      <li><span class="ok">✅</span><b>Novidade desta revisão — Deck e Cemitério no resumo rápido:</b> o resumo do turno no banner agora mostra também <b>quantas cartas restam no Deck e no Cemitério de cada duelista</b> (você e oponente), nos dois turnos.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Defeito encontrado e corrigido nesta revisão:</b> no turno 6, o elo da <b style="color:var(--text)">Rikka Princess</b> aparecia rotulado como <b style="color:var(--text)">“magia/armadilha”</b> na janela de corrente — ela é um monstro, e o rótulo genérico escondia que era efeito de monstro negando o Poplar. Agora o rótulo segue o tipo real da carta: a Princess sai como <b style="color:var(--text)">“efeito de monstro — nega o elo anterior”</b>, e magia e armadilha também ganharam nome próprio no elo (antes tudo caía no mesmo “magia/armadilha”). Nenhuma regra ou visual do duelo mudou. Ficou sem teste nesta noite: duelo com amigo por link, os outros decks da IA e o modo paisagem.</p>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 23/12/2026:</b> prazo da janela de corrente de 25s para 60s com cronômetro fixo no rodapé do painel, tecla P/Esc passa na corrente e nome alternativo da Ash corrigido. <b style="color:#3ddc84">22/12/2026:</b> botão “Copiar registro” acima do registro do duelo e textos de orientação do 1º turno corrigidos (sem compra e sem Batalha). <b style="color:#3ddc84">21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Preservado:</b> decks, ids das cartas, as 148 imagens locais, estatísticas/coleção salvas e o duelo com amigo por link — nada disso mudou nesta revisão.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 24/12/2026:</b> tecla F avança de fase no computador e rótulo do elo da Rikka Princess na corrente corrigido para “efeito de monstro”. <b style="color:#3ddc84">23/12/2026:</b> prazo da janela de corrente de 25s para 60s com cronômetro fixo no rodapé do painel, tecla P/Esc passa na corrente e nome alternativo da Ash corrigido. <b style="color:#3ddc84">22/12/2026:</b> botão “Copiar registro” acima do registro do duelo e textos de orientação do 1º turno corrigidos (sem compra e sem Batalha). <b style="color:#3ddc84">21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
     <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisão completa — 22/12/2026:</b> duelo inteiro jogado toque a toque no celular em pé, do turno 1 até a <b style="color:var(--text)">vitória no turno 15 (8000 × 0)</b>, com Extra Deck, Link Summon da Aromaseraphy Jasmine, resposta a ataque com a Rikka Sheet, correntes com Ash Blossom e Rikka Princess e declaração de ataque com prévia de dano. <b style="color:var(--text)">Bug achado ao vivo e corrigido:</b> com as 3 zonas cheias, monstro de Nível 5+ não podia ser invocado por tributo — agora pode, porque o tributo libera a zona, e a mensagem de bloqueio explica a diferença. Também corrigidos: monstro virado para baixo não ativa efeito (e ganhou <b style="color:var(--text)">Invocação por Virada</b> no turno seguinte), Magia Rápida não sai da mão no turno do oponente, Infinite Impermanence da mão só com o campo vazio, carta baixada neste turno não ativa neste turno, Cosmic Cyclone pagando 1000 LP e banindo 1 carta, Dimensional Fissure/Macro Cosmos/Dimension Shifter banindo monstros dos dois lados, Skill Drain sem banir, estado do monstro zerado ao voltar ao campo, Planta virada para baixo fora dos tributos de Planta, IA baixando monstro fraco em Defesa e motivos de bloqueio de ataque listados monstro a monstro. As zonas do campo viraram botões nomeados, tocáveis e focáveis pelo teclado. Reteste depois das correções no celular em pé até o turno 5, incluindo campo cheio com o botão de tributo aparecendo, e início de duelo conferido no desktop. <b style="color:var(--text)">Pendências honestas:</b> o modo paisagem só foi revisado no código, sem teste visual nesta revisão; algumas simplificações de efeitos continuam; e o <b style="color:var(--text)">reteste no celular do Will continua pendente</b>.</p>
     <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">— Willian Muller/@WillMuller</p>
   </div>
@@ -1305,10 +1305,16 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
    de cair para a carta estilizada com o nome. */
 var LOCAL_CARD_IMGS={};[2511,132308,1225009,1845204,2347656,24094653,2526224,3828844,4779091,5380979,6284176,6560411,7511613,8264361,8267140,8633261,8953369,9349094,9674034,9822220,10045474,10774240,11765832,12580477,14087893,14463695,14532163,14558127,15693423,17827173,18144507,18595008,18940725,20477370,20899496,21200905,21639276,22850702,23434538,23657016,24215921,24508238,25801745,27204311,28126717,29301450,29587993,30241314,30336082,31149212,31849106,32061192,32909498,33407125,33779875,34022970,34447918,35844557,37629703,38342335,39114494,39931513,41420027,42651293,44095762,44932065,44994712,45663742,48130397,48452496,48626373,49238328,50954680,51296484,53129443,54334420,54757758,54974237,55144522,55285840,55521751,58921041,60880471,60990740,62318994,65326118,65741786,66309175,66431519,66787942,67680512,68304193,68941332,69087397,69164989,69272449,69327790,69540484,71002019,71607202,71734607,71832012,72270339,73542331,73580471,73602965,73642296,74018812,75500286,75730490,76869711,77610503,78371393,78534861,78646298,79966218,80433039,80453041,80532587,80611581,81497285,81611932,81674782,82370493,82732705,82956214,83326048,83764719,84211599,85106525,86066372,87639778,89176044,90241276,90590303,90829280,91800273,91810826,92714517,93039339,94078362,94145021,94392192,96676583,97268402,98127546,98477480,98645731].forEach(function(id){LOCAL_CARD_IMGS[id]=1});
 var IMG=function(id){return LOCAL_CARD_IMGS[id]?"assets/cards/"+id+".jpg":"https://images.ygoprodeck.com/images/cards_small/"+id+".jpg"};
-var IMG_L=function(id){return "https://images.ygoprodeck.com/images/cards/"+id+".jpg"};
+/* Visualizador ampliado: imagem LOCAL primeiro quando ela existe
+   (igual ao campo/mão) — antes ele ia direto na oficial grande e
+   dependia da rede mesmo com o arquivo salvo no app (27/12/2026).
+   Se a local falhar, a cadeia de reserva segue: oficial pequena ->
+   oficial grande. Carta fora da lista local: oficial grande ->
+   oficial pequena. */
+var IMG_L=function(id){return LOCAL_CARD_IMGS[id]?"assets/cards/"+id+".jpg":"https://images.ygoprodeck.com/images/cards/"+id+".jpg"};
 /* Cadeia de reserva da imagem, conforme a origem da primeira tentativa:
-   local -> oficial pequena -> oficial grande;
-   oficial grande (visualizador) -> local -> oficial pequena;
+   local (campo/mão e visualizador) -> oficial pequena -> oficial grande;
+   oficial grande (visualizador, carta fora da lista local) -> oficial pequena;
    oficial pequena (carta fora da lista local) -> oficial grande.
    Retorna true se ainda havia uma fonte para tentar. */
 function cardImgFallback(img){
@@ -1851,10 +1857,17 @@ function canNormal(w){return sideOf(w).normalUsed<normalLimit(w)}
    monstro — da mão ou baixada no campo), o primeiro jogador pode responder
    de volta, e assim por diante. Quando os dois passam, a corrente resolve
    do ÚLTIMO elo para o PRIMEIRO, e cada resolução entra no registro. */
-var MON_SEARCH_FX={searchMon:1,petalFx:1,mudanFx:1,predaFx:1,blackFx:1,longiFx:1};
+/* primroseFx (Primrose invoca Rikka do Deck) e ambuFx (Ambulomelides
+   adiciona Predaplant do Deck à mão) também são negáveis pela Ash —
+   faltavam na lista (revisão de 27/12/2026). */
+var MON_SEARCH_FX={searchMon:1,petalFx:1,mudanFx:1,predaFx:1,blackFx:1,longiFx:1,primroseFx:1,ambuFx:1};
 function linkIsSearch(L){return !!(SEARCH_FX[L.fx]||MON_SEARCH_FX[L.fx]);}
-/* Ash Blossom também nega compra do deck e invocação especial do deck */
-function linkIsAshable(L){return linkIsSearch(L)||L.fx==="draw1"||L.fx==="draw2"||L.fx==="welcome"||L.fx==="specialDeck";}
+/* Ash Blossom também nega compra do deck, invocação especial do deck
+   e reanimação do Cemitério (reborn: Predapruning, Monster Reborn,
+   Kashtira Birth) — o reborn faltava e a Ash não era oferecida
+   (revisão de 27/12/2026). A Rikka Konkon continua FORA: baixar
+   Magia/Armadilha do Deck não é busca para a mão. */
+function linkIsAshable(L){return linkIsSearch(L)||L.fx==="draw1"||L.fx==="draw2"||L.fx==="welcome"||L.fx==="specialDeck"||L.fx==="reborn";}
 function strongestMonster(list){var best=null;(list||[]).forEach(function(m){if(m.pos!=="DOWN"&&(!best||effAtk(m)>effAtk(best)))best=m;});return best;}
 function optFromTxt(o){return (o.from==="hand"||o.from==="princessHand")?"da mão":(o.from==="princessGY"?"do Cemitério":(o.from==="field"?"da carta baixada":"do campo"));}
 /* ===== CORRENTE AUTOMÁTICA — TODAS AS OPÇÕES NA TELA =====
@@ -1876,7 +1889,7 @@ function chainResponses(w,chain){
  if(ashIdx>=0){
    var ai=s.hand.findIndex(function(c){return c.fx==="ash";});
    if(ai>=0)add({type:"ash",from:"hand",idx:ai,card:s.hand[ai],targetLinkIdx:ashIdx,prio:100,
-     desc:"Negar o Elo "+(ashIdx+1)+" ("+chain.links[ashIdx].name+") — a busca/compra do deck não acontece"});
+     desc:"Negar o Elo "+(ashIdx+1)+" ("+chain.links[ashIdx].name+") — o efeito negado não acontece"});
  }
  /* Alvo para Impermanence / Book: o monstro do elo, ou o mais forte do oponente */
  var monIdx=-1, monRef=null;
@@ -2162,7 +2175,7 @@ async function executeChainLink(L,chain){
  var s=sideOf(L.owner), ow=oppOf(L.owner), o=sideOf(ow);
  if(L.kind==="ash"){
    var t=(L.negatesLink!=null&&chain)?chain.links[L.negatesLink]:null;
-   if(t){t.negated=true; dlog("🌸 <b>Ash Blossom & Joyous Spring</b> negou o Elo "+(L.negatesLink+1)+" (<b>"+escA(t.name)+"</b>) — a busca/compra <b>não acontece</b>!");}
+   if(t){t.negated=true; dlog("🌸 <b>Ash Blossom & Joyous Spring</b> negou o Elo "+(L.negatesLink+1)+" (<b>"+escA(t.name)+"</b>) — o efeito negado <b>não acontece</b>!");}
    s.gy.push(L.card); return;
  }
  if(L.kind==="imperm"){
@@ -2347,9 +2360,9 @@ async function resolveFx(w,card,target){
    } else {
      var firstG=null;
      if(w==="P"){
-       firstG=await chooseCardPanel("🌸 RIKKA GLAMOUR",
-         "Adicione <b>1 monstro Rikka</b> do seu Deck à mão. Depois, se você <b>tributar 1 Planta</b>, adiciona outro Rikka de <b>mesmo Nível original</b> e <b>nome diferente</b>. Escolha o primeiro:",
-         poolG,function(x){return "Adicionar à mão (Nv "+x.l+" · ATK "+x.a+" / DEF "+x.d+")";},null);
+       firstG=await chooseCardPanel("🌸 RIKKA GLAMOUR — ESCOLHA OBRIGATÓRIA",
+         "<b>Escolha obrigatória:</b> a Rikka Glamour já resolveu, então toque numa carta para <b>adicionar 1 monstro Rikka</b> do seu Deck à mão — não há cancelar. Depois, se você <b>tributar 1 Planta</b>, adiciona outro Rikka de <b>mesmo Nível original</b> e <b>nome diferente</b>. Se o prazo de 60s estourar sem toque, o app escolhe sozinho:",
+         poolG,function(x){return "Adicionar à mão (Nv "+x.l+" · ATK "+x.a+" / DEF "+x.d+")";},false);
      }
      if(!firstG)firstG=poolG.filter(function(x){return x.name==="Mudan the Rikka Fairy";})[0]||poolG.filter(function(x){return x.name==="Rikka Petal";})[0]||poolG[0];
      s.deck.splice(s.deck.indexOf(firstG),1); s.hand.push(firstG);
@@ -2369,9 +2382,9 @@ async function resolveFx(w,card,target){
          if(paidG){
            var secondG=null;
            if(w==="P"){
-             secondG=await chooseCardPanel("🌸 RIKKA GLAMOUR — SEGUNDA BUSCA",
-               "Planta tributada! Adicione outro Rikka de <b>Nível "+firstG.l+"</b> e nome diferente do <b>"+escA(firstG.name)+"</b>:",
-               secondPool,function(x){return "Adicionar à mão (Nv "+x.l+" · ATK "+x.a+" / DEF "+x.d+")";},null);
+             secondG=await chooseCardPanel("🌸 RIKKA GLAMOUR — SEGUNDA BUSCA (OBRIGATÓRIA)",
+               "<b>Escolha obrigatória:</b> a Planta já foi tributada, então toque numa carta para adicionar outro Rikka de <b>Nível "+firstG.l+"</b> e nome diferente do <b>"+escA(firstG.name)+"</b> à mão — não há cancelar. Se o prazo de 60s estourar sem toque, o app escolhe sozinho:",
+               secondPool,function(x){return "Adicionar à mão (Nv "+x.l+" · ATK "+x.a+" / DEF "+x.d+")";},false);
            }
            if(!secondG)secondG=secondPool[0];
            s.deck.splice(s.deck.indexOf(secondG),1); s.hand.push(secondG);
@@ -3040,7 +3053,12 @@ function distinctByName(list){
 }
 async function chooseCardPanel(head,q,cards,descFn,passLabel){
  var opts=cards.map(function(c){return {type:"choice",from:"choice",card:c,desc:descFn?descFn(c):""};});
- var chosen=await askOptionsPanel(head,q,opts,passLabel||"Cancelar");
+ /* passLabel===false: escolha OBRIGATÓRIA, sem botão de cancelar —
+    usado quando o efeito já resolveu/tributo já foi pago (Rikka
+    Glamour, Black Princess). Antes o "Cancelar" caía na escolha
+    automática e parecia que cancelar desfazia a jogada; agora a
+    escolha automática só acontece se o prazo de 60s estourar. */
+ var chosen=await askOptionsPanel(head,q,opts,passLabel===false?null:(passLabel||"Cancelar"));
  return chosen?chosen.card:null;
 }
 async function choosePosPanel(card,passPos){
@@ -3100,9 +3118,30 @@ function tributeOptionsFor(w,includeHand){
  }
  return out;
 }
-async function payPlantTribute(w,includeHand,whoTxt){
+/* Tributo para uma Invocação-Especial que precisa de zona livre
+   (Mudan da mão, Hellebore do Cemitério, efeito de campo da Black
+   Princess): com o campo cheio (3/3), SÓ tributo de monstro do
+   PRÓPRIO campo libera zona. Tributar Planta da mão ou monstro do
+   oponente via Konkon não libera zona nenhuma — antes esses tributos
+   eram oferecidos com o campo cheio, eram consumidos (junto com o
+   1x por turno) e a invocação simplesmente não acontecia
+   (revisão de 27/12/2026). */
+function tributeOptionsForSummon(w,includeHand){
  var opts=tributeOptionsFor(w,includeHand);
- if(!opts.length)return null;
+ if(sideOf(w).field.length>=3)opts=opts.filter(function(e){return e.from==="field"&&e.side===w;});
+ return opts;
+}
+function warnNoSummonZone(w,whoTxt){
+ var msg="Campo cheio (3/3): "+whoTxt+" só entra tributando um monstro do seu próprio campo, que libera a zona — tributar da mão ou do oponente (Konkon) não libera zona sua. Sem tributo válido, a invocação não acontece agora e nada foi gasto (nem tributo, nem o 1x por turno).";
+ if(w==="P")toast(msg);
+ dlog("⚠️ "+msg);
+}
+async function payPlantTribute(w,includeHand,whoTxt,needFreeZone){
+ var opts=needFreeZone?tributeOptionsForSummon(w,includeHand):tributeOptionsFor(w,includeHand);
+ if(!opts.length){
+   if(needFreeZone&&sideOf(w).field.length>=3)warnNoSummonZone(w,whoTxt);
+   return null;
+ }
  var chosen=null;
  if(w==="P"){
    var panelOpts=opts.map(function(e){return {type:"choice",from:"choice",card:e.card,entry:e,
@@ -3117,6 +3156,13 @@ async function payPlantTribute(w,includeHand,whoTxt){
  } else {
    chosen=opts.filter(function(e){return e.from==="oppField";})[0]||
           opts.slice().sort(function(a,b){return effAtk(a.card)-effAtk(b.card);})[0];
+ }
+ /* Conferência final ANTES de consumir: se a invocação precisa de
+    zona e o tributo escolhido não libera uma zona própria, nada é
+    tributado e o 1x por turno não é gasto. */
+ if(needFreeZone&&sideOf(w).field.length>=3&&!(chosen.from==="field"&&chosen.side===w)){
+   warnNoSummonZone(w,whoTxt);
+   return null;
  }
  var arr=chosen.from==="hand"?sideOf(chosen.side).hand:sideOf(chosen.side).field;
  var ix=arr.indexOf(chosen.card);
@@ -3139,7 +3185,9 @@ function canActivateMonsterFx(w,m){
  if(m.fx==="blackFx"){
    if(D.turnOf!==w||D.phase!=="main"||usedOnce("blackField",w))return false;
    if(!rikkaInDeck(w,78646298).length)return false;
-   return tributeOptionsFor(w,true).some(function(e){return e.from!=="hand"||s.field.length<3;});
+   /* Campo cheio: só tributo do próprio campo libera zona para a
+      Rikka que vem do Deck (mão/oponente via Konkon não liberam). */
+   return tributeOptionsForSummon(w,true).length>0;
  }
  if(m.fx==="primroseFx"){
    return D.turnOf===w&&D.phase==="main"&&s.field.some(function(x){return isPlantM(x)&&x.pos!=="DOWN";});
@@ -3163,6 +3211,7 @@ function monsterFxNote(w,m){
    if(!rikkaInDeck(w,71734607).length)return "Rikka Petal: não restou nenhum monstro Rikka (exceto ela) no seu Deck.";
  }
  if(m.fx==="blackFx"&&usedOnce("blackField",w))return "Rikka Black Princess: o efeito de tributar Planta já foi usado neste turno.";
+ if(m.fx==="blackFx"&&D.P&&sideOf(w).field.length>=3&&!tributeOptionsForSummon(w,true).length)return "Rikka Black Princess: campo cheio (3/3) e nenhum tributo do seu próprio campo libera zona — tributar da mão ou do oponente via Konkon não libera zona sua, então a invocação do Deck não pode acontecer agora. Nada foi gasto.";
  if(m.fx==="mudanFx"&&!(m.normalSummoned||m.summonedByPlantFx))return "Mudan: a busca só ativa se ela foi Invocada por Invocação-Normal ou por efeito de monstro Planta.";
  return "";
 }
@@ -3173,7 +3222,7 @@ function handSSInfo(w,c){
  var s=sideOf(w);
  if(c.id===71002019){ /* Mudan */
    if(usedOnce("mudanSS",w))return null;
-   if(!tributeOptionsFor(w,false).length)return null;
+   if(!tributeOptionsForSummon(w,false).length)return null;
    return {label:"🌸 Invocar por Invocação-Especial tributando 1 Planta (não gasta a Invocação-Normal)"};
  }
  if(c.id===78646298){ /* Black Princess */
@@ -3208,7 +3257,7 @@ async function useHandSpecial(w,handIdx){
  if(!c||!handSSInfo(w,c))return;
  var isP=(w==="P");
  if(c.id===71002019){ /* Mudan tributando Planta */
-   var trib=await payPlantTribute(w,false,"<b>Mudan the Rikka Fairy</b>");
+   var trib=await payPlantTribute(w,false,"<b>Mudan the Rikka Fairy</b>",true);
    if(!trib)return;
    markOnce("mudanSS",w);
    var posM=isP?await choosePosPanel(c,"DEF"):"DEF";
@@ -3275,15 +3324,15 @@ async function useHandSpecial(w,handIdx){
 function gySSInfo(w,c){
  if(!D||D.over||D.turnOf!==w||D.phase!=="main"||D.chain)return null;
  var s=sideOf(w);
- if(s.field.length>=3)return null;
  if(c.id===78646298){
+   if(s.field.length>=3)return null;
    if(usedOnce("blackSS",w))return null;
    if(s.field.length&&!s.field.every(function(m){return isPlantM(m)&&m.pos!=="DOWN";}))return null;
    return {label:"🌸 Invocar por Invocação-Especial do Cemitério (não gasta a Invocação-Normal)"};
  }
- if(c.id===60880471){
+ if(c.id===60880471){ /* Hellebore: campo cheio pode, se o tributo for do próprio campo e liberar a zona */
    if(usedOnce("helleSS",w))return null;
-   if(!tributeOptionsFor(w,false).length)return null;
+   if(!tributeOptionsForSummon(w,false).length)return null;
    return {label:"❄️ Invocar do Cemitério em Defesa tributando 1 Planta (não gasta a Invocação-Normal)"};
  }
  return null;
@@ -3298,7 +3347,7 @@ async function useGYEffect(w,uid){
    dlog("🌸 <b>Rikka Black Princess</b> voltou do Cemitério: trava de Planta pelo resto do turno e ela será <b>banida quando deixar o campo</b>.");
    await specialSummonCard(w,c,s.gy,pos,{fromTxt:"do Cemitério pelo próprio efeito",banishWhenLeaves:true});
  } else if(c.id===60880471){
-   var trib=await payPlantTribute(w,false,"<b>Hellebore the Rikka Fairy</b>");
+   var trib=await payPlantTribute(w,false,"<b>Hellebore the Rikka Fairy</b>",true);
    if(!trib)return;
    markOnce("helleSS",w);
    dlog("❄️ <b>Hellebore the Rikka Fairy</b> voltou do Cemitério em Defesa — e será <b>banida quando deixar o campo</b>.");
@@ -3404,24 +3453,32 @@ async function resolveMonsterFx(w,m){
  else if(fx==="blackFx"){
   /* Tributa 1 Planta da mão/campo (ou monstro do oponente via Konkon):
      Invoca por Invocação-Especial 1 Rikka do Deck, exceto ela. */
-  var tribB=await payPlantTribute(w,true,"<b>Rikka Black Princess</b>");
-  if(!tribB){dlog("🌸 <b>Rikka Black Princess</b>: nenhum tributo pago — a invocação do Deck não aconteceu.");}
+  var tribB=await payPlantTribute(w,true,"<b>Rikka Black Princess</b>",true);
+  if(!tribB){
+   /* Sem tributo (cancelado, prazo estourado ou campo cheio sem
+      tributo que libere zona): devolve o 1x por turno — a invocação
+      não aconteceu, então nada fica gasto. */
+   m.fxUsed=false;
+   if(D.onceUsed)delete D.onceUsed["blackField_"+w];
+   dlog("🌸 <b>Rikka Black Princess</b>: nenhum tributo pago — a invocação do Deck não aconteceu e o efeito <b>não foi gasto</b> neste turno.");
+  }
   else{
    var bpool=distinctByName(rikkaInDeck(w,78646298));
    var bpick=null;
    if(w==="P"){
-     bpick=await chooseCardPanel("🌸 RIKKA BLACK PRINCESS",
-       "Tributo pago! Invoque por <b>Invocação-Especial</b> 1 monstro <b>Rikka</b> do seu Deck, exceto outra Black Princess:",
+     bpick=await chooseCardPanel("🌸 RIKKA BLACK PRINCESS — ESCOLHA OBRIGATÓRIA",
+       "<b>Escolha obrigatória:</b> o tributo já foi pago, então toque numa carta para Invocar por <b>Invocação-Especial</b> 1 monstro <b>Rikka</b> do seu Deck, exceto outra Black Princess — não há cancelar. Se o prazo de 60s estourar sem toque, o app escolhe sozinho:",
        bpool,function(x){return "Nv "+x.l+" · ATK "+x.a+" / DEF "+x.d;},
-       "Cancelar — não invocar");
+       false);
    } else {
      bpick=bpool.filter(function(x){return x.name==="Mudan the Rikka Fairy";})[0]||
            bpool.slice().sort(function(a,b){return b.a-a.a;})[0];
    }
+   if(!bpick)bpick=bpool.filter(function(x){return x.name==="Mudan the Rikka Fairy";})[0]||bpool.slice().sort(function(a,b){return b.a-a.a;})[0];
    if(bpick){
      var bpos=w==="P"?await choosePosPanel(bpick,bpick.d>bpick.a?"DEF":"ATK"):(bpick.d>bpick.a?"DEF":"ATK");
      await specialSummonCard(w,bpick,s.deck,bpos,{fromTxt:"do Deck pelo efeito da Rikka Black Princess",byPlantFx:true});
-   } else dlog("🌸 Você cancelou a invocação da <b>Rikka Black Princess</b> depois do tributo.");
+   } else dlog("🌸 <b>Rikka Black Princess</b>: nenhuma Rikka restou no Deck para invocar.");
   }
  }
  else if(fx==="primroseFx"){
@@ -3709,8 +3766,10 @@ function renderDuel(){
  steps.querySelectorAll("span").forEach(function(sp){var i=order.indexOf(sp.dataset.ph); sp.classList.toggle("on",i===cur&&!D.over); sp.classList.toggle("done",i<cur&&!D.over);});
  /* Resumo rápido (novidade 21/12): no seu turno, se a Invocação-Normal
     ainda está livre e quantos monstros podem atacar; no turno do
-    oponente, quantas respostas você segura na mão. Só leitura — não
-    muda nenhuma regra e vale igual no duelo com amigo. */
+    oponente, quantas respostas você segura na mão. Desde 27/12/2026
+    mostra também quantas cartas restam no Deck e no Cemitério de
+    cada duelista. Só leitura — não muda nenhuma regra e vale igual
+    no duelo com amigo. */
  var tsEl=$("turnStatus");
  if(tsEl){
    if(D.over)tsEl.innerHTML="";
@@ -3720,11 +3779,15 @@ function renderDuel(){
      tsEl.innerHTML='<span class="'+(canNormal("P")?"ok":"used")+'">⭐ Invocação-Normal: '+(canNormal("P")?"livre":"usada")+'</span>'
        +'<span>⚔️ Prontos p/ atacar: '+readyAtk+'</span>'
        +(readyExtra?'<span class="ok">🃏 Extra Deck: '+readyExtra+(readyExtra>1?" invocáveis":" invocável")+'</span>':"")
-       +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>';
+       +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>'
+       +'<span>📚 Você: Deck '+D.P.deck.length+' · Cemitério '+D.P.gy.length+'</span>'
+       +'<span>📚 Oponente: Deck '+D.A.deck.length+' · Cemitério '+D.A.gy.length+'</span>';
    } else {
      var resp=D.P.hand.filter(function(c){return c.fx==="ash"||c.fx==="imperm"||c.fx==="nibiru"||c.fx==="shifter"}).length;
      tsEl.innerHTML='<span class="'+(resp?"ok":"used")+'">🛡️ Respostas na mão: '+resp+'</span>'
-       +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>';
+       +'<span>🃏 Mão: '+D.P.hand.length+' · Campo: '+D.P.field.length+'/3</span>'
+       +'<span>📚 Você: Deck '+D.P.deck.length+' · Cemitério '+D.P.gy.length+'</span>'
+       +'<span>📚 Oponente: Deck '+D.A.deck.length+' · Cemitério '+D.A.gy.length+'</span>';
    }
  }
  if(D.over)hint.innerHTML="Veja o resultado logo abaixo do tapete — ou comece uma revanche.";
@@ -3809,6 +3872,7 @@ function openHandViewer(i){
     acts.push({label:"⭐ Invocar em Ataque"+(tn?" ("+tn+" tributo"+(tn>1?"s":"")+")":"")+faltaTxt,cls:hss?"btn-ghost":"btn",disabled:semTributo,run:function(){D.selHand=i; trySummon("ATK")}});
     acts.push({label:"🛡️ Colocar em Defesa (virado p/ baixo)"+faltaTxt,cls:"btn-ghost",disabled:semTributo,run:function(){D.selHand=i; trySummon("DOWN")}});
    }
+   if(c.id===71002019&&!hss&&D.P.field.length>=3&&!usedOnce("mudanSS","P"))note="⚠️ Campo cheio (3/3): a Mudan só entra por Invocação-Especial tributando uma Planta do seu próprio campo, que libera a zona. Tributar monstro do oponente via Konkon não libera zona sua — sem Planta sua em campo, ela não pode ser invocada agora. Nada foi gasto (nem tributo, nem o 1x por turno).";
    else if(!canNormal("P")&&!hss)note=note||"Você já usou sua Invocação-Normal deste turno — este monstro fica para o próximo.";
    else if(canNormal("P")&&D.P.field.length>=3)note=note||"Suas 3 zonas de monstro estão cheias (formato Speed Duel) e este monstro não pede tributo — sem zona livre, ele não entra agora. Um monstro de Nível 5+ poderia entrar tributando um dos seus.";
   } else if(/Spell/.test(c.type)){
@@ -3865,6 +3929,10 @@ function openGYViewer(uid){
    note="Esta carta volta do Cemitério por Invocação-Especial pelo próprio efeito — não consome sua Invocação-Normal.";
  } else if(c.id===71734607){
    note="Rikka Petal no Cemitério: ela volta sozinha na Fase Final do oponente se seu campo estiver vazio ou só tiver monstros Planta — o app vai perguntar na hora.";
+ } else if(c.id===60880471&&D.turnOf==="P"&&D.phase==="main"&&!usedOnce("helleSS","P")){
+   note=D.P.field.length>=3
+     ?"⚠️ Campo cheio (3/3): a Hellebore só volta do Cemitério tributando uma Planta do seu próprio campo, que libera a zona. Tributar monstro do oponente via Konkon não libera zona sua — sem Planta sua em campo, ela não pode ser invocada agora. Nada foi gasto (nem tributo, nem o 1x por turno)."
+     :"A Hellebore volta do Cemitério em Defesa tributando 1 Planta — agora falta uma Planta tributável em campo (ou o efeito já foi usado neste turno).";
  }
  openCard(c.id,{note:note,actions:acts});
 }
