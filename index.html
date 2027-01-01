@@ -1042,7 +1042,7 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
       <option value="labrynth">Labrynth Anti-Meta</option>
       <option value="kashtira">Kashtira Shifter</option>
       <option value="floo">Floowandereeze Shifter</option>
-      <option value="rikka">Rikka Predaplant — deck do Will</option>
+      <option value="rikka" selected>Rikka Predaplant — deck do Will</option>
       <option value="current">Deck aberto no construtor (atual)</option>
     </select></div>
     <div><label for="selEnemyDeck">Deck da IA</label><select id="selEnemyDeck">
@@ -1124,14 +1124,15 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
   </div>
 
   <div class="toolbox review-report" id="nightlyReview">
-    <h3>🛡️ Revisão noturna do simulador — 30/12/2026</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Duelo jogado toque a toque no celular em pé com o <b style="color:var(--text)">Rikka Predaplant</b> contra a Snake-Eye Fire King, do turno 1 ao 5: <b style="color:var(--text)">Princess Dracaena</b> por Invocação-Especial enviando a Byblisp como custo (sem busca, como manda a carta), <b style="color:var(--text)">Rikka Glamour</b> em corrente buscando a Petal, Petal invocada e efeito ativado buscando a Black Princess, Mudan tributando a Petal e buscando a Konkon, Konkon baixando a Rikka Sheet do Deck, Black Princess tributando a Dracaena para invocar a <b style="color:var(--text)">Hellebore</b>, avanço de fase no 1º turno sem Batalha, <b style="color:var(--text)">Kanzashi (Xyz Rank 6)</b> com Mudan + Black Princess, três ataques diretos deixando a IA a 1800 LP, <b style="color:var(--text)">Ash Blossom como Elo 2 negando o Snake-Eyes Poplar</b> e imagens das cartas carregando na mão, no campo, nos painéis, na corrente e no Extra Deck — sem imagem quebrada e sem erro no console. Dois defeitos encontrados nesse teste foram corrigidos:</p>
+    <h3>🛡️ Revisão noturna do simulador — 01/01/2027</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">Teste no celular em pé com o <b style="color:var(--text)">Rikka Predaplant</b>: invocar, ativar efeito, corrente simples com a <b style="color:var(--text)">Ash Blossom como Elo 2 negando a busca</b>, corrente de <b style="color:var(--text)">3 elos</b> conferindo quem pode responder ao topo, avanço de fase e imagens das cartas carregando — sem imagem quebrada e sem erro no console. Três defeitos foram corrigidos:</p>
     <ul class="review-list">
-      <li><span class="ok">✅</span><b>Hellebore sem efeito inventado:</b> ela abria janela de efeito ao ser invocada e era oferecida na corrente para negar qualquer monstro do oponente até o fim do turno — até em resposta à própria carta do jogador. Pelo texto dela, o efeito é <b>Efeito Rápido de resposta</b>: só quando o oponente ativa um efeito de monstro que <b>mira um monstro seu</b>, com um monstro “Rikka” em campo, <b>tributando a própria Hellebore</b> da mão ou do campo para negar esse elo (1x por turno). Agora é assim, com aviso explicando ao tocar nela; o efeito de voltar do Cemitério tributando 1 Planta continua igual.</li>
-      <li><span class="ok">✅</span><b>Rikka Sheet sem destruir monstro:</b> ela caía no efeito genérico de armadilha e destruía o monstro mais forte do oponente. Pelo texto dela, ela <b>mira 1 monstro virado para cima do oponente</b> e ninguém ativa os efeitos dele em campo neste turno; se você <b>tributar 1 Planta</b>, <b>toma o controle dele até a Fase Final</b> e ele vira <b>Planta</b> até lá (1 Rikka Sheet por turno). Em resposta a ataque, mirar o atacante e tomar o controle cancela o ataque — sem destruir nada.</li>
+      <li><span class="ok">✅</span><b>Resposta mira o topo da corrente:</b> Ash Blossom, Infinite Impermanence/Book of Moon, Rikka Princess e Hellebore eram oferecidas mirando o último elo elegível, mesmo com outra resposta por cima. Agora elas só aparecem <b>mirando o elo do topo da corrente</b>, e só quando esse elo é o elegível para elas — se outro elo entrar por cima, a janela fecha, como no <i>chain block</i> de verdade. A corrente simples continua igual: busca no Elo 1, Ash no Elo 2 negando.</li>
+      <li><span class="ok">✅</span><b>Seletor “Seu deck” lembra a sua escolha:</b> a última escolha fica salva neste aparelho e volta na próxima abertura, sem apagar estatísticas nem coleção. Na primeira abertura, o padrão é o <b>Rikka Predaplant</b>.</li>
+      <li><span class="ok">✅</span><b>Visualizador sem imagem quebrada:</b> a imagem ampliada nascia vazia antes da primeira carta aberta; agora ela nasce escondida e só aparece com a carta, com o <b>nome da carta como texto alternativo</b> — o mesmo vale para as miniaturas dos decks salvos.</li>
     </ul>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Preservado:</b> decks, ids das cartas, as 148 imagens locais, estatísticas/coleção salvas e o duelo com amigo por link — nada disso mudou nesta revisão. <b style="color:#3ddc84">Novidade:</b> situação de treino nº 8 nas Situações de duelo — Rikka Konkon ativa pagando o tributo da Rikka Princess com o monstro virado para cima do oponente, negando o efeito dele sem perder a sua Planta.</p>
-    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 29/12/2026:</b> guia de combo da Teardrop corrigido (Rank 8 com 2× Nível 8 ou evolução da Strenna tributada com material, sem invocar por cima de Xyz), texto da Invocação-Especial sem tributo inventado e situação de treino nº 7. <b style="color:#3ddc84">28/12/2026:</b> segunda busca da Rikka Glamour como Planta de mesmo Nível (não só Rikka), Petal sem “Cancelar” depois de ativada e situação de treino nº 6. <b style="color:#3ddc84">27/12/2026:</b> Ash Blossom respondendo também a Predapruning, Monster Reborn, Kashtira Birth, Primrose e Ambulomelides; tributo com o campo cheio (3/3) só liberando zona própria; Glamour sem “Cancelar” enganoso; visualizador ampliado com imagem local primeiro; Deck e Cemitério no resumo rápido do turno. <b style="color:#3ddc84">24/12/2026:</b> tecla F avança de fase no computador e rótulo do elo da Rikka Princess na corrente corrigido para “efeito de monstro”. <b style="color:#3ddc84">23/12/2026:</b> prazo da janela de corrente de 25s para 60s com cronômetro fixo no rodapé do painel, tecla P/Esc passa na corrente e nome alternativo da Ash corrigido. <b style="color:#3ddc84">22/12/2026:</b> botão “Copiar registro” acima do registro do duelo e textos de orientação do 1º turno corrigidos (sem compra e sem Batalha). <b style="color:#3ddc84">21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Preservado:</b> decks, ids das cartas, as 148 imagens locais, estatísticas/coleção salvas, o duelo com amigo por link e a simplificação de 4 fases (sem Main Phase 2) — nada disso mudou nesta revisão. <b style="color:#3ddc84">Novidade:</b> situação de treino nº 9 nas Situações de duelo — a regra do topo da corrente, com o placar de treino agora de 9 situações.</p>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisões anteriores — 30/12/2026:</b> Hellebore só como Efeito Rápido de resposta a efeito de monstro que mira um monstro seu, tributando a própria Hellebore; Rikka Sheet mirando 1 monstro virado para cima, sem destruir, tomando o controle até a Fase Final ao tributar 1 Planta; situação de treino nº 8. <b style="color:#3ddc84">29/12/2026:</b> guia de combo da Teardrop corrigido (Rank 8 com 2× Nível 8 ou evolução da Strenna tributada com material, sem invocar por cima de Xyz), texto da Invocação-Especial sem tributo inventado e situação de treino nº 7. <b style="color:#3ddc84">28/12/2026:</b> segunda busca da Rikka Glamour como Planta de mesmo Nível (não só Rikka), Petal sem “Cancelar” depois de ativada e situação de treino nº 6. <b style="color:#3ddc84">27/12/2026:</b> Ash Blossom respondendo também a Predapruning, Monster Reborn, Kashtira Birth, Primrose e Ambulomelides; tributo com o campo cheio (3/3) só liberando zona própria; Glamour sem “Cancelar” enganoso; visualizador ampliado com imagem local primeiro; Deck e Cemitério no resumo rápido do turno. <b style="color:#3ddc84">24/12/2026:</b> tecla F avança de fase no computador e rótulo do elo da Rikka Princess na corrente corrigido para “efeito de monstro”. <b style="color:#3ddc84">23/12/2026:</b> prazo da janela de corrente de 25s para 60s com cronômetro fixo no rodapé do painel, tecla P/Esc passa na corrente e nome alternativo da Ash corrigido. <b style="color:#3ddc84">22/12/2026:</b> botão “Copiar registro” acima do registro do duelo e textos de orientação do 1º turno corrigidos (sem compra e sem Batalha). <b style="color:#3ddc84">21/12/2026:</b> banner marcando “4 · Final” na Fase Final da IA, Rikka Konkon baixando Magia/Armadilha Rikka do Deck (Ash não nega) e resumo rápido do turno no banner. <b style="color:#3ddc84">20/12/2026:</b> controles apagados durante painéis de escolha, prazo dessas escolhas em 60s e texto da Rikka Princess na corrente corrigido. <b style="color:#3ddc84">19/12/2026:</b> ao tocar em “Ir para a Batalha” com o celular em pé, a tela rola sozinha até os botões de ataque. <b style="color:#3ddc84">18/12/2026:</b> monstro de Nível 5+ sem tributo mostra os botões de invocação apagados, com o motivo. <b style="color:#3ddc84">17/12/2026:</b> botão “✕ Fechar” do Extra Deck sempre visível, Rikka Glamour seguindo o texto da carta e as 148 imagens locais carregando primeiro.</p>
     <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)"><b style="color:#3ddc84">Revisão completa — 22/12/2026:</b> duelo inteiro jogado toque a toque no celular em pé, do turno 1 até a <b style="color:var(--text)">vitória no turno 15 (8000 × 0)</b>, com Extra Deck, Link Summon da Aromaseraphy Jasmine, resposta a ataque com a Rikka Sheet, correntes com Ash Blossom e Rikka Princess e declaração de ataque com prévia de dano. <b style="color:var(--text)">Bug achado ao vivo e corrigido:</b> com as 3 zonas cheias, monstro de Nível 5+ não podia ser invocado por tributo — agora pode, porque o tributo libera a zona, e a mensagem de bloqueio explica a diferença. Também corrigidos: monstro virado para baixo não ativa efeito (e ganhou <b style="color:var(--text)">Invocação por Virada</b> no turno seguinte), Magia Rápida não sai da mão no turno do oponente, Infinite Impermanence da mão só com o campo vazio, carta baixada neste turno não ativa neste turno, Cosmic Cyclone pagando 1000 LP e banindo 1 carta, Dimensional Fissure/Macro Cosmos/Dimension Shifter banindo monstros dos dois lados, Skill Drain sem banir, estado do monstro zerado ao voltar ao campo, Planta virada para baixo fora dos tributos de Planta, IA baixando monstro fraco em Defesa e motivos de bloqueio de ataque listados monstro a monstro. As zonas do campo viraram botões nomeados, tocáveis e focáveis pelo teclado. Reteste depois das correções no celular em pé até o turno 5, incluindo campo cheio com o botão de tributo aparecendo, e início de duelo conferido no desktop. <b style="color:var(--text)">Pendências honestas:</b> o modo paisagem só foi revisado no código, sem teste visual nesta revisão; algumas simplificações de efeitos continuam; e o <b style="color:var(--text)">reteste no celular do Will continua pendente</b>.</p>
     <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">— Willian Muller/@WillMuller</p>
   </div>
@@ -1238,7 +1239,7 @@ footer{color:#5f7fb8;font-size:12px;line-height:1.6;margin-top:38px;text-align:c
 <dialog id="cardModal"><div class="modal-body">
   <button class="close-x" id="modalClose" aria-label="Fechar">✕</button>
   <div class="viewer-main">
-    <img id="mImg" alt="" onerror="modalImgErr(this)">
+    <img id="mImg" alt="Carta ampliada" style="display:none" onerror="modalImgErr(this)">
     <div class="viewer-info">
       <h3 id="mName"></h3>
       <div class="meta" id="mMeta"></div>
@@ -1397,12 +1398,26 @@ var SCENARIOS=[
  {t:"Dimensional Barrier: o que declarar?",q:"Você virou Dimensional Barrier contra Snake-Eye puro (sem Fire King). Qual tipo você declara para travar mais o deck dele?",opts:["Fusão","Sincro","Link"],correct:2,exp:"<strong>Resposta: Link, sempre.</strong> O teto do Snake-Eye é todo Link: Promethean Princess, I:P Masquerena, S:P Little Knight, Linkuriboh e Relinquished Anima. Declarando Link, ele não invoca nenhum deles e os que já estão em campo ficam sem efeito. Contra a versão Fire King, Link continua sendo a melhor declaração — o Garunix sozinho não ganha o jogo."},
  {t:"Rikka Glamour tributando: o que vem na segunda busca?",q:"Você ativou Rikka Glamour, buscou a Rikka Petal (Nível 1) e tributou 1 Planta. A segunda carta que a Glamour adiciona pode ser qual?",opts:["Só outro monstro Rikka de Nível 1","Qualquer monstro Planta de Nível 1 com nome diferente — Dracaena, Byblisp ou Longinephila, por exemplo","Qualquer monstro Planta do deck, de qualquer Nível"],correct:1,exp:"<strong>Resposta: qualquer Planta de mesmo Nível.</strong> A primeira busca da Glamour é só <strong>Rikka</strong>, mas a segunda, depois do tributo, é <strong>1 monstro Planta</strong> com o mesmo Nível original e nome diferente — não precisa ser Rikka. Buscando a Petal (Nv 1), a segunda pode ser a <strong>Princess Dracaena</strong>, o <strong>Predaplant Byblisp</strong> ou a <strong>Predaplant Longinephila</strong>, todos Planta Nv 1: é assim que a Glamour vira dois corpos do nada e abre a linha da Teardrop."},
  {t:"Teardrop the Rikka Queen: como ela entra?",q:"Você tem a Kanzashi (Xyz Rank 6) em campo e quer a Teardrop the Rikka Queen. Como ela é invocada?",opts:["Por cima da Kanzashi, usando ela como material","Com 2 monstros de Nível 8 — ou evoluindo da Strenna tributada com material","Tributando 1 Planta da mão"],correct:1,exp:"<strong>Resposta: 2 monstros de Nível 8.</strong> A Teardrop é um Xyz de <strong>Rank 8</strong> e não tem atalho por cima de outro Xyz. O caminho curto é a <strong>Rikka Queen Strenna</strong>: se ela for tributada tendo material, Invoca por Invocação-Especial 1 Xyz Planta de <strong>Rank 5 ou maior</strong> do Extra Deck ou do Cemitério — Teardrop ou Hyperyton — e se acopla nele como material. Já em campo, a Teardrop destaca 1 material, escolhe 1 monstro e tributa esse monstro (efeito rápido se tiver Planta como material), ganhando <strong>+200 de ATK por monstro tributado</strong> até o fim do turno."},
- {t:"Rikka Konkon ativa: quem paga o tributo da Princess?",q:"Você controla a Mudan e a Rikka Konkon já está ativa no seu campo. O oponente ativou um efeito de monstro e tem um monstro forte virado para cima. Você tem a Rikka Princess na mão. Como você nega esse efeito sem perder a sua Planta?",opts:["Tributo a Mudan para ativar a Princess e nego o efeito","Guardo a Princess: sem tributar a minha Planta, ela não nega nada","Ativo a Princess e, pela Konkon, tributo o monstro virado para cima do oponente no lugar da Mudan"],correct:2,exp:"<strong>Resposta: o monstro dele paga o tributo.</strong> A <strong>Rikka Princess</strong> nega o efeito de monstro do oponente se embaralhando da mão ou do Cemitério e tributando 1 Planta — e a <strong>Rikka Konkon</strong> troca esse custo: <strong>1 vez por turno</strong>, quando você tributaria uma Planta sua para ativar um card ou efeito Rikka, pode tributar <strong>1 monstro virado para cima do oponente</strong>, mesmo sem controlar ele. Resultado: o efeito dele é negado, o monstro forte dele sai de campo como custo e a sua Mudan continua em campo para a próxima jogada. Só não vale com monstro virado para baixo — a Konkon só pega monstro com a face para cima."}
+ {t:"Rikka Konkon ativa: quem paga o tributo da Princess?",q:"Você controla a Mudan e a Rikka Konkon já está ativa no seu campo. O oponente ativou um efeito de monstro e tem um monstro forte virado para cima. Você tem a Rikka Princess na mão. Como você nega esse efeito sem perder a sua Planta?",opts:["Tributo a Mudan para ativar a Princess e nego o efeito","Guardo a Princess: sem tributar a minha Planta, ela não nega nada","Ativo a Princess e, pela Konkon, tributo o monstro virado para cima do oponente no lugar da Mudan"],correct:2,exp:"<strong>Resposta: o monstro dele paga o tributo.</strong> A <strong>Rikka Princess</strong> nega o efeito de monstro do oponente se embaralhando da mão ou do Cemitério e tributando 1 Planta — e a <strong>Rikka Konkon</strong> troca esse custo: <strong>1 vez por turno</strong>, quando você tributaria uma Planta sua para ativar um card ou efeito Rikka, pode tributar <strong>1 monstro virado para cima do oponente</strong>, mesmo sem controlar ele. Resultado: o efeito dele é negado, o monstro forte dele sai de campo como custo e a sua Mudan continua em campo para a próxima jogada. Só não vale com monstro virado para baixo — a Konkon só pega monstro com a face para cima."},
+ {t:"Corrente com outro elo por cima: a Ash ainda nega a busca?",q:"O oponente ativou o efeito da Snake-Eye Ash para buscar a Snake-Eyes Poplar (Elo 1) e logo em seguida encadeou um Efeito Rápido dele por cima (Elo 2). Você tem Ash Blossom na mão. Dá para encadear a Ash como Elo 3 negando a busca do Elo 1?",opts:["Sim — a Ash nega o Elo 1 mesmo com outro elo por cima","Não — a Ash só nega se responder direto ao elo do topo da corrente; com o Elo 2 por cima, a janela dela fechou e a busca resolve","Sim — a Ash nega automaticamente o Elo 2, o do topo"],correct:1,exp:"<strong>Resposta: não dá — resposta mira o topo da corrente.</strong> Ash Blossom, Rikka Princess, Hellebore e também Infinite Impermanence/Book of Moon mirando um elo só podem ser oferecidas <strong>em resposta direta ao elo do topo</strong>, quando esse elo é o elegível: a Ash nega a busca se entrar como <strong>Elo 2, logo em seguida</strong> ao efeito de busca; a Princess e a Hellebore negam o efeito de monstro do oponente se forem a resposta imediata a ele. Se outro elo entrar por cima — ou se você deixar passar — não dá para voltar e mirar o elo de baixo: é o famoso <em>chain block</em>. Por isso, quando a busca importa, a Ash tem que ser a primeira resposta, sem esperar."}
 ];
 
 function lsGet(k){try{var v=window.localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 function lsSet(k,v){try{window.localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var LS_STATS_KEY="duelDeckAI.stats.v1", LS_COLL_KEY="duelDeckAI.collection.v1";
+var LS_STATS_KEY="duelDeckAI.stats.v1", LS_COLL_KEY="duelDeckAI.collection.v1", LS_PLAYER_DECK_KEY="duelDeckAI.playerDeck.v1";
+/* Seletor "Seu deck": lembra a última escolha neste aparelho (chave própria,
+   sem tocar em estatísticas/coleção salvas). Na primeira abertura, sem
+   escolha salva, o padrão é o Rikka Predaplant. Escolha salva que não
+   existe mais nas opções (ex.: deck importado de outra sessão) volta ao
+   Rikka na tela, sem apagar o que está salvo. */
+function rememberPlayerDeck(v){if(v)lsSet(LS_PLAYER_DECK_KEY,v)}
+(function(){
+ var sel=document.getElementById("selPlayerDeck"); if(!sel)return;
+ var saved=lsGet(LS_PLAYER_DECK_KEY), ok=false;
+ for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===saved)ok=true;
+ sel.value=ok?saved:"rikka";
+ sel.addEventListener("change",function(){rememberPlayerDeck(sel.value)});
+})();
 var state={enemy:"snake",deckKey:"labrynth",tab:"main",decks:JSON.parse(JSON.stringify(DECKS)),score:0,answered:0,collection:lsGet(LS_COLL_KEY)||{}};
 function saveCollection(){lsSet(LS_COLL_KEY,state.collection)}
 function $(id){return document.getElementById(id)}
@@ -1485,7 +1500,7 @@ function typePT(tp){var m={"Effect Monster":"Monstro de Efeito","Tuner Monster":
 function attrPT(a){var m={DARK:"TREVAS",LIGHT:"LUZ",EARTH:"TERRA",WATER:"ÁGUA",FIRE:"FOGO",WIND:"VENTO",DIVINE:"DIVINO"};return m[a]||a;}
 function openCard(id,opts){
  opts=opts||{};
- var dlg=$("cardModal"); $("mImg").style.display=""; delete $("mImg").dataset.imgStage; delete $("mImg").dataset.imgOrigin; $("mImg").src=IMG_L(id);
+ var dlg=$("cardModal"); $("mImg").style.display=""; $("mImg").alt="Carta ampliada"; delete $("mImg").dataset.imgStage; delete $("mImg").dataset.imgOrigin; $("mImg").src=IMG_L(id);
  /* Botões de ação dentro do visualizador (invocar, ativar, baixar…):
     tocar num botão fecha o painel e executa a jogada no duelo. */
  var na=$("mActions"); na.innerHTML="";
@@ -1493,7 +1508,7 @@ function openCard(id,opts){
  var nt=$("mNote"); if(opts.note){nt.textContent=opts.note; nt.style.display="";} else {nt.textContent=""; nt.style.display="none";}
  var lc=localCard(id);
  if(!lc&&state.cardCache[id]){var cc=state.cardCache[id]; lc={id:id,name:cc.name,type:cc.type,price:cc.price||0,desc:(typeof DESC_PT_DB!=="undefined"&&DESC_PT_DB[id])||"",atk:STATS_DB[id]?STATS_DB[id][0]:undefined,def:STATS_DB[id]?STATS_DB[id][1]:undefined,level:STATS_DB[id]?STATS_DB[id][2]:undefined};}
- function fill(name,meta,price,desc){$("mName").textContent=name;$("mMeta").textContent=meta;$("mPrice").textContent=price?("Preço aprox.: "+money(price)):"";$("mDesc").textContent=desc;}
+ function fill(name,meta,price,desc){$("mName").textContent=name;$("mImg").alt=name;$("mMeta").textContent=meta;$("mPrice").textContent=price?("Preço aprox.: "+money(price)):"";$("mDesc").textContent=desc;}
  if(lc&&lc.name){
   fill(lc.name,typePT(lc.type)+(lc.level?" · Nível "+lc.level:"")+(lc.atk!==undefined?" · ATK "+lc.atk+" / DEF "+lc.def:""),lc.price,lc.desc||"Carregando o efeito em português…");
  } else { $("mName").textContent="Carta #"+id; $("mMeta").textContent=""; $("mPrice").textContent=""; $("mDesc").textContent="Carregando efeito da API…"; }
@@ -1886,18 +1901,27 @@ function chainResponses(w,chain){
  var s=sideOf(w), ow=oppOf(w), o=sideOf(ow), opts=[];
  var targeted={}; chain.links.forEach(function(L){if(L.negatesLink!=null&&L.negatesLink!==undefined)targeted[L.negatesLink]=1;});
  function add(o2){if(o2&&o2.card&&!opts.some(function(x){return x.card.uid===o2.card.uid&&((x.targetMonster&&x.targetMonster.uid)||0)===((o2.targetMonster&&o2.targetMonster.uid)||0)}))opts.push(o2);}
+ /* Regra do topo da corrente (revisão de 01/01/2027): Ash Blossom,
+    Impermanence/Book, Rikka Princess e Hellebore só são oferecidas
+    mirando o elo do TOPO, e só quando esse elo é o elegível para elas.
+    Antes elas miravam o último elo elegível mesmo com outra resposta
+    por cima — com outro elo no topo, a janela delas já fechou. */
+ var topIdx=chain.links.length-1, top=chain.links[topIdx];
+ var topFree=top&&top.owner!==w&&!top.negated&&!targeted[topIdx];
  /* Ash Blossom contra busca/compra/invocação do deck */
- var ashIdx=-1;
- chain.links.forEach(function(L,i){if(L.owner!==w&&!L.negated&&!targeted[i]&&linkIsAshable(L))ashIdx=i;});
+ var ashIdx=(topFree&&linkIsAshable(top))?topIdx:-1;
  if(ashIdx>=0){
    var ai=s.hand.findIndex(function(c){return c.fx==="ash";});
    if(ai>=0)add({type:"ash",from:"hand",idx:ai,card:s.hand[ai],targetLinkIdx:ashIdx,prio:100,
      desc:"Negar o Elo "+(ashIdx+1)+" ("+chain.links[ashIdx].name+") — o efeito negado não acontece"});
  }
- /* Alvo para Impermanence / Book: o monstro do elo, ou o mais forte do oponente */
+ /* Alvo para Impermanence / Book: só o monstro do elo do topo, quando
+    ele é um efeito de monstro do oponente ainda virado para cima em
+    campo — sem cair para o monstro mais forte nem para elo de baixo. */
  var monIdx=-1, monRef=null;
- chain.links.forEach(function(L,i){if(L.owner!==w&&L.kind==="monster"&&!L.negated&&!targeted[i]){monIdx=i;monRef=L.monster;}});
- var oppMon=(monRef&&o.field.indexOf(monRef)>=0&&monRef.pos!=="DOWN")?monRef:strongestMonster(o.field);
+ if(topFree&&top.kind==="monster"){monIdx=topIdx;monRef=top.monster;}
+ var oppMon=(monIdx>=0&&monRef&&o.field.indexOf(monRef)>=0&&monRef.pos!=="DOWN")?monRef:null;
+ if(!oppMon)monIdx=-1;
  if(oppMon){
    var hi=s.hand.findIndex(function(c){return c.fx==="imperm";});
    /* Impermanence da mão só ativa se o controlador não controlar
@@ -1939,7 +1963,7 @@ function chainResponses(w,chain){
    else if(c.fx==="instantFusion"){var ifPlan=aiPlanInstant(w);
      if(ifPlan)add({type:"spell",from:"field",idx:i,card:c,instantPlan:ifPlan,prio:60,
        desc:"Pagar 1000 LP e invocar uma Fusão Nv 5 ou menor do Deck Adicional"});}
-   else if(/Trap/.test(c.type)&&c.fx!=="mirror"&&o.field.length)add({type:"spell",from:"field",idx:i,card:c,prio:58,
+   else if(/Trap/.test(c.type)&&c.fx!=="mirror"&&c.fx!=="imperm"&&c.fx!=="book"&&o.field.length)add({type:"spell",from:"field",idx:i,card:c,prio:58,
      desc:"Ativar a armadilha baixada contra o campo do oponente"});
  });
  /* Mão: magias rápidas e handtraps */
@@ -1963,8 +1987,7 @@ function chainResponses(w,chain){
      desc:"Pagar 1000 LP e invocar uma Fusão Nv 5 ou menor do Deck Adicional"});}
  /* Rikka Princess da mão/Cemitério: embaralha ela + tributa 1 Planta e nega
     o efeito de monstro do oponente (Efeito Rápido, 1x por turno) */
- var prMonIdx=-1;
- chain.links.forEach(function(L,i){if(L.owner!==w&&L.kind==="monster"&&!L.negated&&!targeted[i])prMonIdx=i;});
+ var prMonIdx=(topFree&&top.kind==="monster")?topIdx:-1;
  if(prMonIdx>=0&&!usedOnce("princessNegate",w)&&s.field.some(function(m){return m.name.indexOf("Rikka")>=0&&m.pos!=="DOWN";})
     &&s.field.some(function(m){return isPlantM(m)&&m.pos!=="DOWN";})){
    var prH=s.hand.filter(function(c){return c.id===132308;})[0];
@@ -1977,10 +2000,7 @@ function chainResponses(w,chain){
     monstro que MIRA um monstro seu, você controla um monstro "Rikka" e
     tributa a própria Hellebore da mão ou do campo para negar esse elo.
     Ela não é efeito de ignição e não nega monstro qualquer. */
- var helleIdx=-1;
- chain.links.forEach(function(L,i){
-   if(L.owner!==w&&L.kind==="monster"&&!L.negated&&!targeted[i]&&L.targetMonster&&s.field.indexOf(L.targetMonster)>=0)helleIdx=i;
- });
+ var helleIdx=(topFree&&top.kind==="monster"&&top.targetMonster&&s.field.indexOf(top.targetMonster)>=0)?topIdx:-1;
  if(helleIdx>=0&&!usedOnce("helleNegate",w)
     &&s.field.some(function(m){return m.pos!=="DOWN"&&m.name.indexOf("Rikka")>=0;})){
    var helleHand=s.hand.filter(function(c){return c.id===60880471;})[0];
@@ -4553,6 +4573,7 @@ function launchDuel(cfg){
 function preloadDuelImages(){if(!D)return; var seen={}; ["P","A"].forEach(function(w){var s=sideOf(w); [s.deck,s.hand,s.field,s.st,s.gy,s.ban,(s.extra||[])].forEach(function(arr){(arr||[]).forEach(function(c){if(c&&c.id&&!seen[c.id]){seen[c.id]=1; var im=new Image(); im.src=IMG(c.id);}})})})}
 function startAiDuel(){
  var pk=$("selPlayerDeck").value, ek=$("selEnemyDeck").value;
+ rememberPlayerDeck(pk);
  var pd=playerDeckListForDuel(pk); if(!pd){toast("Deck inválido");return;}
  var ed=ENEMY_DUEL[ek];
  launchDuel({mode:"ai",P:newSide("Você",pd.list,pd.extra),A:newSide("IA",ed.cards,AI_EXTRA[ek]||[]),first:$("selFirst").value,pLabel:pd.label,aLabel:ed.label});
@@ -4611,7 +4632,7 @@ function registerCustomDeck(key,deck){
  state.decks[key]=deck; state.deckKey=key; state.tab="main"; syncTabs(); renderDeck();
  var sel=$("selPlayerDeck"); var exists=false; for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===key)exists=true;
  if(!exists){var o=document.createElement("option"); o.value=key; o.textContent=deck.name; sel.appendChild(o);}
- sel.value=key;
+ sel.value=key; rememberPlayerDeck(key);
 }
 $("btnImportYdk").onclick=function(){$("fileYdk").click()};
 $("fileYdk").addEventListener("change",function(){
@@ -4830,7 +4851,7 @@ function renderSavedDecks(){
  Object.keys(state.decks).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)});
  box.innerHTML=keys.map(function(k){
   var d=state.decks[k], orig=DECKS[k]||d, cnt=deckCounts(d);
-  var thumbs=d.main.slice(0,4).map(function(c){return '<img loading="lazy" src="'+IMG(c.id)+'" alt="" data-name="'+escA(c.name)+'" onerror="cardImgErr(this)" data-thumb="'+c.id+'">'}).join("");
+  var thumbs=d.main.slice(0,4).map(function(c){return '<img loading="lazy" src="'+IMG(c.id)+'" alt="'+escA(c.name)+'" data-name="'+escA(c.name)+'" onerror="cardImgErr(this)" data-thumb="'+c.id+'">'}).join("");
   return '<article class="saveddeck'+(k==="rikka"?" mine":"")+'">'
    +(k==="rikka"?'<span class="owner-tag">★ DECK DO WILL</span>':"")
    +"<h3>"+escA(d.name||orig.name)+'</h3>'
@@ -4846,7 +4867,7 @@ function renderSavedDecks(){
    var k=b.dataset.duelDeck, sel=$("selPlayerDeck"), ex=false;
    for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===k)ex=true;
    if(!ex){var o=document.createElement("option");o.value=k;o.textContent=state.decks[k].name||k;sel.appendChild(o);}
-   sel.value=k; goPage("duelar");
+   sel.value=k; if(typeof rememberPlayerDeck==="function")rememberPlayerDeck(k); goPage("duelar");
    toast("Duelo com o deck: "+sel.options[sel.selectedIndex].text);
    setTimeout(function(){startAiDuel()},200);
  }});
